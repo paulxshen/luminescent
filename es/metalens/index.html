@@ -1,246 +1,1565 @@
-<!DOCTYPE html><html lang="en" class="" style="scroll-padding:60px"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="preload" as="image" href="/es/_public/logo-3d5a49f362576ff1963ec7b31fe929b6.png"/><link rel="preload" as="image" href="/es/_public/metalens_layout-418a3330e4f1aa8ce1c58e0e7138a88e.png"/><link rel="preload" as="image" href="/es/_public/metalens_library-8e44a39ddf7e6c3c19619b36b502786c.png"/><link rel="preload" as="image" href="/es/_public/metalens_lens-07cc2df384d3fffb08b01ad3a0c282f5.png"/><link rel="preload" as="image" href="/es/_public/metalens-a42d95bc1360984bb6f50ed225fd7a22.png"/><title>Metasuperficie: biblioteca de celdas unitarias para metalentes - Inicio</title><meta property="og:title" content="Metasuperficie: biblioteca de celdas unitarias para metalentes - Inicio"/><meta name="generator" content="mystmd"/><meta name="keywords" content=""/><meta name="image" content="/es/_public/metalens_layout-418a3330e4f1aa8ce1c58e0e7138a88e.png"/><meta property="og:image" content="/es/_public/metalens_layout-418a3330e4f1aa8ce1c58e0e7138a88e.png"/><link rel="icon" href="/es/favicon.ico"/><link rel="modulepreload" href="/es/_assets/manifest-hicbBfIgCds2JIKbdBXMb6K-Cy-BD6PnwROXiqFL_i4.js"/><link rel="modulepreload" href="/es/_assets/entry.client-B-ypViXh.js"/><link rel="modulepreload" href="/es/_assets/rolldown-runtime-B0Z9INg1.js"/><link rel="modulepreload" href="/es/_assets/jsx-runtime-CXMjD0lx.js"/><link rel="modulepreload" href="/es/_assets/errorBoundaries-ZYY1belz.js"/><link rel="modulepreload" href="/es/_assets/root-BM0TnMvp.js"/><link rel="modulepreload" href="/es/_assets/dist-L0z2u8h2.js"/><link rel="modulepreload" href="/es/_assets/lib-BXZhIJPW.js"/><link rel="modulepreload" href="/es/_assets/dist-B3j114Mi.js"/><link rel="modulepreload" href="/es/_assets/lib-DTWkidHW.js"/><link rel="modulepreload" href="/es/_assets/js-yaml-DVGMAXcY.js"/><link rel="modulepreload" href="/es/_assets/_-CP2Ae-o-.js"/><link rel="modulepreload" href="/es/_assets/_-Dtrusp7j.js"/><link rel="modulepreload" href="/es/_assets/lib-Di-yFOid.js"/><link rel="stylesheet" href="/es/_assets/root-XUxrsvCL.css"/><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jupyter-matplotlib@0.11.3/css/mpl_widget.css"/><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css"/><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.2/dist/katex.min.css" integrity="sha384-MlJdn/WNKDGXveldHDdyRP1R4CTHr3FeuDNfhsLPYrq2t0UBkUdK2jyTnXPEK1NQ" crossorigin="anonymous"/><link rel="stylesheet" href="/es/myst-theme.css"/><script>
-  const savedTheme = localStorage.getItem("myst:theme");
-  const theme = window.matchMedia("(prefers-color-scheme: light)").matches ? 'light' : 'dark';
-  const classes = document.documentElement.classList;
-  const hasAnyTheme = classes.contains('light') || classes.contains('dark');
-  if (!hasAnyTheme) classes.add(savedTheme ?? theme);
-</script></head><body class="m-0 bg-myst-bg"><div class="myst-skip-to-article fixed top-1 left-1 h-[0px] w-[0px] focus-within:z-40 focus-within:h-auto focus-within:w-auto bg-myst-bg overflow-hidden focus-within:p-2 focus-within:ring-1" aria-label="skip to content options"><a href="#skip-to-frontmatter" class="myst-skip-to-link block px-2 py-1 text-myst-text underline">Skip to article frontmatter</a><a href="#skip-to-article" class="myst-skip-to-link block px-2 py-1 text-myst-text underline">Skip to article content</a></div><dialog id="myst-no-css" style="position:fixed;left:0px;top:0px;width:100%;height:100vh;font-size:4rem;padding:1rem;color:black;background:white"><strong>Site not loading correctly?</strong><p>This may be due to an incorrect <code>BASE_URL</code> configuration. See<!-- --> <a href="https://mystmd.org/guide/deployment#deploy-base-url">the MyST Documentation</a> <!-- -->for reference.</p><script>
-    (() => {
-            // Test for has-styling variable set by the MyST stylesheet
-            const node = document.currentScript.parentNode;
-            const hasCSS = window.getComputedStyle(node).getPropertyValue("--has-styling");
-            if (hasCSS === ""){
-                    node.showModal();
-            }
 
-    })()
-</script></dialog><div class="myst-top-nav myst-bg-translucent backdrop-blur shadow dark:shadow-2xl px-3 py-2.5 md:px-8 sticky w-full top-0 z-30 min-h-[60px]"><nav class="myst-top-nav-bar flex items-center justify-between flex-nowrap max-w-[1440px] mx-auto"><div class="flex flex-row xl:min-w-[19.5rem] mr-2 sm:mr-7 justify-start items-center shrink-0"><div class="block xl:hidden"><button class="myst-top-nav-menu-button flex items-center justify-center border-myst-border-strong text-myst-text-secondary hover:text-myst-text w-10 h-10"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon" width="1.5rem" height="1.5rem"><path fill-rule="evenodd" d="M3 6.75A.75.75 0 0 1 3.75 6h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 6.75ZM3 12a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 12Zm0 5.25a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd"></path></svg><span class="sr-only">Open Menu</span></button></div><a class="myst-home-link flex items-center ml-3 text-myst-text w-fit md:ml-5 xl:ml-7" href="/es/" data-discover="true"><div class="myst-home-link-logo mr-3 flex items-center dark:rounded px-1"><img src="/es/_public/logo-3d5a49f362576ff1963ec7b31fe929b6.png" class="h-9" height="2.25rem"/></div><span class="text-md sm:text-xl tracking-tight sm:mr-5 sr-only">Made with MyST</span></a></div><div class="flex items-center flex-grow w-auto"><div class="flex-grow hidden text-md lg:block"></div><div class="flex-grow block"></div><button type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed" class="myst-search-bar flex items-center h-10 aspect-square sm:w-64 text-left text-myst-text-secondary border border-myst-border-strong rounded-lg bg-myst-bg-secondary dark:bg-myst-surface-hover myst-search-bar-disabled hover:ring-myst-focus-ring hover:border-myst-focus-ring"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon" class="p-2.5 h-10 w-10 aspect-square"><path fill-rule="evenodd" d="M10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z" clip-rule="evenodd"></path></svg><span class="myst-search-text-placeholder hidden sm:block grow">Search</span><div aria-hidden="true" class="myst-search-shortcut items-center hidden mx-1 font-mono text-sm text-myst-text-secondary sm:flex gap-x-1"><kbd class="px-2 py-1 border border-myst-border-strong rounded-md shadow-[0px_2px_0px_0px_rgba(0,0,0,0.08)] dark:shadow-none hide-mac">CTRL</kbd><kbd class="px-2 py-1 border border-myst-border-strong rounded-md shadow-[0px_2px_0px_0px_rgba(0,0,0,0.08)] dark:shadow-none show-mac">⌘</kbd><kbd class="px-2 py-1 border border-myst-border-strong rounded-md shadow-[0px_2px_0px_0px_rgba(0,0,0,0.08)] dark:shadow-none ">K</kbd><script>
-;(() => {
-const script = document.currentScript;
-const root = script.parentElement;
 
-const isMac = /mac/i.test(
-      window.navigator.userAgentData?.platform ?? window.navigator.userAgent,
-    );
-root.querySelectorAll(".hide-mac").forEach(node => {node.classList.add(isMac ? "hidden" : "block")});
-root.querySelectorAll(".show-mac").forEach(node => {node.classList.add(!isMac ? "hidden" : "block")});
-})()</script></div></button><button class="myst-theme-button theme shrink-0 rounded-full border border-myst-border-strong hover:bg-myst-surface border-solid overflow-hidden text-myst-text-secondary w-8 h-8 ml-3" title="Toggle theme between light and dark mode" aria-label="Toggle theme between light and dark mode"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon" class="myst-theme-moon-icon h-full w-full p-[18%] hidden dark:block"><path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 0 1 .162.819A8.97 8.97 0 0 0 9 6a9 9 0 0 0 9 9 8.97 8.97 0 0 0 3.463-.69.75.75 0 0 1 .981.98 10.503 10.503 0 0 1-9.694 6.46c-5.799 0-10.5-4.7-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 0 1 .818.162Z" clip-rule="evenodd"></path></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon" class="myst-theme-sun-icon h-full w-full p-[18%] dark:hidden"><path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75ZM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM18.894 6.166a.75.75 0 0 0-1.06-1.06l-1.591 1.59a.75.75 0 1 0 1.06 1.061l1.591-1.59ZM21.75 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75ZM17.834 18.894a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 1 0-1.061 1.06l1.59 1.591ZM12 18a.75.75 0 0 1 .75.75V21a.75.75 0 0 1-1.5 0v-2.25A.75.75 0 0 1 12 18ZM7.758 17.303a.75.75 0 0 0-1.061-1.06l-1.591 1.59a.75.75 0 0 0 1.06 1.061l1.591-1.59ZM6 12a.75.75 0 0 1-.75.75H3a.75.75 0 0 1 0-1.5h2.25A.75.75 0 0 1 6 12ZM6.697 7.757a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 0 0-1.061 1.06l1.59 1.591Z"></path></svg></button><div class="block sm:hidden"></div><div class="hidden sm:block"></div></div></nav></div><div class="myst-primary-sidebar fixed xl:article-grid grid-gap xl:w-full xl:pointer-events-none overflow-auto max-xl:w-[75vw] max-xl:max-w-[350px] max-xl:!top-0 max-xl:h-screen hidden z-10" style="top:60px"><div class="myst-primary-sidebar-pointer pointer-events-auto xl:col-margin-left flex-col overflow-hidden max-xl:h-full hidden xl:flex"><div class="myst-primary-sidebar-nav flex-grow py-6 overflow-y-auto primary-scrollbar"><nav aria-label="Navigation" class="myst-primary-sidebar-topnav overflow-y-hidden transition-opacity lg:hidden ml-3 xl:ml-0 mr-3 max-w-[350px]"><div class="w-full px-1 text-myst-text font-medium"></div></nav><div class="my-3 border-b-2 lg:hidden"></div><nav aria-label="Table of Contents" class="myst-primary-sidebar-toc flex-grow overflow-y-hidden transition-opacity ml-3 xl:ml-0 mr-3 max-w-[350px]"><div class="myst-toc w-full px-1 text-myst-text"><a title="Inicio" class="block break-words focus:outline outline-myst-focus-outline outline-2 rounded myst-toc-item p-2 my-1 rounded-lg hover:bg-myst-surface font-bold" href="/es/" data-discover="true">Inicio</a><a title="Instalación" class="block break-words focus:outline outline-myst-focus-outline outline-2 rounded myst-toc-item p-2 my-1 rounded-lg hover:bg-myst-surface" href="/es/fdtd-setup" data-discover="true">Instalación</a><a title="Guía de uso" class="block break-words focus:outline outline-myst-focus-outline outline-2 rounded myst-toc-item p-2 my-1 rounded-lg hover:bg-myst-surface" href="/es/guide" data-discover="true">Guía de uso</a><a title="Referencia de la API" class="block break-words focus:outline outline-myst-focus-outline outline-2 rounded myst-toc-item p-2 my-1 rounded-lg hover:bg-myst-surface" href="/es/api" data-discover="true">Referencia de la API</a><div data-state="open" class="w-full"><div class="myst-toc-item flex flex-row w-full gap-2 pl-2 my-1 text-left rounded-lg outline-none hover:bg-myst-surface"><div title="Cuadernos de tutoriales" class="block break-words rounded py-2 grow font-semibold text-myst-accent-text cursor-pointer">Cuadernos de tutoriales</div><button class="self-stretch flex items-center flex-none px-1 rounded-l-md group hover:bg-myst-surface focus-visible:outline outline-myst-focus-outline outline-2" aria-label="Open Folder" type="button" aria-controls="radix-_R_b37j5_" aria-expanded="true" data-state="open"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon" class="transition-transform duration-300 group-data-[state=open]:rotate-90 text-myst-text-secondary" height="1.5rem" width="1.5rem"><path fill-rule="evenodd" d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z" clip-rule="evenodd"></path></svg></button></div><div data-state="open" id="radix-_R_b37j5_" class="pl-3 pr-[2px] collapsible-content" style="animation:none"><div data-state="closed" class="w-full"><div class="myst-toc-item flex flex-row w-full gap-2 pl-2 my-1 text-left rounded-lg outline-none hover:bg-myst-surface"><div title="Circuitos fotónicos" class="block break-words rounded py-2 grow cursor-pointer">Circuitos fotónicos</div><button class="self-stretch flex items-center flex-none px-1 rounded-l-md group hover:bg-myst-surface focus-visible:outline outline-myst-focus-outline outline-2" aria-label="Open Folder" type="button" aria-controls="radix-_R_6r37j5_" aria-expanded="false" data-state="closed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon" class="transition-transform duration-300 group-data-[state=open]:rotate-90 text-myst-text-secondary" height="1.5rem" width="1.5rem"><path fill-rule="evenodd" d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z" clip-rule="evenodd"></path></svg></button></div><div data-state="closed" id="radix-_R_6r37j5_" hidden="" class="pl-3 pr-[2px] collapsible-content" style="animation:none"></div></div><div data-state="open" class="w-full"><div class="myst-toc-item flex flex-row w-full gap-2 pl-2 my-1 text-left rounded-lg outline-none hover:bg-myst-surface"><div title="Metasuperficies" class="block break-words rounded py-2 grow font-semibold text-myst-accent-text cursor-pointer">Metasuperficies</div><button class="self-stretch flex items-center flex-none px-1 rounded-l-md group hover:bg-myst-surface focus-visible:outline outline-myst-focus-outline outline-2" aria-label="Open Folder" type="button" aria-controls="radix-_R_ar37j5_" aria-expanded="true" data-state="open"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon" class="transition-transform duration-300 group-data-[state=open]:rotate-90 text-myst-text-secondary" height="1.5rem" width="1.5rem"><path fill-rule="evenodd" d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z" clip-rule="evenodd"></path></svg></button></div><div data-state="open" id="radix-_R_ar37j5_" class="pl-3 pr-[2px] collapsible-content" style="animation:none"><a title="Metasuperficie: superficie selectiva en frecuencia (FSS) de microondas" class="block break-words focus:outline outline-myst-focus-outline outline-2 rounded myst-toc-item p-2 my-1 rounded-lg hover:bg-myst-surface" href="/es/fss" data-discover="true">Metasuperficie: superficie selectiva en frecuencia (FSS) de microondas</a><a title="Metasuperficie: biblioteca de celdas unitarias para metalentes" aria-current="page" class="block break-words focus:outline outline-myst-focus-outline outline-2 rounded myst-toc-item p-2 my-1 rounded-lg myst-toc-item-exact bg-myst-active-bg active" href="/es/metalens" data-discover="true">Metasuperficie: biblioteca de celdas unitarias para metalentes</a></div></div><div data-state="closed" class="w-full"><div class="myst-toc-item flex flex-row w-full gap-2 pl-2 my-1 text-left rounded-lg outline-none hover:bg-myst-surface"><div title="Circuitos de RF" class="block break-words rounded py-2 grow cursor-pointer">Circuitos de RF</div><button class="self-stretch flex items-center flex-none px-1 rounded-l-md group hover:bg-myst-surface focus-visible:outline outline-myst-focus-outline outline-2" aria-label="Open Folder" type="button" aria-controls="radix-_R_er37j5_" aria-expanded="false" data-state="closed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon" class="transition-transform duration-300 group-data-[state=open]:rotate-90 text-myst-text-secondary" height="1.5rem" width="1.5rem"><path fill-rule="evenodd" d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z" clip-rule="evenodd"></path></svg></button></div><div data-state="closed" id="radix-_R_er37j5_" hidden="" class="pl-3 pr-[2px] collapsible-content" style="animation:none"></div></div><div data-state="closed" class="w-full"><div class="myst-toc-item flex flex-row w-full gap-2 pl-2 my-1 text-left rounded-lg outline-none hover:bg-myst-surface"><div title="Diseño inverso" class="block break-words rounded py-2 grow cursor-pointer">Diseño inverso</div><button class="self-stretch flex items-center flex-none px-1 rounded-l-md group hover:bg-myst-surface focus-visible:outline outline-myst-focus-outline outline-2" aria-label="Open Folder" type="button" aria-controls="radix-_R_ir37j5_" aria-expanded="false" data-state="closed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon" class="transition-transform duration-300 group-data-[state=open]:rotate-90 text-myst-text-secondary" height="1.5rem" width="1.5rem"><path fill-rule="evenodd" d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z" clip-rule="evenodd"></path></svg></button></div><div data-state="closed" id="radix-_R_ir37j5_" hidden="" class="pl-3 pr-[2px] collapsible-content" style="animation:none"></div></div></div></div><div data-state="closed" class="w-full"><div class="myst-toc-item flex flex-row w-full gap-2 pl-2 my-1 text-left rounded-lg outline-none hover:bg-myst-surface"><div title="Cuadernos de referencia" class="block break-words rounded py-2 grow cursor-pointer">Cuadernos de referencia</div><button class="self-stretch flex items-center flex-none px-1 rounded-l-md group hover:bg-myst-surface focus-visible:outline outline-myst-focus-outline outline-2" aria-label="Open Folder" type="button" aria-controls="radix-_R_d37j5_" aria-expanded="false" data-state="closed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon" class="transition-transform duration-300 group-data-[state=open]:rotate-90 text-myst-text-secondary" height="1.5rem" width="1.5rem"><path fill-rule="evenodd" d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z" clip-rule="evenodd"></path></svg></button></div><div data-state="closed" id="radix-_R_d37j5_" hidden="" class="pl-3 pr-[2px] collapsible-content" style="animation:none"></div></div></div></nav></div><div class="myst-primary-sidebar-footer flex-none py-6 transition-all duration-700 translate-y-6 opacity-0 ml-3 xl:ml-0 mr-3 max-w-[350px]"><div class="article footer myst-primary-sidebar-footer"><img id="rpbwBqXtqG" style="width:48px;margin-left:auto;margin-right:auto" src="/es/_public/logo-3d5a49f362576ff1963ec7b31fe929b6.png" alt="Luminescent AI" data-canonical-url="logo.png" class=""/><p><a target="_blank" rel="noreferrer" href="https://docs.luminescentai.com" class="link whitespace-nowrap"><span class="link-text whitespace-normal">English</span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="link-icon"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path></svg></a> · <a target="_blank" rel="noreferrer" href="https://zh.luminescentai.com/docs/" class="link whitespace-nowrap"><span class="link-text whitespace-normal">中文</span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="link-icon"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path></svg></a></p></div></div></div></div><main class="article-grid grid-gap"><article class="article-grid subgrid-gap col-screen article content"><div class="hidden"></div><div id="skip-to-frontmatter" aria-label="article frontmatter" class="myst-fm-block mb-8 pt-9"><div class="myst-fm-block-header flex items-center mb-5 min-h-[1.5rem] text-sm font-light"><nav aria-label="Breadcrumb" class="myst-breadcrumbs not-prose min-w-0 mr-2"><ol class="flex flex-wrap items-center gap-1 pl-0 my-0 list-none text-myst-text-secondary"><li class="flex items-center gap-1"><a class="myst-breadcrumbs-link flex items-center gap-1 no-underline text-inherit hover:text-myst-active" href="/es/" data-discover="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon" class="w-4 h-4"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z"></path><path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z"></path></svg><span class="sr-only">Inicio</span></a></li><li class="flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon" class="flex-none w-3 h-3 opacity-60"><path fill-rule="evenodd" d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z" clip-rule="evenodd"></path></svg><span class="flex items-center"><span class="truncate max-w-[12rem]">Cuadernos de tutoriales</span></span></li><li class="flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon" class="flex-none w-3 h-3 opacity-60"><path fill-rule="evenodd" d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z" clip-rule="evenodd"></path></svg><span class="flex items-center"><span class="truncate max-w-[12rem]">Metasuperficies</span></span></li><li class="flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon" class="flex-none w-3 h-3 opacity-60"><path fill-rule="evenodd" d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z" clip-rule="evenodd"></path></svg><span aria-current="page" class="flex items-center text-myst-text"><span class="truncate max-w-[12rem]">Metasuperficie: biblioteca de celdas unitarias para metalentes</span></span></li></ol></nav><div class="flex-grow"></div><div class="myst-fm-block-badges"><a href="https://github.com/paulxshen/Luminescent.jl" title="GitHub Repository: paulxshen/Luminescent.jl" target="_blank" rel="noopener noreferrer" class="myst-fm-github-link text-inherit hover:text-inherit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="1.25rem" height="1.25rem" class="myst-fm-github-icon inline-block mr-1 opacity-60 hover:opacity-100"><path d="M12 2.5c-5.4 0-9.8 4.4-9.8 9.7 0 4.3 2.8 8 6.7 9.2.5.1.7-.2.7-.5v-1.8c-2.4.5-3.1-.6-3.3-1.1-.1-.3-.6-1.1-1-1.4-.3-.2-.8-.6 0-.6s1.3.7 1.5 1c.9 1.5 2.3 1.1 2.8.8.1-.6.3-1.1.6-1.3-2.2-.2-4.4-1.1-4.4-4.8 0-1.1.4-1.9 1-2.6-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1 .8-.2 1.6-.3 2.4-.3.8 0 1.7.1 2.4.3 1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.5 1 2.6 0 3.7-2.3 4.6-4.4 4.8.4.3.7.9.7 1.8V21c0 .3.2.6.7.5 3.9-1.3 6.6-4.9 6.6-9.2 0-5.4-4.4-9.8-9.8-9.8z"></path></svg></a></div><a href="https://github.com/paulxshen/Luminescent.jl/edit/main/docs/_es/metalens.md" title="Edit This Page" target="_blank" rel="noopener noreferrer" class="myst-fm-edit-link text-inherit hover:text-inherit"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" width="1.25rem" height="1.25rem" class="myst-fm-edit-icon inline-block mr-1 opacity-60 hover:opacity-100"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"></path></svg></a><div class="myst-fm-downloads-dropdown relative flex inline-block mx-1 grow-0" data-headlessui-state=""><button class="myst-fm-downloads-button relative ml-2 -mr-1" id="headlessui-menu-button-_R_5p3pj5_" type="button" aria-haspopup="menu" aria-expanded="false" data-headlessui-state=""><span class="sr-only">Downloads</span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" width="1.25rem" height="1.25rem" class="myst-fm-downloads-icon stroke-myst-text-tertiary hover:stroke-myst-text"><title>Download</title><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"></path></svg></button></div></div><h1 class="myst-fm-block-title mb-0">Metasuperficie: biblioteca de celdas unitarias para metalentes</h1></div><div class="block my-10 lg:sticky lg:z-10 lg:h-0 lg:pt-0 lg:my-0 lg:ml-10 lg:col-margin-right" style="top:60px"><nav></nav></div><div id="skip-to-article"></div><p>Nanopilares de silicio sobre vidrio a 1550 nm. Se realiza un barrido del radio de los pilares para construir una biblioteca de fase de transmisión y, a partir de ella, se diseña el trazado de una metalente hiperbólica</p><div class="relative myst-code group not-prose my-5 text-sm shadow hover:shadow-md dark:shadow-2xl bg-stone-200/10"><div aria-label="code block content" class="block overflow-auto p-3 myst-code-body hljs"><pre style="background-color:#fff;padding:0;margin:0;background:transparent"><code class="language-python" style="white-space:pre">import os
-import numpy as np
-import matplotlib.pyplot as plt
 
-import gdsfactory as gf
-from gdsfactory.technology import LogicalLayer, LayerLevel, LayerStack
-import luminescent as lumi
-lumi.app()
-here = os.path.dirname(os.path.abspath(__file__))
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.luminescentai.com/es/metalens/">
+      
+      
+      
+      
+        <link rel="prev" href="../FSS/">
+      
+      
+        <link rel="next" href="../stub_filter/">
+      
+      
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/" hreflang="en">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/es/" hreflang="es">
+        
+          <link rel="alternate" href="https://zh.luminescentai.com/docs/" hreflang="zh">
+        
+      
+      
+      <link rel="icon" href="../logo.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>Metasuperficie: biblioteca de celdas unitarias para metalentes - Lumi FDTD</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+      
+      
 
-# simulation folder
-root = os.path.join(here, &quot;runs&quot;)
 
-# dims [um]
-# length units are arbitrary so long as they&#x27;re consistent
-P = 0.7  # periodicity, subwavelength in substrate (P &lt; wavelength / n_sub) so no diffraction
-h = 1.0  # pillar height
-radii = np.linspace(0.08, 0.3, 4)  # pillar radii to sweep
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
 
-# wavelengths [um]
-# spectrum computed from single FDTD run. more wavelengths slightly increases runtime
-wavelength = 1.55
-bandwidth = 0.1
-nwls = 11
-wavelengths = np.linspace(wavelength - bandwidth / 2, wavelength + bandwidth / 2, nwls)
-
-# quarter circle polygon
-def quarter_circle(r, n=32):
-    t = np.linspace(0, np.pi / 2, n)
-    return [(0, 0)] + list(zip(r * np.cos(t), r * np.sin(t)))
-
-def setup(path, wavelength, wavelengths, P, h, r, plot=False):
-    # simulation parameters
-    nres = 8
-    shutoff = 3e-3
-    tmax = 1000  # max time [periods]
-    PML_decay = 0.001
-    shot_every = 10  # movie [periods]
-    views = [lumi.view(&quot;Ex&quot;, y=0), lumi.view(&quot;Ex&quot;, z=h / 2)]
-
-    # simulate 1/4 unit cell. x- y- are symmetry planes, x+ y+ are periodic cell edges (also symmetry planes)
-    # Ex polarized normal incidence: PEC on x walls, PMC on y walls
-    boundaries = [&quot;PEC&quot;, &quot;PMC&quot;, &quot;PML&quot;]
-
-    # margins
-    # gap keeps evanescent near field away from monitors
-    gap = 1.0
-    source_offset = 0.5
-
-    # vertical dims. illuminated from substrate side, transmits into air
-    z_o1 = -gap
-    z_o2 = h + gap
-    zmin = z_o1 - source_offset
-    zmax = z_o2
-
-    # materials
-    background = &quot;air&quot;
-    materials = lumi.MATERIALS
-    dx=.02
-    materials[&quot;Si&quot;][&#x27;dx&#x27;]=dx
-
-    # layers
-    PILLAR = 1, 0
-    SUB = 2, 0
-    layer_stack = LayerStack(
-        layers={
-            &quot;pillar&quot;: LayerLevel(
-                layer=LogicalLayer(layer=PILLAR),
-                thickness=h,
-                zmin=0,
-                material=&quot;Si&quot;,
-                mesh_order=1,
-            ),
-            &quot;sub&quot;: LayerLevel(
-                layer=LogicalLayer(layer=SUB),
-                thickness=-zmin,
-                zmin=zmin,
-                material=&quot;SiO2&quot;,
-                mesh_order=2,
-            ),
-        }
-    )
-
-    # make component in gdsfactory
-    # 1/4 of pillar unit cell
-    c = gf.Component()
-    c.add_polygon(quarter_circle(r), layer=PILLAR)
-    c.add_polygon([(0, 0), (0, P / 2), (P / 2, P / 2), (P / 2, 0)], layer=SUB)
-    if plot:
-        c.plot(return_fig=True).savefig(os.path.join(here, &quot;layout.png&quot;))
-
-    bbox = c.bbox_np().tolist()
-    bbox[0].append(zmin)
-    bbox[1].append(zmax)
-
-    # sources, monitors
-    # normally incident plane wave over 1/4 cell: Ex, Hy uniform. Hy = n Ex in medium of index n
-    nx = ny = round(P / 2 / dx)
-    a = np.ones((nx, ny))
-    frames = [
-        lumi.plane_frame(
-            &quot;sub_wave&quot;,
-            start=[0, 0],
-            stop=[P / 2, P / 2],
-            boundaries=[&quot;PEC&quot;, &quot;PMC&quot;],
-            modes=[[{&quot;Ex&quot;: a, &quot;Hy&quot;: materials[&quot;SiO2&quot;][&quot;n&quot;] * a}]],
-        ),
-        lumi.plane_frame(
-            &quot;air_wave&quot;,
-            start=[0, 0],
-            stop=[P / 2, P / 2],
-            boundaries=[&quot;PEC&quot;, &quot;PMC&quot;],
-            modes=[[{&quot;Ex&quot;: a, &quot;Hy&quot;: a}]],
-        ),
-    ]
-
-    # basis rows: local x, local y, outward normal
-    basis_top = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
-    basis_bottom = [[-1, 0, 0], [0, 1, 0], [0, 0, -1]]
-
-    sources = [
-        lumi.source(
-            &quot;o1&quot;, [0, 0, z_o1 - source_offset], basis_bottom,
-            frame=&quot;sub_wave&quot;,
-            mirror=&quot;x&quot;,
-            wl=wavelength,
-            bandwidth=max(max(wavelengths) - min(wavelengths), wavelength / 8),
-        )
-    ]
-
-    monitors = [
-        lumi.monitor(&quot;o1&quot;, [0, 0, z_o1], basis_bottom, frame=&quot;sub_wave&quot;, mirror=&quot;x&quot;),
-        lumi.monitor(&quot;o2&quot;, [0, 0, z_o2], basis_top, frame=&quot;air_wave&quot;),
-    ]
-
-    # writes .obj mesh files from gdsfactory component
-    c.flatten()
-    lumi.mesh(path, c, layer_stack, materials, zmin, zmax)
-
-    # writes setup file
-    lumi.setup(
-        path=path,
-        wl=wavelength,
-        wls=wavelengths,
-        materials=materials,
-        background=background,
-        boundaries=boundaries,
-        bbox=bbox,
-        #
-        frames=frames,
-        sources=sources,
-        monitors=monitors,
-        #
-        nres=nres,
-        PML_decay=PML_decay,
-        #
-        views=views,
-        shot_every=shot_every,
-        tmax=tmax,
-        shutoff=shutoff,
-    )
-
-paths = [os.path.join(root, f&quot;r{r:.3f}&quot;) for r in radii]
-for i, (path, r) in enumerate(zip(paths, radii)):
-    setup(path, wavelength, wavelengths, P, h, r, plot=i == len(radii) - 1)</code></pre></div><button title="Copy to Clipboard" class="inline-flex items-center opacity-0 group-hover:opacity-100 hover:opacity-100 focus:opacity-100 active:opacity-100 cursor-pointer ml-2 transition-color duration-200 ease-in-out text-myst-link-underline hover:text-myst-link-hover absolute right-1 myst-code-copy-icon top-1" aria-pressed="false" aria-label="Copy code to clipboard"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75"></path></svg></button></div><img id="ht5Q6pJphY" style="margin-left:auto;margin-right:auto" src="/es/_public/metalens_layout-418a3330e4f1aa8ce1c58e0e7138a88e.png" alt="diseño" data-canonical-url="img/metalens_layout.png" class=""/><div class="relative myst-code group not-prose my-5 text-sm shadow hover:shadow-md dark:shadow-2xl bg-stone-200/10"><div aria-label="code block content" class="block overflow-auto p-3 myst-code-body hljs"><pre style="background-color:#fff;padding:0;margin:0;background:transparent"><code class="language-python" style="white-space:pre">for path in paths:
-    lumi.solve(path)</code></pre></div><button title="Copy to Clipboard" class="inline-flex items-center opacity-0 group-hover:opacity-100 hover:opacity-100 focus:opacity-100 active:opacity-100 cursor-pointer ml-2 transition-color duration-200 ease-in-out text-myst-link-underline hover:text-myst-link-hover absolute right-1 myst-code-copy-icon top-1" aria-pressed="false" aria-label="Copy code to clipboard"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75"></path></svg></button></div><div class="relative myst-code group not-prose my-5 text-sm shadow hover:shadow-md dark:shadow-2xl bg-stone-200/10"><div aria-label="code block content" class="block overflow-auto p-3 myst-code-body hljs"><pre style="background-color:#fff;padding:0;margin:0;background:transparent"><code class="language-python" style="white-space:pre"># S21 at center wavelength for each radius
-mid = nwls // 2
-S21 = []
-for path in paths:
-    sol = lumi.load(path)
-    o1 = sol[&quot;monitors&quot;][&quot;o1&quot;]
-    o2 = sol[&quot;monitors&quot;][&quot;o2&quot;]
-    # + denotes outgoing mode (wrt port monitor outward normal), - incoming
-    S21.append((o2[&quot;modal&quot;][0][&quot;+&quot;] / o1[&quot;modal&quot;][0][&quot;-&quot;])[mid])
-S21 = np.array(S21)
-
-# transmission relative to smallest pillar, oriented so larger pillars mean more phase delay
-t = S21 / S21[0]
-if np.unwrap(np.angle(t))[-1] &lt; 0:
-    t = np.conj(t)
-delay = np.unwrap(np.angle(t))
-print(f&quot;phase coverage: {delay.max() - delay.min():.2f} rad ({(delay.max() - delay.min()) / (2 * np.pi):.2f} x 2pi)&quot;)
-
-# pillar library: phase delay and transmission vs radius
-fig, ax = plt.subplots()
-ax.plot(radii, delay, &quot;o-&quot;)
-ax.set_xlabel(&quot;pillar radius [um]&quot;)
-ax.set_ylabel(&quot;phase delay [rad]&quot;)
-ax2 = ax.twinx()
-ax2.plot(radii, np.abs(S21) ** 2, &quot;s--&quot;, color=&quot;C1&quot;)
-ax2.set_ylabel(&quot;|S21|²&quot;, color=&quot;C1&quot;)
-fig.savefig(os.path.join(here, &quot;library.png&quot;), bbox_inches=&quot;tight&quot;)</code></pre></div><button title="Copy to Clipboard" class="inline-flex items-center opacity-0 group-hover:opacity-100 hover:opacity-100 focus:opacity-100 active:opacity-100 cursor-pointer ml-2 transition-color duration-200 ease-in-out text-myst-link-underline hover:text-myst-link-hover absolute right-1 myst-code-copy-icon top-1" aria-pressed="false" aria-label="Copy code to clipboard"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75"></path></svg></button></div><div class="relative myst-code group not-prose my-5 text-sm shadow hover:shadow-md dark:shadow-2xl bg-stone-200/10"><div aria-label="code block content" class="block overflow-auto p-3 myst-code-body hljs"><pre style="background-color:#fff;padding:0;margin:0;background:transparent"><code class="language-text" style="white-space:pre">phase coverage: 1.90 rad (0.30 x 2pi)</code></pre></div><button title="Copy to Clipboard" class="inline-flex items-center opacity-0 group-hover:opacity-100 hover:opacity-100 focus:opacity-100 active:opacity-100 cursor-pointer ml-2 transition-color duration-200 ease-in-out text-myst-link-underline hover:text-myst-link-hover absolute right-1 myst-code-copy-icon top-1" aria-pressed="false" aria-label="Copy code to clipboard"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75"></path></svg></button></div><img id="A92cXv6voY" style="margin-left:auto;margin-right:auto" src="/es/_public/metalens_library-8e44a39ddf7e6c3c19619b36b502786c.png" alt="biblioteca" data-canonical-url="img/metalens_library.png" class=""/><div class="relative myst-code group not-prose my-5 text-sm shadow hover:shadow-md dark:shadow-2xl bg-stone-200/10"><div aria-label="code block content" class="block overflow-auto p-3 myst-code-body hljs"><pre style="background-color:#fff;padding:0;margin:0;background:transparent"><code class="language-python" style="white-space:pre">D = 20  # lens diameter [um]
-f = 20  # focal length [um]
-
-# library transmission normalized to max amplitude
-lib = t * np.abs(S21) / np.abs(S21).max()
-
-PILLAR = 1, 0
-lens = gf.Component()
-xs = np.arange(-D / 2, D / 2 + P / 2, P)
-for x in xs:
-    for y in xs:
-        rho = np.hypot(x, y)
-        if rho &gt; D / 2:
-            continue
-        # center delayed most: edge rays travel farther to focus
-        target = np.exp(-1j * 2 * np.pi / wavelength * (np.hypot(rho, f) - f))
-        r = radii[np.argmin(np.abs(lib - target))]
-        tt = np.linspace(0, 2 * np.pi, 64, endpoint=False)
-        lens.add_polygon(list(zip(x + r * np.cos(tt), y + r * np.sin(tt))), layer=PILLAR)
-
-lens.plot(return_fig=True).savefig(os.path.join(here, &quot;lens.png&quot;))
-lens.write_gds(os.path.join(root, &quot;metalens.gds&quot;))</code></pre></div><button title="Copy to Clipboard" class="inline-flex items-center opacity-0 group-hover:opacity-100 hover:opacity-100 focus:opacity-100 active:opacity-100 cursor-pointer ml-2 transition-color duration-200 ease-in-out text-myst-link-underline hover:text-myst-link-hover absolute right-1 myst-code-copy-icon top-1" aria-pressed="false" aria-label="Copy code to clipboard"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75"></path></svg></button></div><img id="Pm6xUWRVfc" style="margin-left:auto;margin-right:auto" src="/es/_public/metalens_lens-07cc2df384d3fffb08b01ad3a0c282f5.png" alt="lente" data-canonical-url="img/metalens_lens.png" class=""/><a target="_blank" rel="noreferrer" href="/es/_public/metalens-a42d95bc1360984bb6f50ed225fd7a22.png" class="link whitespace-nowrap"><span class="link-text whitespace-normal"><img id="qNkESqNVrL" style="margin-left:auto;margin-right:auto" src="/es/_public/metalens-a42d95bc1360984bb6f50ed225fd7a22.png" alt="GUI" data-canonical-url="img/metalens.png" class=""/></span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="link-icon"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"></path></svg></a><div class="myst-backmatter-parts"></div><div class="myst-footer-links flex pt-10 mb-10 space-x-4"><a class="myst-footer-link flex-1 block p-4 font-normal text-myst-text-secondary no-underline border border-myst-border rounded shadow-sm group hover:border-myst-active hover:text-myst-active hover:shadow-lg myst-footer-link-prev" aria-label="Previous: Metasuperficie: superficie selectiva en frecuencia (FSS) de microondas" href="/es/fss" data-discover="true"><div class="flex h-full align-middle"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" width="1.5rem" height="1.5rem" class="myst-footer-link-icon self-center transition-transform group-hover:-translate-x-1 shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"></path></svg><div class="flex-grow text-right"><div class="myst-footer-link-group text-xs text-myst-text-tertiary">Metasuperficies</div>Metasuperficie: superficie selectiva en frecuencia (FSS) de microondas</div></div></a><a class="myst-footer-link flex-1 block p-4 font-normal text-myst-text-secondary no-underline border border-myst-border rounded shadow-sm group hover:border-myst-active hover:text-myst-active hover:shadow-lg myst-footer-link-next" aria-label="Next: Microtira de RF: filtro de stub de cuarto de onda" href="/es/stub-filter" data-discover="true"><div class="flex h-full align-middle"><div class="flex-grow"><div class="myst-footer-link-group text-xs text-myst-text-tertiary">Circuitos de RF</div>Microtira de RF: filtro de stub de cuarto de onda</div><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" width="1.5rem" height="1.5rem" class="myst-footer-link-icon self-center transition-transform group-hover:translate-x-1 shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"></path></svg></div></a></div></article></main><script>((e,t)=>{if(!window.history.state||!window.history.state.key){let e=Math.random().toString(32).slice(2);window.history.replaceState({key:e},``)}try{let n=JSON.parse(sessionStorage.getItem(e)||`{}`)[t||window.history.state.key];typeof n==`number`&&window.scrollTo(0,n)}catch(t){console.error(t),sessionStorage.removeItem(e)}})("react-router-scroll-positions", null)</script><script>window.__reactRouterContext = {"basename":"/es/","future":{"unstable_enableNodeReadableStream":false,"unstable_optimizeDeps":false},"routeDiscovery":{"mode":"initial"},"ssr":true,"isSpaMode":false};window.__reactRouterContext.stream = new ReadableStream({start(controller){window.__reactRouterContext.streamController = controller;}}).pipeThrough(new TextEncoderStream());</script><script type="module" async="">import "/es/_assets/manifest-hicbBfIgCds2JIKbdBXMb6K-Cy-BD6PnwROXiqFL_i4.js";
-import * as route0 from "/es/_assets/root-BM0TnMvp.js";
-import * as route1 from "/es/_assets/_-CP2Ae-o-.js";
+    
+    
+  </head>
   
-  window.__reactRouterRouteModules = {"root":route0,"routes/$":route1};
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Saltar a contenido
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
 
-import("/es/_assets/entry.client-B-ypViXh.js");</script><!--$?--><template id="B:0"></template><!--/$--><script id="_R_">requestAnimationFrame(function(){$RT=performance.now()});</script><div hidden id="S:0"><script>window.__reactRouterContext.streamController.enqueue("[{\"_1\":2,\"_3\":-5,\"_4\":-5},\"loaderData\",{\"_5\":6,\"_7\":8},\"actionData\",\"errors\",\"root\",{\"_9\":439,\"_440\":441,\"_442\":254,\"_443\":444},\"routes/$\",{\"_9\":10,\"_11\":12,\"_13\":14},\"config\",{\"_187\":68,\"_364\":365,\"_366\":367,\"_368\":369,\"_370\":371,\"_372\":373,\"_374\":375},\"page\",{\"_187\":68,\"_188\":189,\"_190\":191,\"_56\":95,\"_192\":193,\"_194\":195,\"_196\":197,\"_198\":199,\"_200\":201,\"_202\":203,\"_204\":205,\"_13\":-7},\"project\",{\"_15\":16,\"_17\":18,\"_19\":20,\"_21\":22,\"_23\":24,\"_25\":26,\"_27\":28,\"_29\":29,\"_30\":31},\"github\",\"https://github.com/paulxshen/Luminescent.jl\",\"id\",\"8bcd1e0b-60a3-45a7-b533-dda6ec9da888\",\"toc\",[135,136,137,138,139,140],\"thumbnail\",\"/es/_public/simulation-1bd5756f8c347d181d7457e256c75ee1.gif\",\"exports\",[],\"bibliography\",[],\"title\",\"Inicio\",\"index\",\"pages\",[32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55],{\"_56\":132,\"_27\":133,\"_59\":60,\"_61\":60,\"_21\":60,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":134,\"_67\":83},{\"_56\":129,\"_27\":130,\"_59\":60,\"_61\":60,\"_21\":60,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":131,\"_67\":83},{\"_56\":126,\"_27\":127,\"_59\":60,\"_61\":60,\"_21\":60,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":128,\"_67\":83},{\"_67\":83,\"_27\":125},{\"_67\":81,\"_27\":124},{\"_56\":120,\"_27\":121,\"_59\":60,\"_61\":60,\"_21\":122,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":123,\"_67\":68},{\"_56\":116,\"_27\":117,\"_59\":60,\"_61\":60,\"_21\":118,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":119,\"_67\":68},{\"_56\":112,\"_27\":113,\"_59\":60,\"_61\":60,\"_21\":114,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":115,\"_67\":68},{\"_56\":108,\"_27\":109,\"_59\":60,\"_61\":60,\"_21\":110,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":111,\"_67\":68},{\"_56\":104,\"_27\":105,\"_59\":60,\"_61\":60,\"_21\":106,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":107,\"_67\":68},{\"_67\":81,\"_27\":103},{\"_56\":99,\"_27\":100,\"_59\":60,\"_61\":60,\"_21\":101,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":102,\"_67\":68},{\"_56\":95,\"_27\":96,\"_59\":60,\"_61\":60,\"_21\":97,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":98,\"_67\":68},{\"_67\":81,\"_27\":94},{\"_56\":90,\"_27\":91,\"_59\":60,\"_61\":60,\"_21\":92,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":93,\"_67\":68},{\"_67\":81,\"_27\":89},{\"_56\":85,\"_27\":86,\"_59\":60,\"_61\":60,\"_21\":87,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":88,\"_67\":68},{\"_67\":83,\"_27\":84},{\"_67\":81,\"_27\":82},{\"_56\":78,\"_27\":79,\"_59\":60,\"_61\":60,\"_21\":60,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":80,\"_67\":68},{\"_56\":75,\"_27\":76,\"_59\":60,\"_61\":60,\"_21\":60,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":77,\"_67\":68},{\"_56\":72,\"_27\":73,\"_59\":60,\"_61\":60,\"_21\":60,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":74,\"_67\":68},{\"_56\":69,\"_27\":70,\"_59\":60,\"_61\":60,\"_21\":60,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":71,\"_67\":68},{\"_56\":57,\"_27\":58,\"_59\":60,\"_61\":60,\"_21\":60,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":66,\"_67\":68},\"slug\",\"bmk-ring\",\"Benchmark de resonador en anillo\",\"description\",\"\",\"date\",\"thumbnailOptimized\",\"banner\",\"bannerOptimized\",\"tags\",[],\"level\",3,\"bmk-directional-coupler\",\"Benchmark del acoplador direccional\",[],\"bmk-mode-converter\",\"Benchmark del convertidor de modos\",[],\"bmk-mmi\",\"Benchmark de MMI 2×2\",[],\"benchmark\",\"Informe de benchmark\",[],2,\"Fotónica de silicio\",1,\"Cuadernos de referencia\",\"gc-invd\",\"Acoplador de red diseñado inversamente: región de diseño cuadrada\",\"/es/_public/GC_invd_out1-732acd5f05ccc3f6886f86919851e465.png\",[],\"Diseño inverso\",\"stub-filter\",\"Microtira de RF: filtro de stub de cuarto de onda\",\"/es/_public/stub_filter_layout-25e892518a4bdc8baa6c298e3d188abf.png\",[],\"Circuitos de RF\",\"metalens\",\"Metasuperficie: biblioteca de celdas unitarias para metalentes\",\"/es/_public/metalens_layout-418a3330e4f1aa8ce1c58e0e7138a88e.png\",[],\"fss\",\"Metasuperficie: superficie selectiva en frecuencia (FSS) de microondas\",\"/es/_public/FSS_layout-3a6a985c7b6375fb9fad66766e876592.png\",[],\"Metasuperficies\",\"tfln-coupler\",\"Acoplador direccional (TFLN anisótropo): barrido de parámetros\",\"/es/_public/TFLN_coupler_layout-1c7b05d3f72738963b44818af3e3867e.png\",[],\"ring\",\"Resonador de micro-anillo\",\"/es/_public/ring_layout-0ff38c1cd799e90fca52256125eaaaf1.png\",[],\"gc\",\"Acoplador de red estándar: optimización de parámetros\",\"/es/_public/GC_layout-b014bee5cfe1fb2cf201a6bee3045992.png\",[],\"soi-coupler\",\"Acoplador direccional SOI: comparación con Tidy3D\",\"/es/_public/SOI_coupler_layout-9b8e62bab245a3ca5c6f16463e96ed23.png\",[],\"bend\",\"Curva de guía de onda: inicio rápido\",\"/es/_public/bend_layout-2a320f63b2506c56bc2f4555834c5497.png\",[],\"Circuitos fotónicos\",\"Cuadernos de tutoriales\",\"api\",\"Referencia de la API\",[],\"guide\",\"Guía de uso\",[],\"fdtd-setup\",\"Instalación\",[],{\"_150\":186},{\"_150\":185},{\"_150\":184},{\"_150\":183},{\"_141\":156,\"_27\":125},{\"_141\":142,\"_27\":84},\"children\",[143],{\"_141\":144,\"_27\":82},[145,146,147,148,149],{\"_150\":155},{\"_150\":154},{\"_150\":153},{\"_150\":152},{\"_150\":151},\"file\",\"bmk_ring.ipynb\",\"bmk_directional_coupler.ipynb\",\"bmk_mode_converter.ipynb\",\"bmk_mmi.ipynb\",\"benchmark.md\",[157,158,159,160],{\"_141\":172,\"_27\":124},{\"_141\":167,\"_27\":103},{\"_141\":164,\"_27\":94},{\"_141\":161,\"_27\":89},[162],{\"_150\":163},\"GC_invd.md\",[165],{\"_150\":166},\"stub_filter.md\",[168,169],{\"_150\":171},{\"_150\":170},\"metalens.md\",\"FSS.md\",[173,174,175,176,177],{\"_150\":182},{\"_150\":181},{\"_150\":180},{\"_150\":179},{\"_150\":178},\"TFLN_coupler.md\",\"ring.md\",\"GC.md\",\"SOI_coupler.md\",\"bend.md\",\"api.md\",\"guide.md\",\"fdtd_setup.md\",\"index.md\",\"version\",\"kind\",\"Article\",\"sha256\",\"77f9ea64fa7d1df92fad2cbcb82722ce83a55c062a7c11ed1f7579a9f6fa8684\",\"location\",\"/metalens.md\",\"dependencies\",[],\"frontmatter\",{\"_27\":96,\"_348\":349,\"_15\":16,\"_350\":351,\"_352\":353,\"_354\":355,\"_21\":97,\"_23\":356},\"mdast\",{\"_223\":5,\"_141\":224,\"_225\":226},\"references\",{\"_217\":218},\"footer\",{\"_206\":207},\"domain\",\"http://pre.render\",\"navigation\",{\"_208\":209,\"_210\":211},\"prev\",{\"_27\":100,\"_212\":-7,\"_213\":216,\"_215\":103},\"next\",{\"_27\":91,\"_212\":-7,\"_213\":214,\"_215\":94},\"short_title\",\"url\",\"/stub-filter\",\"group\",\"/fss\",\"cite\",{\"_219\":220,\"_221\":222},\"order\",[],\"data\",{},\"type\",[227],\"key\",\"YVmLnMiI0C\",{\"_223\":228,\"_141\":229,\"_225\":230},\"block\",[231,232,233,234,235,236,237,238,239,240],\"Jvd4a0FsPf\",{\"_223\":241,\"_242\":337,\"_141\":338,\"_225\":339},{\"_223\":282,\"_283\":284,\"_285\":330,\"_242\":331,\"_225\":332},{\"_223\":258,\"_213\":97,\"_259\":323,\"_242\":324,\"_225\":325,\"_251\":326},{\"_223\":282,\"_283\":284,\"_285\":316,\"_242\":317,\"_225\":318},{\"_223\":282,\"_283\":284,\"_285\":309,\"_242\":310,\"_225\":311},{\"_223\":282,\"_283\":301,\"_285\":302,\"_242\":303,\"_225\":304},{\"_223\":258,\"_213\":293,\"_259\":294,\"_242\":295,\"_225\":296,\"_251\":297},{\"_223\":282,\"_283\":284,\"_285\":286,\"_242\":287,\"_225\":288},{\"_223\":258,\"_213\":274,\"_259\":275,\"_242\":276,\"_225\":277,\"_251\":278},{\"_223\":241,\"_242\":243,\"_141\":244,\"_225\":245},\"paragraph\",\"position\",{\"_263\":272,\"_265\":273},[246],\"hTxSZ6O2fi\",{\"_223\":247,\"_213\":248,\"_242\":249,\"_141\":250,\"_251\":252,\"_253\":254,\"_255\":150,\"_225\":256},\"link\",\"/es/_public/metalens-a42d95bc1360984bb6f50ed225fd7a22.png\",{\"_263\":270,\"_265\":271},[257],\"urlSource\",\"img/metalens.png\",\"static\",true,\"protocol\",\"xqOFNyUIjK\",{\"_223\":258,\"_213\":248,\"_259\":260,\"_242\":261,\"_225\":262,\"_251\":252},\"image\",\"alt\",\"GUI\",{\"_263\":264,\"_265\":266},\"qNkESqNVrL\",\"start\",{\"_267\":268,\"_269\":83},\"end\",{\"_267\":268,\"_269\":83},\"line\",243,\"column\",{\"_267\":268,\"_269\":83},{\"_267\":268,\"_269\":83},{\"_267\":268,\"_269\":83},{\"_267\":268,\"_269\":83},\"/es/_public/metalens_lens-07cc2df384d3fffb08b01ad3a0c282f5.png\",\"lente\",{\"_263\":279,\"_265\":280},\"Pm6xUWRVfc\",\"img/metalens_lens.png\",{\"_267\":281,\"_269\":83},{\"_267\":281,\"_269\":83},241,\"code\",\"lang\",\"python\",\"value\",\"D = 20  # lens diameter [um]\\nf = 20  # focal length [um]\\n\\n# library transmission normalized to max amplitude\\nlib = t * np.abs(S21) / np.abs(S21).max()\\n\\nPILLAR = 1, 0\\nlens = gf.Component()\\nxs = np.arange(-D / 2, D / 2 + P / 2, P)\\nfor x in xs:\\n    for y in xs:\\n        rho = np.hypot(x, y)\\n        if rho \u003e D / 2:\\n            continue\\n        # center delayed most: edge rays travel farther to focus\\n        target = np.exp(-1j * 2 * np.pi / wavelength * (np.hypot(rho, f) - f))\\n        r = radii[np.argmin(np.abs(lib - target))]\\n        tt = np.linspace(0, 2 * np.pi, 64, endpoint=False)\\n        lens.add_polygon(list(zip(x + r * np.cos(tt), y + r * np.sin(tt))), layer=PILLAR)\\n\\nlens.plot(return_fig=True).savefig(os.path.join(here, \\\"lens.png\\\"))\\nlens.write_gds(os.path.join(root, \\\"metalens.gds\\\"))\",{\"_263\":289,\"_265\":290},\"Ibqa1eExkr\",{\"_267\":292,\"_269\":83},{\"_267\":291,\"_269\":83},239,216,\"/es/_public/metalens_library-8e44a39ddf7e6c3c19619b36b502786c.png\",\"biblioteca\",{\"_263\":298,\"_265\":299},\"A92cXv6voY\",\"img/metalens_library.png\",{\"_267\":300,\"_269\":83},{\"_267\":300,\"_269\":83},214,\"text\",\"phase coverage: 1.90 rad (0.30 x 2pi)\",{\"_263\":305,\"_265\":306},\"GQ0wD9lGOI\",{\"_267\":308,\"_269\":83},{\"_267\":307,\"_269\":83},212,210,\"# S21 at center wavelength for each radius\\nmid = nwls // 2\\nS21 = []\\nfor path in paths:\\n    sol = lumi.load(path)\\n    o1 = sol[\\\"monitors\\\"][\\\"o1\\\"]\\n    o2 = sol[\\\"monitors\\\"][\\\"o2\\\"]\\n    # + denotes outgoing mode (wrt port monitor outward normal), - incoming\\n    S21.append((o2[\\\"modal\\\"][0][\\\"+\\\"] / o1[\\\"modal\\\"][0][\\\"-\\\"])[mid])\\nS21 = np.array(S21)\\n\\n# transmission relative to smallest pillar, oriented so larger pillars mean more phase delay\\nt = S21 / S21[0]\\nif np.unwrap(np.angle(t))[-1] \u003c 0:\\n    t = np.conj(t)\\ndelay = np.unwrap(np.angle(t))\\nprint(f\\\"phase coverage: {delay.max() - delay.min():.2f} rad ({(delay.max() - delay.min()) / (2 * np.pi):.2f} x 2pi)\\\")\\n\\n# pillar library: phase delay and transmission vs radius\\nfig, ax = plt.subplots()\\nax.plot(radii, delay, \\\"o-\\\")\\nax.set_xlabel(\\\"pillar radius [um]\\\")\\nax.set_ylabel(\\\"phase delay [rad]\\\")\\nax2 = ax.twinx()\\nax2.plot(radii, np.abs(S21) ** 2, \\\"s--\\\", color=\\\"C1\\\")\\nax2.set_ylabel(\\\"|S21|²\\\", color=\\\"C1\\\")\\nfig.savefig(os.path.join(here, \\\"library.png\\\"), bbox_inches=\\\"tight\\\")\",{\"_263\":312,\"_265\":313},\"vSlVVkVDk9\",{\"_267\":315,\"_269\":83},{\"_267\":314,\"_269\":83},208,180,\"for path in paths:\\n    lumi.solve(path)\",{\"_263\":319,\"_265\":320},\"xPxa7bi8z7\",{\"_267\":322,\"_269\":83},{\"_267\":321,\"_269\":83},178,175,\"diseño\",{\"_263\":327,\"_265\":328},\"ht5Q6pJphY\",\"img/metalens_layout.png\",{\"_267\":329,\"_269\":83},{\"_267\":329,\"_269\":83},173,\"import os\\nimport numpy as np\\nimport matplotlib.pyplot as plt\\n\\nimport gdsfactory as gf\\nfrom gdsfactory.technology import LogicalLayer, LayerLevel, LayerStack\\nimport luminescent as lumi\\nlumi.app()\\nhere = os.path.dirname(os.path.abspath(__file__))\\n\\n# simulation folder\\nroot = os.path.join(here, \\\"runs\\\")\\n\\n# dims [um]\\n# length units are arbitrary so long as they're consistent\\nP = 0.7  # periodicity, subwavelength in substrate (P \u003c wavelength / n_sub) so no diffraction\\nh = 1.0  # pillar height\\nradii = np.linspace(0.08, 0.3, 4)  # pillar radii to sweep\\n\\n# wavelengths [um]\\n# spectrum computed from single FDTD run. more wavelengths slightly increases runtime\\nwavelength = 1.55\\nbandwidth = 0.1\\nnwls = 11\\nwavelengths = np.linspace(wavelength - bandwidth / 2, wavelength + bandwidth / 2, nwls)\\n\\n# quarter circle polygon\\ndef quarter_circle(r, n=32):\\n    t = np.linspace(0, np.pi / 2, n)\\n    return [(0, 0)] + list(zip(r * np.cos(t), r * np.sin(t)))\\n\\ndef setup(path, wavelength, wavelengths, P, h, r, plot=False):\\n    # simulation parameters\\n    nres = 8\\n    shutoff = 3e-3\\n    tmax = 1000  # max time [periods]\\n    PML_decay = 0.001\\n    shot_every = 10  # movie [periods]\\n    views = [lumi.view(\\\"Ex\\\", y=0), lumi.view(\\\"Ex\\\", z=h / 2)]\\n\\n    # simulate 1/4 unit cell. x- y- are symmetry planes, x+ y+ are periodic cell edges (also symmetry planes)\\n    # Ex polarized normal incidence: PEC on x walls, PMC on y walls\\n    boundaries = [\\\"PEC\\\", \\\"PMC\\\", \\\"PML\\\"]\\n\\n    # margins\\n    # gap keeps evanescent near field away from monitors\\n    gap = 1.0\\n    source_offset = 0.5\\n\\n    # vertical dims. illuminated from substrate side, transmits into air\\n    z_o1 = -gap\\n    z_o2 = h + gap\\n    zmin = z_o1 - source_offset\\n    zmax = z_o2\\n\\n    # materials\\n    background = \\\"air\\\"\\n    materials = lumi.MATERIALS\\n    dx=.02\\n    materials[\\\"Si\\\"]['dx']=dx\\n\\n    # layers\\n    PILLAR = 1, 0\\n    SUB = 2, 0\\n    layer_stack = LayerStack(\\n        layers={\\n            \\\"pillar\\\": LayerLevel(\\n                layer=LogicalLayer(layer=PILLAR),\\n                thickness=h,\\n                zmin=0,\\n                material=\\\"Si\\\",\\n                mesh_order=1,\\n            ),\\n            \\\"sub\\\": LayerLevel(\\n                layer=LogicalLayer(layer=SUB),\\n                thickness=-zmin,\\n                zmin=zmin,\\n                material=\\\"SiO2\\\",\\n                mesh_order=2,\\n            ),\\n        }\\n    )\\n\\n    # make component in gdsfactory\\n    # 1/4 of pillar unit cell\\n    c = gf.Component()\\n    c.add_polygon(quarter_circle(r), layer=PILLAR)\\n    c.add_polygon([(0, 0), (0, P / 2), (P / 2, P / 2), (P / 2, 0)], layer=SUB)\\n    if plot:\\n        c.plot(return_fig=True).savefig(os.path.join(here, \\\"layout.png\\\"))\\n\\n    bbox = c.bbox_np().tolist()\\n    bbox[0].append(zmin)\\n    bbox[1].append(zmax)\\n\\n    # sources, monitors\\n    # normally incident plane wave over 1/4 cell: Ex, Hy uniform. Hy = n Ex in medium of index n\\n    nx = ny = round(P / 2 / dx)\\n    a = np.ones((nx, ny))\\n    frames = [\\n        lumi.plane_frame(\\n            \\\"sub_wave\\\",\\n            start=[0, 0],\\n            stop=[P / 2, P / 2],\\n            boundaries=[\\\"PEC\\\", \\\"PMC\\\"],\\n            modes=[[{\\\"Ex\\\": a, \\\"Hy\\\": materials[\\\"SiO2\\\"][\\\"n\\\"] * a}]],\\n        ),\\n        lumi.plane_frame(\\n            \\\"air_wave\\\",\\n            start=[0, 0],\\n            stop=[P / 2, P / 2],\\n            boundaries=[\\\"PEC\\\", \\\"PMC\\\"],\\n            modes=[[{\\\"Ex\\\": a, \\\"Hy\\\": a}]],\\n        ),\\n    ]\\n\\n    # basis rows: local x, local y, outward normal\\n    basis_top = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]\\n    basis_bottom = [[-1, 0, 0], [0, 1, 0], [0, 0, -1]]\\n\\n    sources = [\\n        lumi.source(\\n            \\\"o1\\\", [0, 0, z_o1 - source_offset], basis_bottom,\\n            frame=\\\"sub_wave\\\",\\n            mirror=\\\"x\\\",\\n            wl=wavelength,\\n            bandwidth=max(max(wavelengths) - min(wavelengths), wavelength / 8),\\n        )\\n    ]\\n\\n    monitors = [\\n        lumi.monitor(\\\"o1\\\", [0, 0, z_o1], basis_bottom, frame=\\\"sub_wave\\\", mirror=\\\"x\\\"),\\n        lumi.monitor(\\\"o2\\\", [0, 0, z_o2], basis_top, frame=\\\"air_wave\\\"),\\n    ]\\n\\n    # writes .obj mesh files from gdsfactory component\\n    c.flatten()\\n    lumi.mesh(path, c, layer_stack, materials, zmin, zmax)\\n\\n    # writes setup file\\n    lumi.setup(\\n        path=path,\\n        wl=wavelength,\\n        wls=wavelengths,\\n        materials=materials,\\n        background=background,\\n        boundaries=boundaries,\\n        bbox=bbox,\\n        #\\n        frames=frames,\\n        sources=sources,\\n        monitors=monitors,\\n        #\\n        nres=nres,\\n        PML_decay=PML_decay,\\n        #\\n        views=views,\\n        shot_every=shot_every,\\n        tmax=tmax,\\n        shutoff=shutoff,\\n    )\\n\\npaths = [os.path.join(root, f\\\"r{r:.3f}\\\") for r in radii]\\nfor i, (path, r) in enumerate(zip(paths, radii)):\\n    setup(path, wavelength, wavelengths, P, h, r, plot=i == len(radii) - 1)\",{\"_263\":333,\"_265\":334},\"Wz7WMfpZtl\",{\"_267\":336,\"_269\":83},{\"_267\":335,\"_269\":83},171,5,{\"_263\":346,\"_265\":347},[340],\"gke8ytg0GE\",{\"_223\":301,\"_285\":341,\"_242\":342,\"_225\":343},\"Nanopilares de silicio sobre vidrio a 1550 nm. Se realiza un barrido del radio de los pilares para construir una biblioteca de fase de transmisión y, a partir de ella, se diseña el trazado de una metalente hiperbólica\",{\"_263\":344,\"_265\":345},\"aGEaD00k0R\",{\"_267\":68,\"_269\":83},{\"_267\":68,\"_269\":83},{\"_267\":68,\"_269\":83},{\"_267\":68,\"_269\":83},\"content_includes_title\",false,\"numbering\",{\"_27\":362},\"source_url\",\"https://github.com/paulxshen/Luminescent.jl/blob/main/docs/_es/metalens.md\",\"edit_url\",\"https://github.com/paulxshen/Luminescent.jl/edit/main/docs/_es/metalens.md\",[357],{\"_358\":359,\"_360\":170,\"_213\":361},\"format\",\"md\",\"filename\",\"/es/_public/metalens-d9164a985b4216bb8b7713675d6c258d.md\",{\"_363\":81},\"offset\",\"myst\",\"1.11.0\",\"options\",{\"_437\":429,\"_438\":429},\"parts\",{\"_376\":377},\"nav\",[],\"actions\",[],\"projects\",[14],\"primary_sidebar_footer\",{\"_198\":378,\"_196\":379},{\"_223\":5,\"_141\":384,\"_225\":385},{\"_368\":380,\"_15\":16,\"_352\":381,\"_354\":382,\"_21\":383},{},\"https://github.com/paulxshen/Luminescent.jl/blob/main/docs/_es/sidebar_footer.md\",\"https://github.com/paulxshen/Luminescent.jl/edit/main/docs/_es/sidebar_footer.md\",\"/logo-3d5a49f362576ff1963ec7b31fe929b6.png\",[386],\"tuJdWxDzHC\",{\"_223\":228,\"_141\":387,\"_225\":388},[389,390],\"iNyyfEYpRj\",{\"_223\":258,\"_213\":429,\"_259\":430,\"_431\":432,\"_433\":434,\"_225\":435,\"_251\":436},{\"_223\":241,\"_242\":391,\"_141\":392,\"_225\":393},{\"_263\":427,\"_265\":428},[394,395,396],\"I8QBuq1nhm\",{\"_223\":247,\"_213\":415,\"_242\":416,\"_141\":417,\"_251\":415,\"_225\":418},{\"_223\":301,\"_285\":410,\"_242\":411,\"_225\":412},{\"_223\":247,\"_213\":397,\"_242\":398,\"_141\":399,\"_251\":397,\"_225\":400},\"https://zh.luminescentai.com/docs/\",{\"_263\":408,\"_265\":409},[401],\"IkwxBo61Aj\",{\"_223\":301,\"_285\":402,\"_242\":403,\"_225\":404},\"中文\",{\"_263\":405,\"_265\":406},\"rr306IEB0m\",{\"_267\":407,\"_269\":83},{\"_267\":407,\"_269\":83},7,{\"_267\":407,\"_269\":83},{\"_267\":407,\"_269\":83},\" · \",{\"_263\":413,\"_265\":414},\"Vqh3o98TKT\",{\"_267\":407,\"_269\":83},{\"_267\":407,\"_269\":83},\"https://docs.luminescentai.com\",{\"_263\":425,\"_265\":426},[419],\"GMmhEKnbZf\",{\"_223\":301,\"_285\":420,\"_242\":421,\"_225\":422},\"English\",{\"_263\":423,\"_265\":424},\"UG0Y3pOU2m\",{\"_267\":407,\"_269\":83},{\"_267\":407,\"_269\":83},{\"_267\":407,\"_269\":83},{\"_267\":407,\"_269\":83},{\"_267\":407,\"_269\":83},{\"_267\":407,\"_269\":83},\"/es/_public/logo-3d5a49f362576ff1963ec7b31fe929b6.png\",\"Luminescent AI\",\"width\",\"48px\",\"align\",\"center\",\"rpbwBqXtqG\",\"logo.png\",\"favicon\",\"logo\",{\"_187\":68,\"_364\":365,\"_366\":445,\"_368\":446,\"_370\":447,\"_372\":448,\"_374\":449},\"CONTENT_CDN_PORT\",3100,\"STATIC_BUILD\",\"BASE_URL\",\"/es\",{\"_437\":429,\"_438\":429},{\"_376\":528},[],[],[450],{\"_15\":16,\"_17\":18,\"_19\":451,\"_21\":22,\"_23\":452,\"_25\":453,\"_27\":28,\"_29\":29,\"_30\":454},[496,497,498,499,500,501],[],[],[455,456,457,458,459,460,461,462,463,464,465,466,467,468,469,470,471,472,473,474,475,476,477,478],{\"_56\":132,\"_27\":133,\"_59\":60,\"_61\":60,\"_21\":60,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":495,\"_67\":83},{\"_56\":129,\"_27\":130,\"_59\":60,\"_61\":60,\"_21\":60,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":494,\"_67\":83},{\"_56\":126,\"_27\":127,\"_59\":60,\"_61\":60,\"_21\":60,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":493,\"_67\":83},{\"_67\":83,\"_27\":125},{\"_67\":81,\"_27\":124},{\"_56\":120,\"_27\":121,\"_59\":60,\"_61\":60,\"_21\":122,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":492,\"_67\":68},{\"_56\":116,\"_27\":117,\"_59\":60,\"_61\":60,\"_21\":118,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":491,\"_67\":68},{\"_56\":112,\"_27\":113,\"_59\":60,\"_61\":60,\"_21\":114,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":490,\"_67\":68},{\"_56\":108,\"_27\":109,\"_59\":60,\"_61\":60,\"_21\":110,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":489,\"_67\":68},{\"_56\":104,\"_27\":105,\"_59\":60,\"_61\":60,\"_21\":106,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":488,\"_67\":68},{\"_67\":81,\"_27\":103},{\"_56\":99,\"_27\":100,\"_59\":60,\"_61\":60,\"_21\":101,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":487,\"_67\":68},{\"_56\":95,\"_27\":96,\"_59\":60,\"_61\":60,\"_21\":97,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":486,\"_67\":68},{\"_67\":81,\"_27\":94},{\"_56\":90,\"_27\":91,\"_59\":60,\"_61\":60,\"_21\":92,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":485,\"_67\":68},{\"_67\":81,\"_27\":89},{\"_56\":85,\"_27\":86,\"_59\":60,\"_61\":60,\"_21\":87,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":484,\"_67\":68},{\"_67\":83,\"_27\":84},{\"_67\":81,\"_27\":82},{\"_56\":78,\"_27\":79,\"_59\":60,\"_61\":60,\"_21\":60,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":483,\"_67\":68},{\"_56\":75,\"_27\":76,\"_59\":60,\"_61\":60,\"_21\":60,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":482,\"_67\":68},{\"_56\":72,\"_27\":73,\"_59\":60,\"_61\":60,\"_21\":60,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":481,\"_67\":68},{\"_56\":69,\"_27\":70,\"_59\":60,\"_61\":60,\"_21\":60,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":480,\"_67\":68},{\"_56\":57,\"_27\":58,\"_59\":60,\"_61\":60,\"_21\":60,\"_62\":60,\"_63\":60,\"_64\":60,\"_65\":479,\"_67\":68},[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],{\"_150\":186},{\"_150\":185},{\"_150\":184},{\"_150\":183},{\"_141\":510,\"_27\":125},{\"_141\":502,\"_27\":84},[503],{\"_141\":504,\"_27\":82},[505,506,507,508,509],{\"_150\":155},{\"_150\":154},{\"_150\":153},{\"_150\":152},{\"_150\":151},[511,512,513,514],{\"_141\":522,\"_27\":124},{\"_141\":519,\"_27\":103},{\"_141\":517,\"_27\":94},{\"_141\":515,\"_27\":89},[516],{\"_150\":163},[518],{\"_150\":166},[520,521],{\"_150\":171},{\"_150\":170},[523,524,525,526,527],{\"_150\":182},{\"_150\":181},{\"_150\":180},{\"_150\":179},{\"_150\":178},{\"_198\":529,\"_196\":530},{\"_223\":5,\"_141\":532,\"_225\":385},{\"_368\":531,\"_15\":16,\"_352\":381,\"_354\":382,\"_21\":383},{},[533],{\"_223\":228,\"_141\":534,\"_225\":388},[535,536],{\"_223\":258,\"_213\":429,\"_259\":430,\"_431\":432,\"_433\":434,\"_225\":435,\"_251\":436},{\"_223\":241,\"_242\":537,\"_141\":538,\"_225\":393},{\"_263\":561,\"_265\":562},[539,540,541],{\"_223\":247,\"_213\":415,\"_242\":553,\"_141\":554,\"_251\":415,\"_225\":418},{\"_223\":301,\"_285\":410,\"_242\":550,\"_225\":412},{\"_223\":247,\"_213\":397,\"_242\":542,\"_141\":543,\"_251\":397,\"_225\":400},{\"_263\":548,\"_265\":549},[544],{\"_223\":301,\"_285\":402,\"_242\":545,\"_225\":404},{\"_263\":546,\"_265\":547},{\"_267\":407,\"_269\":83},{\"_267\":407,\"_269\":83},{\"_267\":407,\"_269\":83},{\"_267\":407,\"_269\":83},{\"_263\":551,\"_265\":552},{\"_267\":407,\"_269\":83},{\"_267\":407,\"_269\":83},{\"_263\":559,\"_265\":560},[555],{\"_223\":301,\"_285\":420,\"_242\":556,\"_225\":422},{\"_263\":557,\"_265\":558},{\"_267\":407,\"_269\":83},{\"_267\":407,\"_269\":83},{\"_267\":407,\"_269\":83},{\"_267\":407,\"_269\":83},{\"_267\":407,\"_269\":83},{\"_267\":407,\"_269\":83}]\n");</script><!--$?--><template id="B:1"></template><!--/$--></div><script>$RB=[];$RV=function(a){$RT=performance.now();for(var b=0;b<a.length;b+=2){var c=a[b],e=a[b+1];null!==e.parentNode&&e.parentNode.removeChild(e);var f=c.parentNode;if(f){var g=c.previousSibling,h=0;do{if(c&&8===c.nodeType){var d=c.data;if("/$"===d||"/&"===d)if(0===h)break;else h--;else"$"!==d&&"$?"!==d&&"$~"!==d&&"$!"!==d&&"&"!==d||h++}d=c.nextSibling;f.removeChild(c);c=d}while(c);for(;e.firstChild;)f.insertBefore(e.firstChild,c);g.data="$";g._reactRetry&&requestAnimationFrame(g._reactRetry)}}a.length=0};
-$RC=function(a,b){if(b=document.getElementById(b))(a=document.getElementById(a))?(a.previousSibling.data="$~",$RB.push(a,b),2===$RB.length&&("number"!==typeof $RT?requestAnimationFrame($RV.bind(null,$RB)):(a=performance.now(),setTimeout($RV.bind(null,$RB),2300>a&&2E3<a?2300-a:$RT+300-a)))):b.parentNode.removeChild(b)};$RC("B:0","S:0")</script><div hidden id="S:1"><script>window.__reactRouterContext.streamController.close();</script></div><script>$RC("B:1","S:1")</script></body></html>
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="./.." title="Lumi FDTD" class="md-header__button md-logo" aria-label="Lumi FDTD" data-md-component="logo">
+      
+  <img src="../logo.png" alt="Lumi FDTD">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navegación</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Lumi FDTD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Metasuperficie: biblioteca de celdas unitarias para metalentes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleccionar idioma">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/es/" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://zh.luminescentai.com/docs/" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Buscar</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Buscar">
+  <button type="button" class="md-search__button">
+    Buscar
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/paulxshen/Luminescent.jl" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Lumi FDTD" class="md-nav__button md-logo" aria-label="Lumi FDTD" data-md-component="logo">
+      
+  <img src="../logo.png" alt="Lumi FDTD">
+
+    </a>
+    Lumi FDTD
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/paulxshen/Luminescent.jl" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Inicio
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fdtd_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Instalación
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guía de uso
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Referencia de la API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cuadernos de tutoriales
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Cuadernos de tutoriales
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Circuitos fotónicos
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Circuitos fotónicos
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Curva de guía de ondas: inicio rápido
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SOI_coupler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Acoplador direccional SOI: comparación con Tidy3D
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Acoplador de red estándar: optimización de parámetros
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Resonador de microanillo
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TFLN_coupler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Acoplador direccional (TFLN anisótropo): barrido de parámetros
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pn_phase_shifter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Desfasador por agotamiento de portadores: CHARGE + MODE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Metasuperficies
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Metasuperficies
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FSS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Metasuperficie: superficie selectiva en frecuencia (FSS) de microondas
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Metasuperficie: biblioteca de celdas unitarias para metalentes
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Circuitos de RF
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Circuitos de RF
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stub_filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Microtira de RF: filtro de stub de cuarto de onda
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Térmico
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Térmico
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../heater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Desfasador térmico: temperatura del calefactor
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Diseño inverso
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Diseño inverso
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GC_invd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Acoplador de red diseñado inversamente: región de diseño cuadrada
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Informe de benchmark
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navegación" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="./.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Inicio
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../bend/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Cuadernos de tutoriales
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../FSS/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Metasuperficies
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="metasuperficie-biblioteca-de-celdas-unitarias-para-metalentes">Metasuperficie: biblioteca de celdas unitarias para metalentes<a class="headerlink" href="#metasuperficie-biblioteca-de-celdas-unitarias-para-metalentes" title="Permanent link">&para;</a></h1>
+<p>Nanopilares de silicio sobre vidrio a 1550 nm. Se barre el radio de los pilares para construir una biblioteca de fase de transmisión y, a partir de ella, se diseña una metalente hiperbólica</p>
+<p><a href="../img/metalens.png"><img alt="GUI" src="../img/metalens.png" /></a></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kn">import</span><span class="w"> </span><span class="nn">gdsfactory</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gf</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">gdsfactory.technology</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogicalLayer</span><span class="p">,</span> <span class="n">LayerLevel</span><span class="p">,</span> <span class="n">LayerStack</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="kn">import</span><span class="w"> </span><span class="nn">luminescent</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">lumi</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">lumi</span><span class="o">.</span><span class="n">app</span><span class="p">()</span> <span class="c1"># launches browser GUI, optional</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">here</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="c1"># simulation folder</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">root</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">here</span><span class="p">,</span> <span class="s2">"runs"</span><span class="p">)</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="c1"># dims [um]</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="c1"># length units are arbitrary so long as they're consistent</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">P</span> <span class="o">=</span> <span class="mf">0.7</span>  <span class="c1"># periodicity, subwavelength in substrate (P &lt; wavelength / n_sub) so no diffraction</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">h</span> <span class="o">=</span> <span class="mf">1.0</span>  <span class="c1"># pillar height</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="n">radii</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>  <span class="c1"># pillar radii to sweep</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="c1"># wavelengths [um]</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="c1"># spectrum computed from single FDTD run. more wavelengths slightly increases runtime</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="n">wavelength</span> <span class="o">=</span> <span class="mf">1.55</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="n">bandwidth</span> <span class="o">=</span> <span class="mf">0.1</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="n">nwls</span> <span class="o">=</span> <span class="mi">11</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="n">wavelengths</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">wavelength</span> <span class="o">-</span> <span class="n">bandwidth</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">wavelength</span> <span class="o">+</span> <span class="n">bandwidth</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">nwls</span><span class="p">)</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="c1"># quarter circle polygon</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="k">def</span><span class="w"> </span><span class="nf">quarter_circle</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">32</span><span class="p">):</span>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>    <span class="k">return</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)]</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="n">r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">,</span> <span class="n">wavelengths</span><span class="p">,</span> <span class="n">P</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">plot</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>    <span class="c1"># simulation parameters</span>
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>    <span class="n">nres</span> <span class="o">=</span> <span class="mi">8</span>
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>    <span class="n">shutoff</span> <span class="o">=</span> <span class="mf">3e-3</span>
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>    <span class="n">tmax</span> <span class="o">=</span> <span class="mi">1000</span>  <span class="c1"># max time [periods]</span>
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>    <span class="n">PML_decay</span> <span class="o">=</span> <span class="mf">0.001</span>
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>    <span class="n">shot_every</span> <span class="o">=</span> <span class="mi">10</span>  <span class="c1"># movie [periods]</span>
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>    <span class="n">views</span> <span class="o">=</span> <span class="p">[</span><span class="n">lumi</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="s2">"Ex"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">lumi</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="s2">"Ex"</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="n">h</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)]</span>
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>    <span class="c1"># simulate 1/4 unit cell. x- y- are symmetry planes, x+ y+ are periodic cell edges (also symmetry planes)</span>
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>    <span class="c1"># Ex polarized normal incidence: PEC on x walls, PMC on y walls</span>
+<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>    <span class="n">boundaries</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"PEC"</span><span class="p">,</span> <span class="s2">"PMC"</span><span class="p">,</span> <span class="s2">"PML"</span><span class="p">]</span>
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>
+<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>    <span class="c1"># margins</span>
+<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>    <span class="c1"># gap keeps evanescent near field away from monitors</span>
+<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>    <span class="n">gap</span> <span class="o">=</span> <span class="mf">1.0</span>
+<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>    <span class="n">source_offset</span> <span class="o">=</span> <span class="mf">0.5</span>
+<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>
+<a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>    <span class="c1"># vertical dims. illuminated from substrate side, transmits into air</span>
+<a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a>    <span class="n">z_o1</span> <span class="o">=</span> <span class="o">-</span><span class="n">gap</span>
+<a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a>    <span class="n">z_o2</span> <span class="o">=</span> <span class="n">h</span> <span class="o">+</span> <span class="n">gap</span>
+<a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a>    <span class="n">zmin</span> <span class="o">=</span> <span class="n">z_o1</span> <span class="o">-</span> <span class="n">source_offset</span>
+<a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a>    <span class="n">zmax</span> <span class="o">=</span> <span class="n">z_o2</span>
+<a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a>
+<a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a>    <span class="c1"># materials</span>
+<a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a>    <span class="n">background</span> <span class="o">=</span> <span class="s2">"air"</span>
+<a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a>    <span class="n">materials</span> <span class="o">=</span> <span class="n">lumi</span><span class="o">.</span><span class="n">MATERIALS</span>
+<a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a>    <span class="n">dx</span><span class="o">=</span><span class="mf">.02</span>  <span class="c1"># max grid spacing in Si, see setup(dx=...)</span>
+<a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a>
+<a id="__codelineno-0-61" name="__codelineno-0-61" href="#__codelineno-0-61"></a>    <span class="c1"># layers</span>
+<a id="__codelineno-0-62" name="__codelineno-0-62" href="#__codelineno-0-62"></a>    <span class="n">PILLAR</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>
+<a id="__codelineno-0-63" name="__codelineno-0-63" href="#__codelineno-0-63"></a>    <span class="n">SUB</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span>
+<a id="__codelineno-0-64" name="__codelineno-0-64" href="#__codelineno-0-64"></a>    <span class="n">layer_stack</span> <span class="o">=</span> <span class="n">LayerStack</span><span class="p">(</span>
+<a id="__codelineno-0-65" name="__codelineno-0-65" href="#__codelineno-0-65"></a>        <span class="n">layers</span><span class="o">=</span><span class="p">{</span>
+<a id="__codelineno-0-66" name="__codelineno-0-66" href="#__codelineno-0-66"></a>            <span class="s2">"pillar"</span><span class="p">:</span> <span class="n">LayerLevel</span><span class="p">(</span>
+<a id="__codelineno-0-67" name="__codelineno-0-67" href="#__codelineno-0-67"></a>                <span class="n">layer</span><span class="o">=</span><span class="n">LogicalLayer</span><span class="p">(</span><span class="n">layer</span><span class="o">=</span><span class="n">PILLAR</span><span class="p">),</span>
+<a id="__codelineno-0-68" name="__codelineno-0-68" href="#__codelineno-0-68"></a>                <span class="n">thickness</span><span class="o">=</span><span class="n">h</span><span class="p">,</span>
+<a id="__codelineno-0-69" name="__codelineno-0-69" href="#__codelineno-0-69"></a>                <span class="n">zmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<a id="__codelineno-0-70" name="__codelineno-0-70" href="#__codelineno-0-70"></a>                <span class="n">material</span><span class="o">=</span><span class="s2">"Si"</span><span class="p">,</span>
+<a id="__codelineno-0-71" name="__codelineno-0-71" href="#__codelineno-0-71"></a>                <span class="n">mesh_order</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<a id="__codelineno-0-72" name="__codelineno-0-72" href="#__codelineno-0-72"></a>            <span class="p">),</span>
+<a id="__codelineno-0-73" name="__codelineno-0-73" href="#__codelineno-0-73"></a>            <span class="s2">"sub"</span><span class="p">:</span> <span class="n">LayerLevel</span><span class="p">(</span>
+<a id="__codelineno-0-74" name="__codelineno-0-74" href="#__codelineno-0-74"></a>                <span class="n">layer</span><span class="o">=</span><span class="n">LogicalLayer</span><span class="p">(</span><span class="n">layer</span><span class="o">=</span><span class="n">SUB</span><span class="p">),</span>
+<a id="__codelineno-0-75" name="__codelineno-0-75" href="#__codelineno-0-75"></a>                <span class="n">thickness</span><span class="o">=-</span><span class="n">zmin</span><span class="p">,</span>
+<a id="__codelineno-0-76" name="__codelineno-0-76" href="#__codelineno-0-76"></a>                <span class="n">zmin</span><span class="o">=</span><span class="n">zmin</span><span class="p">,</span>
+<a id="__codelineno-0-77" name="__codelineno-0-77" href="#__codelineno-0-77"></a>                <span class="n">material</span><span class="o">=</span><span class="s2">"SiO2"</span><span class="p">,</span>
+<a id="__codelineno-0-78" name="__codelineno-0-78" href="#__codelineno-0-78"></a>                <span class="n">mesh_order</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+<a id="__codelineno-0-79" name="__codelineno-0-79" href="#__codelineno-0-79"></a>            <span class="p">),</span>
+<a id="__codelineno-0-80" name="__codelineno-0-80" href="#__codelineno-0-80"></a>        <span class="p">}</span>
+<a id="__codelineno-0-81" name="__codelineno-0-81" href="#__codelineno-0-81"></a>    <span class="p">)</span>
+<a id="__codelineno-0-82" name="__codelineno-0-82" href="#__codelineno-0-82"></a>
+<a id="__codelineno-0-83" name="__codelineno-0-83" href="#__codelineno-0-83"></a>    <span class="c1"># make component in gdsfactory</span>
+<a id="__codelineno-0-84" name="__codelineno-0-84" href="#__codelineno-0-84"></a>    <span class="c1"># 1/4 of pillar unit cell</span>
+<a id="__codelineno-0-85" name="__codelineno-0-85" href="#__codelineno-0-85"></a>    <span class="n">c</span> <span class="o">=</span> <span class="n">gf</span><span class="o">.</span><span class="n">Component</span><span class="p">()</span>
+<a id="__codelineno-0-86" name="__codelineno-0-86" href="#__codelineno-0-86"></a>    <span class="n">c</span><span class="o">.</span><span class="n">add_polygon</span><span class="p">(</span><span class="n">quarter_circle</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="n">layer</span><span class="o">=</span><span class="n">PILLAR</span><span class="p">)</span>
+<a id="__codelineno-0-87" name="__codelineno-0-87" href="#__codelineno-0-87"></a>    <span class="n">c</span><span class="o">.</span><span class="n">add_polygon</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">P</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="n">P</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">P</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="n">P</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)],</span> <span class="n">layer</span><span class="o">=</span><span class="n">SUB</span><span class="p">)</span>
+<a id="__codelineno-0-88" name="__codelineno-0-88" href="#__codelineno-0-88"></a>    <span class="k">if</span> <span class="n">plot</span><span class="p">:</span>
+<a id="__codelineno-0-89" name="__codelineno-0-89" href="#__codelineno-0-89"></a>        <span class="n">c</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">return_fig</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">here</span><span class="p">,</span> <span class="s2">"layout.png"</span><span class="p">))</span>
+<a id="__codelineno-0-90" name="__codelineno-0-90" href="#__codelineno-0-90"></a>
+<a id="__codelineno-0-91" name="__codelineno-0-91" href="#__codelineno-0-91"></a>    <span class="n">bbox</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">bbox_np</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<a id="__codelineno-0-92" name="__codelineno-0-92" href="#__codelineno-0-92"></a>    <span class="n">bbox</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">zmin</span><span class="p">)</span>
+<a id="__codelineno-0-93" name="__codelineno-0-93" href="#__codelineno-0-93"></a>    <span class="n">bbox</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">zmax</span><span class="p">)</span>
+<a id="__codelineno-0-94" name="__codelineno-0-94" href="#__codelineno-0-94"></a>
+<a id="__codelineno-0-95" name="__codelineno-0-95" href="#__codelineno-0-95"></a>    <span class="c1"># sources, monitors</span>
+<a id="__codelineno-0-96" name="__codelineno-0-96" href="#__codelineno-0-96"></a>    <span class="c1"># normally incident plane wave over 1/4 cell: Ex, Hy uniform. Hy = n Ex in medium of index n</span>
+<a id="__codelineno-0-97" name="__codelineno-0-97" href="#__codelineno-0-97"></a>    <span class="n">nx</span> <span class="o">=</span> <span class="n">ny</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">P</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">/</span> <span class="n">dx</span><span class="p">)</span>
+<a id="__codelineno-0-98" name="__codelineno-0-98" href="#__codelineno-0-98"></a>    <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">))</span>
+<a id="__codelineno-0-99" name="__codelineno-0-99" href="#__codelineno-0-99"></a>    <span class="n">frames</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-0-100" name="__codelineno-0-100" href="#__codelineno-0-100"></a>        <span class="n">lumi</span><span class="o">.</span><span class="n">plane_frame</span><span class="p">(</span>
+<a id="__codelineno-0-101" name="__codelineno-0-101" href="#__codelineno-0-101"></a>            <span class="s2">"sub_wave"</span><span class="p">,</span>
+<a id="__codelineno-0-102" name="__codelineno-0-102" href="#__codelineno-0-102"></a>            <span class="n">start</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+<a id="__codelineno-0-103" name="__codelineno-0-103" href="#__codelineno-0-103"></a>            <span class="n">stop</span><span class="o">=</span><span class="p">[</span><span class="n">P</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">P</span> <span class="o">/</span> <span class="mi">2</span><span class="p">],</span>
+<a id="__codelineno-0-104" name="__codelineno-0-104" href="#__codelineno-0-104"></a>            <span class="n">boundaries</span><span class="o">=</span><span class="p">[</span><span class="s2">"PEC"</span><span class="p">,</span> <span class="s2">"PMC"</span><span class="p">],</span>
+<a id="__codelineno-0-105" name="__codelineno-0-105" href="#__codelineno-0-105"></a>            <span class="n">modes</span><span class="o">=</span><span class="p">[[{</span><span class="s2">"Ex"</span><span class="p">:</span> <span class="n">a</span><span class="p">,</span> <span class="s2">"Hy"</span><span class="p">:</span> <span class="n">materials</span><span class="p">[</span><span class="s2">"SiO2"</span><span class="p">][</span><span class="s2">"n"</span><span class="p">]</span> <span class="o">*</span> <span class="n">a</span><span class="p">}]],</span>
+<a id="__codelineno-0-106" name="__codelineno-0-106" href="#__codelineno-0-106"></a>        <span class="p">),</span>
+<a id="__codelineno-0-107" name="__codelineno-0-107" href="#__codelineno-0-107"></a>        <span class="n">lumi</span><span class="o">.</span><span class="n">plane_frame</span><span class="p">(</span>
+<a id="__codelineno-0-108" name="__codelineno-0-108" href="#__codelineno-0-108"></a>            <span class="s2">"air_wave"</span><span class="p">,</span>
+<a id="__codelineno-0-109" name="__codelineno-0-109" href="#__codelineno-0-109"></a>            <span class="n">start</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+<a id="__codelineno-0-110" name="__codelineno-0-110" href="#__codelineno-0-110"></a>            <span class="n">stop</span><span class="o">=</span><span class="p">[</span><span class="n">P</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">P</span> <span class="o">/</span> <span class="mi">2</span><span class="p">],</span>
+<a id="__codelineno-0-111" name="__codelineno-0-111" href="#__codelineno-0-111"></a>            <span class="n">boundaries</span><span class="o">=</span><span class="p">[</span><span class="s2">"PEC"</span><span class="p">,</span> <span class="s2">"PMC"</span><span class="p">],</span>
+<a id="__codelineno-0-112" name="__codelineno-0-112" href="#__codelineno-0-112"></a>            <span class="n">modes</span><span class="o">=</span><span class="p">[[{</span><span class="s2">"Ex"</span><span class="p">:</span> <span class="n">a</span><span class="p">,</span> <span class="s2">"Hy"</span><span class="p">:</span> <span class="n">a</span><span class="p">}]],</span>
+<a id="__codelineno-0-113" name="__codelineno-0-113" href="#__codelineno-0-113"></a>        <span class="p">),</span>
+<a id="__codelineno-0-114" name="__codelineno-0-114" href="#__codelineno-0-114"></a>    <span class="p">]</span>
+<a id="__codelineno-0-115" name="__codelineno-0-115" href="#__codelineno-0-115"></a>
+<a id="__codelineno-0-116" name="__codelineno-0-116" href="#__codelineno-0-116"></a>    <span class="c1"># basis rows: local x, local y, outward normal</span>
+<a id="__codelineno-0-117" name="__codelineno-0-117" href="#__codelineno-0-117"></a>    <span class="n">basis_top</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]]</span>
+<a id="__codelineno-0-118" name="__codelineno-0-118" href="#__codelineno-0-118"></a>    <span class="n">basis_bottom</span> <span class="o">=</span> <span class="p">[[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]]</span>
+<a id="__codelineno-0-119" name="__codelineno-0-119" href="#__codelineno-0-119"></a>
+<a id="__codelineno-0-120" name="__codelineno-0-120" href="#__codelineno-0-120"></a>    <span class="n">sources</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-0-121" name="__codelineno-0-121" href="#__codelineno-0-121"></a>        <span class="n">lumi</span><span class="o">.</span><span class="n">source</span><span class="p">(</span>
+<a id="__codelineno-0-122" name="__codelineno-0-122" href="#__codelineno-0-122"></a>            <span class="s2">"o1"</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">z_o1</span> <span class="o">-</span> <span class="n">source_offset</span><span class="p">],</span> <span class="n">basis_bottom</span><span class="p">,</span>
+<a id="__codelineno-0-123" name="__codelineno-0-123" href="#__codelineno-0-123"></a>            <span class="n">frame</span><span class="o">=</span><span class="s2">"sub_wave"</span><span class="p">,</span>
+<a id="__codelineno-0-124" name="__codelineno-0-124" href="#__codelineno-0-124"></a>            <span class="n">mirror</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span>
+<a id="__codelineno-0-125" name="__codelineno-0-125" href="#__codelineno-0-125"></a>            <span class="n">wl</span><span class="o">=</span><span class="n">wavelength</span><span class="p">,</span>
+<a id="__codelineno-0-126" name="__codelineno-0-126" href="#__codelineno-0-126"></a>            <span class="n">bandwidth</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">)</span> <span class="o">-</span> <span class="nb">min</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">),</span> <span class="n">wavelength</span> <span class="o">/</span> <span class="mi">8</span><span class="p">),</span>
+<a id="__codelineno-0-127" name="__codelineno-0-127" href="#__codelineno-0-127"></a>        <span class="p">)</span>
+<a id="__codelineno-0-128" name="__codelineno-0-128" href="#__codelineno-0-128"></a>    <span class="p">]</span>
+<a id="__codelineno-0-129" name="__codelineno-0-129" href="#__codelineno-0-129"></a>
+<a id="__codelineno-0-130" name="__codelineno-0-130" href="#__codelineno-0-130"></a>    <span class="n">monitors</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-0-131" name="__codelineno-0-131" href="#__codelineno-0-131"></a>        <span class="n">lumi</span><span class="o">.</span><span class="n">monitor</span><span class="p">(</span><span class="s2">"o1"</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">z_o1</span><span class="p">],</span> <span class="n">basis_bottom</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="s2">"sub_wave"</span><span class="p">,</span> <span class="n">mirror</span><span class="o">=</span><span class="s2">"x"</span><span class="p">),</span>
+<a id="__codelineno-0-132" name="__codelineno-0-132" href="#__codelineno-0-132"></a>        <span class="n">lumi</span><span class="o">.</span><span class="n">monitor</span><span class="p">(</span><span class="s2">"o2"</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">z_o2</span><span class="p">],</span> <span class="n">basis_top</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="s2">"air_wave"</span><span class="p">),</span>
+<a id="__codelineno-0-133" name="__codelineno-0-133" href="#__codelineno-0-133"></a>    <span class="p">]</span>
+<a id="__codelineno-0-134" name="__codelineno-0-134" href="#__codelineno-0-134"></a>
+<a id="__codelineno-0-135" name="__codelineno-0-135" href="#__codelineno-0-135"></a>    <span class="c1"># writes .obj mesh files from gdsfactory component</span>
+<a id="__codelineno-0-136" name="__codelineno-0-136" href="#__codelineno-0-136"></a>    <span class="n">c</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
+<a id="__codelineno-0-137" name="__codelineno-0-137" href="#__codelineno-0-137"></a>    <span class="n">lumi</span><span class="o">.</span><span class="n">mesh</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">layer_stack</span><span class="p">,</span> <span class="n">materials</span><span class="p">,</span> <span class="n">zmin</span><span class="p">,</span> <span class="n">zmax</span><span class="p">)</span>
+<a id="__codelineno-0-138" name="__codelineno-0-138" href="#__codelineno-0-138"></a>
+<a id="__codelineno-0-139" name="__codelineno-0-139" href="#__codelineno-0-139"></a>    <span class="c1"># writes setup file</span>
+<a id="__codelineno-0-140" name="__codelineno-0-140" href="#__codelineno-0-140"></a>    <span class="n">lumi</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span>
+<a id="__codelineno-0-141" name="__codelineno-0-141" href="#__codelineno-0-141"></a>        <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span>
+<a id="__codelineno-0-142" name="__codelineno-0-142" href="#__codelineno-0-142"></a>        <span class="n">wl</span><span class="o">=</span><span class="n">wavelength</span><span class="p">,</span>
+<a id="__codelineno-0-143" name="__codelineno-0-143" href="#__codelineno-0-143"></a>        <span class="n">wls</span><span class="o">=</span><span class="n">wavelengths</span><span class="p">,</span>
+<a id="__codelineno-0-144" name="__codelineno-0-144" href="#__codelineno-0-144"></a>        <span class="n">materials</span><span class="o">=</span><span class="n">materials</span><span class="p">,</span>
+<a id="__codelineno-0-145" name="__codelineno-0-145" href="#__codelineno-0-145"></a>        <span class="n">background</span><span class="o">=</span><span class="n">background</span><span class="p">,</span>
+<a id="__codelineno-0-146" name="__codelineno-0-146" href="#__codelineno-0-146"></a>        <span class="n">boundaries</span><span class="o">=</span><span class="n">boundaries</span><span class="p">,</span>
+<a id="__codelineno-0-147" name="__codelineno-0-147" href="#__codelineno-0-147"></a>        <span class="n">bbox</span><span class="o">=</span><span class="n">bbox</span><span class="p">,</span>
+<a id="__codelineno-0-148" name="__codelineno-0-148" href="#__codelineno-0-148"></a>        <span class="c1">#</span>
+<a id="__codelineno-0-149" name="__codelineno-0-149" href="#__codelineno-0-149"></a>        <span class="n">frames</span><span class="o">=</span><span class="n">frames</span><span class="p">,</span>
+<a id="__codelineno-0-150" name="__codelineno-0-150" href="#__codelineno-0-150"></a>        <span class="n">sources</span><span class="o">=</span><span class="n">sources</span><span class="p">,</span>
+<a id="__codelineno-0-151" name="__codelineno-0-151" href="#__codelineno-0-151"></a>        <span class="n">monitors</span><span class="o">=</span><span class="n">monitors</span><span class="p">,</span>
+<a id="__codelineno-0-152" name="__codelineno-0-152" href="#__codelineno-0-152"></a>        <span class="c1">#</span>
+<a id="__codelineno-0-153" name="__codelineno-0-153" href="#__codelineno-0-153"></a>        <span class="n">nres</span><span class="o">=</span><span class="n">nres</span><span class="p">,</span>
+<a id="__codelineno-0-154" name="__codelineno-0-154" href="#__codelineno-0-154"></a>        <span class="n">material_dx</span><span class="o">=</span><span class="p">{</span><span class="s2">"Si"</span><span class="p">:</span> <span class="n">dx</span><span class="p">},</span>
+<a id="__codelineno-0-155" name="__codelineno-0-155" href="#__codelineno-0-155"></a>        <span class="n">PML_decay</span><span class="o">=</span><span class="n">PML_decay</span><span class="p">,</span>
+<a id="__codelineno-0-156" name="__codelineno-0-156" href="#__codelineno-0-156"></a>        <span class="c1">#</span>
+<a id="__codelineno-0-157" name="__codelineno-0-157" href="#__codelineno-0-157"></a>        <span class="n">views</span><span class="o">=</span><span class="n">views</span><span class="p">,</span>
+<a id="__codelineno-0-158" name="__codelineno-0-158" href="#__codelineno-0-158"></a>        <span class="n">solvers</span><span class="o">=</span><span class="p">[</span><span class="n">lumi</span><span class="o">.</span><span class="n">FDTD</span><span class="p">(</span><span class="n">shot_every</span><span class="o">=</span><span class="n">shot_every</span><span class="p">,</span> <span class="n">tmax</span><span class="o">=</span><span class="n">tmax</span><span class="p">,</span> <span class="n">shutoff</span><span class="o">=</span><span class="n">shutoff</span><span class="p">)],</span>
+<a id="__codelineno-0-159" name="__codelineno-0-159" href="#__codelineno-0-159"></a>    <span class="p">)</span>
+<a id="__codelineno-0-160" name="__codelineno-0-160" href="#__codelineno-0-160"></a>
+<a id="__codelineno-0-161" name="__codelineno-0-161" href="#__codelineno-0-161"></a><span class="n">paths</span> <span class="o">=</span> <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"r</span><span class="si">{</span><span class="n">r</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">radii</span><span class="p">]</span>
+<a id="__codelineno-0-162" name="__codelineno-0-162" href="#__codelineno-0-162"></a><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="n">radii</span><span class="p">)):</span>
+<a id="__codelineno-0-163" name="__codelineno-0-163" href="#__codelineno-0-163"></a>    <span class="n">setup</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">,</span> <span class="n">wavelengths</span><span class="p">,</span> <span class="n">P</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">plot</span><span class="o">=</span><span class="n">i</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">radii</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</code></pre></div>
+<p><img alt="diseño" src="../img/metalens_layout.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">paths</span><span class="p">:</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">lumi</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># S21 at center wavelength for each radius</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">mid</span> <span class="o">=</span> <span class="n">nwls</span> <span class="o">//</span> <span class="mi">2</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">S21</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">paths</span><span class="p">:</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">sol</span> <span class="o">=</span> <span class="n">lumi</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">o1</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">]</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">o2</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o2"</span><span class="p">]</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="c1"># + denotes outgoing mode (wrt port monitor outward normal), - incoming</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">S21</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">o2</span><span class="p">[</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"+"</span><span class="p">]</span> <span class="o">/</span> <span class="n">o1</span><span class="p">[</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"-"</span><span class="p">])[</span><span class="n">mid</span><span class="p">])</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">S21</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">S21</span><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="c1"># transmission relative to smallest pillar, oriented so larger pillars mean more phase delay</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="n">t</span> <span class="o">=</span> <span class="n">S21</span> <span class="o">/</span> <span class="n">S21</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">unwrap</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="n">t</span><span class="p">))[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">conj</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="n">delay</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unwrap</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"phase coverage: </span><span class="si">{</span><span class="n">delay</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">delay</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> rad (</span><span class="si">{</span><span class="p">(</span><span class="n">delay</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">delay</span><span class="o">.</span><span class="n">min</span><span class="p">())</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> x 2pi)"</span><span class="p">)</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="c1"># pillar library: phase delay and transmission vs radius</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">radii</span><span class="p">,</span> <span class="n">delay</span><span class="p">,</span> <span class="s2">"o-"</span><span class="p">)</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"pillar radius [um]"</span><span class="p">)</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"phase delay [rad]"</span><span class="p">)</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="n">ax2</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">twinx</span><span class="p">()</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="n">ax2</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">radii</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">S21</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"s--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C1"</span><span class="p">)</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="n">ax2</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"|S21|²"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C1"</span><span class="p">)</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">here</span><span class="p">,</span> <span class="s2">"library.png"</span><span class="p">),</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>phase coverage: 1.90 rad (0.30 x 2pi)
+</code></pre></div>
+<p><img alt="biblioteca" src="../img/metalens_library.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">D</span> <span class="o">=</span> <span class="mi">20</span>  <span class="c1"># lens diameter [um]</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">f</span> <span class="o">=</span> <span class="mi">20</span>  <span class="c1"># focal length [um]</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># library transmission normalized to max amplitude</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">lib</span> <span class="o">=</span> <span class="n">t</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">S21</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">S21</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">PILLAR</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">lens</span> <span class="o">=</span> <span class="n">gf</span><span class="o">.</span><span class="n">Component</span><span class="p">()</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">xs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="n">D</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">D</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">P</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">P</span><span class="p">)</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">:</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">:</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>        <span class="n">rho</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>        <span class="k">if</span> <span class="n">rho</span> <span class="o">&gt;</span> <span class="n">D</span> <span class="o">/</span> <span class="mi">2</span><span class="p">:</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>            <span class="k">continue</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>        <span class="c1"># center delayed most: edge rays travel farther to focus</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>        <span class="n">target</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">wavelength</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">rho</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="o">-</span> <span class="n">f</span><span class="p">))</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>        <span class="n">r</span> <span class="o">=</span> <span class="n">radii</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">lib</span> <span class="o">-</span> <span class="n">target</span><span class="p">))]</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>        <span class="n">tt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>        <span class="n">lens</span><span class="o">.</span><span class="n">add_polygon</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">tt</span><span class="p">),</span> <span class="n">y</span> <span class="o">+</span> <span class="n">r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">tt</span><span class="p">))),</span> <span class="n">layer</span><span class="o">=</span><span class="n">PILLAR</span><span class="p">)</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="n">lens</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">return_fig</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">here</span><span class="p">,</span> <span class="s2">"lens.png"</span><span class="p">))</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="n">lens</span><span class="o">.</span><span class="n">write_gds</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">"metalens.gds"</span><span class="p">))</span>
+</code></pre></div>
+<p><img alt="lente" src="../img/metalens_lens.png" /></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../FSS/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Metasuperficie: superficie selectiva en frecuencia (FSS) de microondas">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Metasuperficie: superficie selectiva en frecuencia (FSS) de microondas
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../stub_filter/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Microtira de RF: filtro de stub de cuarto de onda">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Microtira de RF: filtro de stub de cuarto de onda
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copiado al portapapeles","clipboard.copy":"Copiar al portapapeles","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 más en esta página","search.result.more.other":"# más en esta página","search.result.none":"No se encontraron documentos","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Teclee para comenzar búsqueda","search.result.term.missing":"Falta","select.version":"Seleccionar versión"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>
