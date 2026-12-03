@@ -1274,13 +1274,15 @@ Incognito mode is zero data retention: server deletes the run as soon as the cli
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
 <ul>
 <li>IDE eg VS Code, Cursor  </li>
-<li>AI coding agent eg Claude Code, Codex, Copilot
-In the agentic era you're  an engineering manager. No need to learn every tool detail. Instead, learn the general workflow and delegate the rest to AI. For example, tell Claude or Codex to "Port my Tidy3D/Lumerical/Meep/Matlab script in X project to Luminescent and compare results..." or "Design a SOI220 direct coupler at X nm , Y bandwidth, Z footprint...". It's easier than ever to try a new tool like Luminescent with superior accuracy, speed and inverse design capabilities :)  </li>
+<li>AI coding agent eg Claude Code, Codex, Copilot</li>
 </ul>
+<p>In the agentic era you're  an engineering manager. No need to learn every tool detail. Instead, learn the general workflow and delegate the rest to AI. For example, tell Claude or Codex to "Port my Tidy3D/Lumerical/Meep/Matlab script in X project to Luminescent and compare results..." or "Design a SOI220 direct coupler at X nm , Y bandwidth, Z footprint...". It's easier than ever to try a new tool like Luminescent with superior accuracy, speed and inverse design capabilities :)  </p>
 <h2 id="option-1-local-python-remote-lumi-colab">Option 1: Local Python + Remote Lumi Colab<a class="headerlink" href="#option-1-local-python-remote-lumi-colab" title="Permanent link">&para;</a></h2>
-<p>Run Python locally. <code>lumi.solve</code> uploads problem files to Lumi Colab server and downloads solution files. 
-- <code>pip install -U luminescent</code> 
-- Get your <a href="https://colab.luminescentai.com/hub/token">Lumi Colab token</a>, then save it once: <code>python -c "import luminescent as lumi; lumi.config('token', '&lt;token&gt;')"</code></p>
+<p>Run Python locally. <code>lumi.solve</code> uploads problem files to Lumi Colab server and downloads solution files. </p>
+<ul>
+<li><code>pip install -U luminescent</code> </li>
+<li>Get your <a href="https://colab.luminescentai.com/hub/token">Lumi Colab token</a>, then save it once: <code>python -c "import luminescent as lumi; lumi.config('token', '&lt;token&gt;')"</code></li>
+</ul>
 <h2 id="option-2-fully-local">Option 2: fully local<a class="headerlink" href="#option-2-fully-local" title="Permanent link">&para;</a></h2>
 <p>Local Python and FDTD executable. Available to paid customers above certain spend threshold. </p>
 <!-- Only relevant for customers who  -->

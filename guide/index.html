@@ -1484,37 +1484,45 @@
 <li>Inverse design targets use <code>"port@mode±"</code>, eg <code>lumi.target("o1@0-", "o2@0+", 1)</code>.</li>
 </ul>
 <h3 id="inverse-design">Inverse design<a class="headerlink" href="#inverse-design" title="Permanent link">&para;</a></h3>
-<p>Optimizes the material layout in design regions to meet S-parameter targets. Max tier only. See <a href="../GC_invd/">GC_invd</a>.
-1. Draw the design region on its own layer in the component.
-2. Give that layer the material <code>lumi.placeholder_material()</code> (or any material name starting with "design") in the <code>LayerStack</code>, with the lowest <code>mesh_order</code> so it overrides other layers, and the vertical extent to be patterned.
-3. <code>lumi.design(name, layer, lmin, fill_material, void_material, ...)</code>: region patterned with <code>fill_material</code> and <code>void_material</code> at minimum feature size <code>lmin</code>. <code>repdims=[3]</code> extrudes a planar pattern along z; <code>symdims</code> enforces symmetry.
-4. <code>lumi.target(src, dst, target, wl=...)</code>: one per objective, eg <code>"o2@0-"</code> to <code>"o1@0+"</code> with <code>target=1</code> for full transmission. Loss is the weighted sum of target errors; use one target per wavelength for broadband.
-5. <code>lumi.optimizer(iters, stoploss, ...)</code>: stops after <code>iters</code> or below <code>stoploss</code>. <code>contrast</code> below 1 allows topology change and rises linearly to 1 (binary) as loss approaches <code>lowloss</code>, or by iteration 25.
-6. Pass <code>designs</code>, <code>targets</code>, <code>optimizer</code> to <code>setup</code>, then <code>solve</code> runs the optimization.</p>
+<p>Optimizes the material layout in design regions to meet S-parameter targets. Max tier only. See <a href="../GC_invd/">GC_invd</a>.</p>
+<ol>
+<li>Draw the design region on its own layer in the component.</li>
+<li>Give that layer the material <code>lumi.placeholder_material()</code> (or any material name starting with "design") in the <code>LayerStack</code>, with the lowest <code>mesh_order</code> so it overrides other layers, and the vertical extent to be patterned.</li>
+<li><code>lumi.design(name, layer, lmin, fill_material, void_material, ...)</code>: region patterned with <code>fill_material</code> and <code>void_material</code> at minimum feature size <code>lmin</code>. <code>repdims=[3]</code> extrudes a planar pattern along z; <code>symdims</code> enforces symmetry.</li>
+<li><code>lumi.target(src, dst, target, wl=...)</code>: one per objective, eg <code>"o2@0-"</code> to <code>"o1@0+"</code> with <code>target=1</code> for full transmission. Loss is the weighted sum of target errors; use one target per wavelength for broadband.</li>
+<li><code>lumi.optimizer(iters, stoploss, ...)</code>: stops after <code>iters</code> or below <code>stoploss</code>. <code>contrast</code> below 1 allows topology change and rises linearly to 1 (binary) as loss approaches <code>lowloss</code>, or by iteration 25.</li>
+<li>Pass <code>designs</code>, <code>targets</code>, <code>optimizer</code> to <code>setup</code>, then <code>solve</code> runs the optimization.</li>
+</ol>
 <p>Outputs in the run folder: <code>history.json</code> (loss per iteration) and <code>designs/&lt;name&gt;/mask.npy</code> (optimized boolean fill mask).</p>
 <h3 id="thermal">Thermal<a class="headerlink" href="#thermal" title="Permanent link">&para;</a></h3>
-<p><code>lumi.THERMAL</code> solves steady-state heat conduction in 3D, eg a metal heater over a waveguide.
-- Needs <code>length_unit</code> in <code>setup</code> and <code>k</code> in every material used. With only <code>THERMAL</code>, <code>wl</code> may be omitted and <code>sources</code>, <code>monitors</code> empty.
-- <code>lumi.heater(layer, power)</code>: <code>power</code> [W] spread uniformly over the layer's volume.
-- <code>boundaries</code>: per axis (min side, max side), each <code>None</code> (adiabatic), <code>lumi.isothermal(T)</code> or <code>lumi.convection(h, T)</code>. Default: isothermal <code>T0</code> (300 K) on zmin, adiabatic elsewhere.
-- <code>bbox</code>: heat domain, default <code>setup</code>'s; usually extends into the substrate. <code>dx</code>: max grid spacing, number or per material, default smallest bbox side / 50; each body gets at least 3 cells across.
-- Results <code>sol["thermal"]</code>: <code>T</code> [K] on cell centers <code>x</code>, <code>y</code>, <code>z</code>, <code>power</code>, <code>Tmax</code>, <code>Tmin</code>, <code>thermal_resistance</code> = (Tmax - T0) / power [K/W], and per layer <code>Tmax</code>, <code>Tmean</code>.
-- Check convergence by halving <code>dx</code>.</p>
+<p><code>lumi.THERMAL</code> solves steady-state heat conduction in 3D, eg a metal heater over a waveguide.</p>
+<ul>
+<li>Needs <code>length_unit</code> in <code>setup</code> and <code>k</code> in every material used. With only <code>THERMAL</code>, <code>wl</code> may be omitted and <code>sources</code>, <code>monitors</code> empty.</li>
+<li><code>lumi.heater(layer, power)</code>: <code>power</code> [W] spread uniformly over the layer's volume.</li>
+<li><code>boundaries</code>: per axis (min side, max side), each <code>None</code> (adiabatic), <code>lumi.isothermal(T)</code> or <code>lumi.convection(h, T)</code>. Default: isothermal <code>T0</code> (300 K) on zmin, adiabatic elsewhere.</li>
+<li><code>bbox</code>: heat domain, default <code>setup</code>'s; usually extends into the substrate. <code>dx</code>: max grid spacing, number or per material, default smallest bbox side / 50; each body gets at least 3 cells across.</li>
+<li>Results <code>sol["thermal"]</code>: <code>T</code> [K] on cell centers <code>x</code>, <code>y</code>, <code>z</code>, <code>power</code>, <code>Tmax</code>, <code>Tmin</code>, <code>thermal_resistance</code> = (Tmax - T0) / power [K/W], and per layer <code>Tmax</code>, <code>Tmean</code>.</li>
+<li>Check convergence by halving <code>dx</code>.</li>
+</ul>
 <h3 id="charge">Charge<a class="headerlink" href="#charge" title="Permanent link">&para;</a></h3>
-<p><code>lumi.CHARGE</code> solves steady-state drift-diffusion (Poisson, electron and hole continuity) on a cross section, eg a PN phase shifter. See <a href="../pn_phase_shifter/">pn_phase_shifter</a>.
-- <code>CHARGE(x=...)</code> (or <code>y=</code>): cross-section position; geometry is taken as uniform along the normal. Needs <code>length_unit</code>. With only <code>CHARGE</code>, <code>wl</code> may be omitted.
-- <code>lumi.implant(layer, "n" or "p", N, depth, straggle, lateral)</code>: doping [cm⁻³] under a GDS mask layer (not in the <code>LayerStack</code>), uniform or Gaussian below the silicon top.
-- <code>lumi.contact(layer, V)</code>: ohmic contact on a layer stack layer (metal on silicon); one contact may sweep a list of voltages.
-- Results <code>sol["charge"]</code>: <code>V</code>, <code>I</code> per contact [A per length unit], <code>C</code> [F per length unit], and per bias <code>psi</code> [V], <code>n</code>, <code>p</code> [cm⁻³] with net doping <code>N</code> on cell centers.
-- A later <code>MODE</code> on a port normal to the same axis is also solved per bias with the free-carrier index and absorption change: <code>sol["modes"][frame]["charge"]</code> has <code>V</code>, <code>neff</code>, <code>loss</code>.
-- Check convergence by halving <code>dx</code> in the semiconductors.</p>
+<p><code>lumi.CHARGE</code> solves steady-state drift-diffusion (Poisson, electron and hole continuity) on a cross section, eg a PN phase shifter. See <a href="../pn_phase_shifter/">pn_phase_shifter</a>.</p>
+<ul>
+<li><code>CHARGE(x=...)</code> (or <code>y=</code>): cross-section position; geometry is taken as uniform along the normal. Needs <code>length_unit</code>. With only <code>CHARGE</code>, <code>wl</code> may be omitted.</li>
+<li><code>lumi.implant(layer, "n" or "p", N, depth, straggle, lateral)</code>: doping [cm⁻³] under a GDS mask layer (not in the <code>LayerStack</code>), uniform or Gaussian below the silicon top.</li>
+<li><code>lumi.contact(layer, V)</code>: ohmic contact on a layer stack layer (metal on silicon); one contact may sweep a list of voltages.</li>
+<li>Results <code>sol["charge"]</code>: <code>V</code>, <code>I</code> per contact [A per length unit], <code>C</code> [F per length unit], and per bias <code>psi</code> [V], <code>n</code>, <code>p</code> [cm⁻³] with net doping <code>N</code> on cell centers.</li>
+<li>A later <code>MODE</code> on a port normal to the same axis is also solved per bias with the free-carrier index and absorption change: <code>sol["modes"][frame]["charge"]</code> has <code>V</code>, <code>neff</code>, <code>loss</code>.</li>
+<li>Check convergence by halving <code>dx</code> in the semiconductors.</li>
+</ul>
 <h3 id="run-folder-files">Run folder &amp; files<a class="headerlink" href="#run-folder-files" title="Permanent link">&para;</a></h3>
-<p>One folder per simulation, eg <code>runs/bend</code>:
-- <code>geometry/</code>: <code>.obj</code> meshes from <code>mesh</code>, named by layer
-- <code>geometry.csv</code>: <code>file,material,layer</code> per mesh, in mesh order (first overrides)
-- <code>problem.json</code>, <code>modes/</code>, <code>info.json</code>, <code>visualization.json</code>: from <code>setup</code>
-- <code>solution.json</code>: results from <code>solve</code>, read by <code>load</code>
-- <code>fields/</code>, <code>*.gif</code>, <code>*.webp</code>: field snapshots and movies, if <code>views</code> set</p>
+<p>One folder per simulation, eg <code>runs/bend</code>:</p>
+<ul>
+<li><code>geometry/</code>: <code>.obj</code> meshes from <code>mesh</code>, named by layer</li>
+<li><code>geometry.csv</code>: <code>file,material,layer</code> per mesh, in mesh order (first overrides)</li>
+<li><code>problem.json</code>, <code>modes/</code>, <code>info.json</code>, <code>visualization.json</code>: from <code>setup</code></li>
+<li><code>solution.json</code>: results from <code>solve</code>, read by <code>load</code></li>
+<li><code>fields/</code>, <code>*.gif</code>, <code>*.webp</code>: field snapshots and movies, if <code>views</code> set</li>
+</ul>
 
 
 

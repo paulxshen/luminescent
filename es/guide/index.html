@@ -1462,59 +1462,67 @@
 <h3 id="marcos">Marcos<a class="headerlink" href="#marcos" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Marco de coordenadas con regiones o puntos de muestreo, reutilizable por cualquier número de fuentes y monitores en distintas posiciones mediante <code>frame="name"</code>. Pase todos los marcos a <code>setup(frames=...)</code>.</li>
-<li>Coordenadas locales: origen en el <code>origin</code> de la fuente o del monitor, ejes según su base. <code>mirror="x"</code> (o <code>"y"</code>) refleja respecto a x=0 local (o y=0), p. ej. para un puerto en el lado opuesto de un dispositivo simétrico.</li>
+<li>Coordenadas locales: origen en el <code>origin</code> de la fuente o del monitor, ejes según su base. <code>mirror="x"</code> (o <code>"y"</code>) refleja respecto a x=0 local (o y=0), p. ej., para un puerto en el lado opuesto de un dispositivo simétrico.</li>
 <li>Tipos y resultados:</li>
 <li><code>plane_frame</code>: sección transversal del puerto con modos resueltos. Resultados <code>modal</code>, <code>flux</code>, <code>power</code>. Las fuentes necesitan uno.</li>
 <li><code>points_frame</code>: campos en puntos, o integrales <code>sensor="voltage"</code> / <code>"current"</code> para RF.</li>
 <li><code>box_frame</code>: campos en un volumen muestreado.</li>
 <li><code>cage_frame</code>: superficie de caja cerrada. Flujo por cara, potencia, campo lejano.</li>
-<li><code>spherical_frame</code>: esfera de radio <code>r</code>. Flujo, potencia, campo lejano si es cerrada.</li>
-<li>Por defecto, los resultados están en el dominio de la frecuencia en <code>wls</code> o <code>fs</code>; <code>time_domain=True</code> registra en su lugar señales temporales.</li>
+<li><code>spherical_frame</code>: esfera de radio <code>r</code>. Flujo, potencia, campo lejano si está cerrada.</li>
+<li>Los resultados están por defecto en el dominio de la frecuencia en <code>wls</code> o <code>fs</code>; <code>time_domain=True</code> registra en su lugar señales temporales.</li>
 </ul>
 <h3 id="puertos-y-s-parameters">Puertos y S-parameters<a class="headerlink" href="#puertos-y-s-parameters" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Los nombres de fuentes y monitores coinciden con los nombres de puertos de gdsfactory, p. ej. <code>"o1"</code>. <code>gf_source</code> y <code>gf_monitor</code> los colocan en los puertos.</li>
-<li>Constructores generales: <code>source</code> <code>monitor</code></li>
-<li>Filas de la base del puerto: x local, y local, normal hacia afuera. Las fuentes inyectan de forma bidireccional.</li>
-<li>Resultados de los monitores: <code>sol["monitors"][name]["modal"][mode number]["+" or "-"]</code>, donde <code>"+"</code> es saliente (a lo largo de la normal) y <code>"-"</code> entrante.</li>
+<li>Los nombres de fuentes y monitores coinciden con los nombres de puertos de gdsfactory, p. ej., <code>"o1"</code>. <code>gf_source</code> y <code>gf_monitor</code> los colocan en los puertos.</li>
+<li>Constructores generales <code>source</code> <code>monitor</code></li>
+<li>Filas de la base del puerto: x local, y local, normal hacia fuera. Las fuentes inyectan de forma bidireccional.</li>
+<li>Resultados del monitor: <code>sol["monitors"][name]["modal"][mode number]["+" or "-"]</code>, donde <code>"+"</code> es saliente (a lo largo de la normal) y <code>"-"</code> entrante.</li>
 <li>Los S-parameters son cocientes de amplitudes modales, p. ej.
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">S21</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o2"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"+"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"-"</span><span class="p">]</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">S11</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"+"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"-"</span><span class="p">]</span>
 </code></pre></div></li>
-<li>Los objetivos de diseño inverso usan <code>"port@mode±"</code>, p. ej. <code>lumi.target("o1@0-", "o2@0+", 1)</code>.</li>
+<li>Los objetivos de diseño inverso usan <code>"port@mode±"</code>, p. ej., <code>lumi.target("o1@0-", "o2@0+", 1)</code>.</li>
 </ul>
 <h3 id="diseno-inverso">Diseño inverso<a class="headerlink" href="#diseno-inverso" title="Permanent link">&para;</a></h3>
-<p>Optimiza la distribución de material en las regiones de diseño para cumplir objetivos de S-parameters. Solo en el nivel Max. Véase <a href="../GC_invd/">GC_invd</a>.
-1. Dibuje la región de diseño en su propia capa dentro del componente.
-2. Asigne a esa capa el material <code>lumi.placeholder_material()</code> (o cualquier nombre de material que empiece por "design") en el <code>LayerStack</code>, con el <code>mesh_order</code> más bajo para que prevalezca sobre las demás capas, y la extensión vertical que se vaya a estructurar.
-3. <code>lumi.design(name, layer, lmin, fill_material, void_material, ...)</code>: región estructurada con <code>fill_material</code> y <code>void_material</code> con tamaño mínimo de característica <code>lmin</code>. <code>repdims=[3]</code> extruye un patrón plano a lo largo de z; <code>symdims</code> impone simetría.
-4. <code>lumi.target(src, dst, target, wl=...)</code>: uno por objetivo, p. ej. de <code>"o2@0-"</code> a <code>"o1@0+"</code> con <code>target=1</code> para transmisión total. La pérdida es la suma ponderada de los errores respecto a los objetivos; use un objetivo por longitud de onda para banda ancha.
-5. <code>lumi.optimizer(iters, stoploss, ...)</code>: se detiene tras <code>iters</code> iteraciones o al bajar de <code>stoploss</code>. Un <code>contrast</code> inferior a 1 permite cambios de topología y aumenta linealmente hasta 1 (binario) a medida que la pérdida se aproxima a <code>lowloss</code>, o como muy tarde en la iteración 25.
-6. Pase <code>designs</code>, <code>targets</code> y <code>optimizer</code> a <code>setup</code>; después, <code>solve</code> ejecuta la optimización.</p>
+<p>Optimiza la distribución de material en las regiones de diseño para cumplir objetivos de S-parameters. Solo en el nivel Max. Véase <a href="../GC_invd/">GC_invd</a>.</p>
+<ol>
+<li>Dibuje la región de diseño en su propia capa dentro del componente.</li>
+<li>Asigne a esa capa el material <code>lumi.placeholder_material()</code> (o cualquier nombre de material que empiece por "design") en el <code>LayerStack</code>, con el <code>mesh_order</code> más bajo para que prevalezca sobre las demás capas, y la extensión vertical que se va a estructurar.</li>
+<li><code>lumi.design(name, layer, lmin, fill_material, void_material, ...)</code>: región estructurada con <code>fill_material</code> y <code>void_material</code> con un tamaño mínimo de característica <code>lmin</code>. <code>repdims=[3]</code> extruye un patrón plano a lo largo de z; <code>symdims</code> impone simetría.</li>
+<li><code>lumi.target(src, dst, target, wl=...)</code>: uno por objetivo, p. ej., de <code>"o2@0-"</code> a <code>"o1@0+"</code> con <code>target=1</code> para transmisión completa. La pérdida es la suma ponderada de los errores respecto a los objetivos; use un objetivo por longitud de onda para banda ancha.</li>
+<li><code>lumi.optimizer(iters, stoploss, ...)</code>: se detiene tras <code>iters</code> o por debajo de <code>stoploss</code>. Un <code>contrast</code> inferior a 1 permite cambios de topología y aumenta linealmente hasta 1 (binario) a medida que la pérdida se aproxima a <code>lowloss</code>, o como muy tarde en la iteración 25.</li>
+<li>Pase <code>designs</code>, <code>targets</code>, <code>optimizer</code> a <code>setup</code>; después, <code>solve</code> ejecuta la optimización.</li>
+</ol>
 <p>Salidas en la carpeta de ejecución: <code>history.json</code> (pérdida por iteración) y <code>designs/&lt;name&gt;/mask.npy</code> (máscara booleana de relleno optimizada).</p>
 <h3 id="termico">Térmico<a class="headerlink" href="#termico" title="Permanent link">&para;</a></h3>
-<p><code>lumi.THERMAL</code> resuelve la conducción de calor en estado estacionario en 3D, p. ej. un calentador metálico sobre una guía de onda.
-- Requiere <code>length_unit</code> en <code>setup</code> y <code>k</code> en todos los materiales utilizados. Con solo <code>THERMAL</code>, se puede omitir <code>wl</code> y dejar <code>sources</code> y <code>monitors</code> vacíos.
-- <code>lumi.heater(layer, power)</code>: <code>power</code> [W] distribuida uniformemente en el volumen de la capa.
-- <code>boundaries</code>: por eje (lado mínimo, lado máximo), cada uno <code>None</code> (adiabático), <code>lumi.isothermal(T)</code> o <code>lumi.convection(h, T)</code>. Por defecto: isotermo a <code>T0</code> (300 K) en zmin y adiabático en el resto.
-- <code>bbox</code>: dominio térmico, por defecto el de <code>setup</code>; normalmente se extiende hacia el sustrato. <code>dx</code>: espaciado máximo de la malla, un número o un valor por material, por defecto el lado más pequeño de la bbox / 50; cada cuerpo tiene al menos 3 celdas a lo ancho.
-- Resultados en <code>sol["thermal"]</code>: <code>T</code> [K] en los centros de celda <code>x</code>, <code>y</code>, <code>z</code>, <code>power</code>, <code>Tmax</code>, <code>Tmin</code>, <code>thermal_resistance</code> = (Tmax - T0) / power [K/W] y, por capa, <code>Tmax</code> y <code>Tmean</code>.
-- Compruebe la convergencia reduciendo <code>dx</code> a la mitad.</p>
+<p><code>lumi.THERMAL</code> resuelve la conducción de calor en estado estacionario en 3D, p. ej., un calentador metálico sobre una guía de onda.</p>
+<ul>
+<li>Requiere <code>length_unit</code> en <code>setup</code> y <code>k</code> en todos los materiales utilizados. Con solo <code>THERMAL</code>, se puede omitir <code>wl</code> y dejar <code>sources</code>, <code>monitors</code> vacíos.</li>
+<li><code>lumi.heater(layer, power)</code>: <code>power</code> [W] distribuida uniformemente en el volumen de la capa.</li>
+<li><code>boundaries</code>: por eje (lado mínimo, lado máximo), cada uno <code>None</code> (adiabático), <code>lumi.isothermal(T)</code> o <code>lumi.convection(h, T)</code>. Por defecto: isotermo a <code>T0</code> (300 K) en zmin, adiabático en el resto.</li>
+<li><code>bbox</code>: dominio térmico, por defecto el de <code>setup</code>; normalmente se extiende hacia el sustrato. <code>dx</code>: espaciado máximo de la malla, un número o por material, por defecto el lado más pequeño de bbox / 50; cada cuerpo tiene al menos 3 celdas de ancho.</li>
+<li>Resultados <code>sol["thermal"]</code>: <code>T</code> [K] en los centros de celda <code>x</code>, <code>y</code>, <code>z</code>, <code>power</code>, <code>Tmax</code>, <code>Tmin</code>, <code>thermal_resistance</code> = (Tmax - T0) / power [K/W], y por capa <code>Tmax</code>, <code>Tmean</code>.</li>
+<li>Compruebe la convergencia reduciendo <code>dx</code> a la mitad.</li>
+</ul>
 <h3 id="carga">Carga<a class="headerlink" href="#carga" title="Permanent link">&para;</a></h3>
-<p><code>lumi.CHARGE</code> resuelve el modelo de deriva-difusión en estado estacionario (Poisson, continuidad de electrones y de huecos) en una sección transversal, p. ej., un desfasador PN. Véase <a href="../pn_phase_shifter/">pn_phase_shifter</a>.
-- <code>CHARGE(x=...)</code> (o <code>y=</code>): posición de la sección transversal; se supone que la geometría es uniforme a lo largo de la normal. Requiere <code>length_unit</code>. Si solo se usa <code>CHARGE</code>, se puede omitir <code>wl</code>.
-- <code>lumi.implant(layer, "n" or "p", N, depth, straggle, lateral)</code>: dopaje [cm⁻³] bajo una capa de máscara GDS (que no está en el <code>LayerStack</code>), uniforme o gaussiano por debajo de la superficie superior del silicio.
-- <code>lumi.contact(layer, V)</code>: contacto óhmico sobre una capa del apilamiento de capas (metal sobre silicio); un contacto puede barrer una lista de tensiones.
-- Resultados <code>sol["charge"]</code>: <code>V</code>, <code>I</code> por contacto [A por unidad de longitud], <code>C</code> [F por unidad de longitud] y, para cada polarización, <code>psi</code> [V], <code>n</code>, <code>p</code> [cm⁻³] junto con el dopaje neto <code>N</code> en los centros de las celdas.
-- Un <code>MODE</code> posterior en un puerto normal al mismo eje también se resuelve para cada polarización, con la variación del índice y de la absorción debida a los portadores libres: <code>sol["modes"][frame]["charge"]</code> contiene <code>V</code>, <code>neff</code>, <code>loss</code>.
-- Compruebe la convergencia reduciendo <code>dx</code> a la mitad en los semiconductores.</p>
+<p><code>lumi.CHARGE</code> resuelve el modelo de deriva-difusión en estado estacionario (Poisson, continuidad de electrones y huecos) en una sección transversal, p. ej., un desfasador PN. Véase <a href="../pn_phase_shifter/">pn_phase_shifter</a>.</p>
+<ul>
+<li><code>CHARGE(x=...)</code> (o <code>y=</code>): posición de la sección transversal; la geometría se toma como uniforme a lo largo de la normal. Requiere <code>length_unit</code>. Si solo hay <code>CHARGE</code>, se puede omitir <code>wl</code>.</li>
+<li><code>lumi.implant(layer, "n" or "p", N, depth, straggle, lateral)</code>: dopaje [cm⁻³] bajo una capa de máscara GDS (que no está en el <code>LayerStack</code>), uniforme o gaussiano por debajo de la superficie superior del silicio.</li>
+<li><code>lumi.contact(layer, V)</code>: contacto óhmico sobre una capa del apilamiento de capas (metal sobre silicio); un contacto puede barrer una lista de tensiones.</li>
+<li>Resultados <code>sol["charge"]</code>: <code>V</code>, <code>I</code> por contacto [A por unidad de longitud], <code>C</code> [F por unidad de longitud] y, para cada polarización, <code>psi</code> [V], <code>n</code>, <code>p</code> [cm⁻³] con el dopaje neto <code>N</code> en los centros de las celdas.</li>
+<li>Un <code>MODE</code> posterior en un puerto normal al mismo eje también se resuelve para cada polarización con el cambio de índice y de absorción por portadores libres: <code>sol["modes"][frame]["charge"]</code> contiene <code>V</code>, <code>neff</code>, <code>loss</code>.</li>
+<li>Compruebe la convergencia reduciendo <code>dx</code> a la mitad en los semiconductores.</li>
+</ul>
 <h3 id="carpeta-de-ejecucion-y-archivos">Carpeta de ejecución y archivos<a class="headerlink" href="#carpeta-de-ejecucion-y-archivos" title="Permanent link">&para;</a></h3>
-<p>Una carpeta por simulación, p. ej., <code>runs/bend</code>:
-- <code>geometry/</code>: mallas <code>.obj</code> generadas por <code>mesh</code>, nombradas según la capa
-- <code>geometry.csv</code>: <code>file,material,layer</code> por malla, en el orden de las mallas (la primera tiene prioridad)
-- <code>problem.json</code>, <code>modes/</code>, <code>info.json</code>, <code>visualization.json</code>: generados por <code>setup</code>
-- <code>solution.json</code>: resultados de <code>solve</code>, leídos por <code>load</code>
-- <code>fields/</code>, <code>*.gif</code>, <code>*.webp</code>: instantáneas y animaciones de los campos, si se define <code>views</code></p>
+<p>Una carpeta por simulación, p. ej., <code>runs/bend</code>:</p>
+<ul>
+<li><code>geometry/</code>: mallas <code>.obj</code> generadas por <code>mesh</code>, nombradas según la capa</li>
+<li><code>geometry.csv</code>: <code>file,material,layer</code> por malla, en el orden de las mallas (la primera tiene prioridad)</li>
+<li><code>problem.json</code>, <code>modes/</code>, <code>info.json</code>, <code>visualization.json</code>: generados por <code>setup</code></li>
+<li><code>solution.json</code>: resultados de <code>solve</code>, leídos por <code>load</code></li>
+<li><code>fields/</code>, <code>*.gif</code>, <code>*.webp</code>: instantáneas y animaciones de los campos, si se ha definido <code>views</code></li>
+</ul>
 
 
 

@@ -347,10 +347,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#opcion-2-completamente-local" class="md-nav__link">
+  <a href="#opcion-2-totalmente-local" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Opción 2: completamente local
+        Opción 2: totalmente local
       </span>
     </span>
   </a>
@@ -1191,10 +1191,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#opcion-2-completamente-local" class="md-nav__link">
+  <a href="#opcion-2-totalmente-local" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Opción 2: completamente local
+        Opción 2: totalmente local
       </span>
     </span>
   </a>
@@ -1233,7 +1233,7 @@
 <table>
 <thead>
 <tr>
-<th>Nivel</th>
+<th>Plan</th>
 <th>Simulación</th>
 <th>Diseño inverso</th>
 <th>Cómputo</th>
@@ -1244,7 +1244,7 @@
 <td>Free</td>
 <td>sí</td>
 <td>no</td>
-<td>GPU fraccionada</td>
+<td>GPU fraccional</td>
 </tr>
 <tr>
 <td>Pro</td>
@@ -1270,19 +1270,21 @@
 Incognito mode is zero data retention: server deletes the run as soon as the client has received it.
 -->
 
-<p>Actualice a Pro o Max: paul@luminescentai.com</p>
+<p>Para pasar a Pro o Max: paul@luminescentai.com</p>
 <h2 id="requisitos-previos">Requisitos previos<a class="headerlink" href="#requisitos-previos" title="Permanent link">&para;</a></h2>
 <ul>
 <li>IDE, p. ej., VS Code, Cursor  </li>
-<li>Agente de programación con IA, p. ej., Claude Code, Codex, Copilot
-En la era agéntica, usted es un gerente de ingeniería. No es necesario aprender cada detalle de la herramienta. En su lugar, aprenda el flujo de trabajo general y delegue el resto a la IA. Por ejemplo, pídale a Claude o Codex: "Porta mi script de Tidy3D/Lumerical/Meep/Matlab del proyecto X a Luminescent y compara los resultados..." o "Diseña un acoplador direccional SOI220 a X nm, ancho de banda Y, huella Z...". Nunca ha sido tan fácil probar una herramienta nueva como Luminescent, con precisión, velocidad y capacidades de diseño inverso superiores :)  </li>
+<li>Agente de programación con IA, p. ej., Claude Code, Codex, Copilot</li>
 </ul>
+<p>En la era agéntica eres un responsable de ingeniería. No hace falta aprender cada detalle de cada herramienta. En su lugar, aprende el flujo de trabajo general y delega el resto a la IA. Por ejemplo, pídele a Claude o Codex: "Porta mi script de Tidy3D/Lumerical/Meep/Matlab del proyecto X a Luminescent y compara los resultados..." o "Diseña un acoplador direccional SOI220 a X nm, con ancho de banda Y y huella Z...". Nunca ha sido tan fácil probar una nueva herramienta como Luminescent, con precisión, velocidad y capacidades de diseño inverso superiores :)  </p>
 <h2 id="opcion-1-python-local-lumi-colab-remoto">Opción 1: Python local + Lumi Colab remoto<a class="headerlink" href="#opcion-1-python-local-lumi-colab-remoto" title="Permanent link">&para;</a></h2>
-<p>Ejecute Python localmente. <code>lumi.solve</code> sube los archivos del problema al servidor de Lumi Colab y descarga los archivos de la solución. 
-- <code>pip install -U luminescent</code> 
-- Obtenga su <a href="https://colab.luminescentai.com/hub/token">token de Lumi Colab</a> y guárdelo una sola vez: <code>python -c "import luminescent as lumi; lumi.config('token', '&lt;token&gt;')"</code></p>
-<h2 id="opcion-2-completamente-local">Opción 2: completamente local<a class="headerlink" href="#opcion-2-completamente-local" title="Permanent link">&para;</a></h2>
-<p>Python y ejecutable FDTD locales. Disponible para clientes de pago por encima de cierto umbral de gasto. </p>
+<p>Ejecuta Python localmente. <code>lumi.solve</code> sube los archivos del problema al servidor de Lumi Colab y descarga los archivos de la solución. </p>
+<ul>
+<li><code>pip install -U luminescent</code> </li>
+<li>Obtén tu <a href="https://colab.luminescentai.com/hub/token">token de Lumi Colab</a> y guárdalo una sola vez: <code>python -c "import luminescent as lumi; lumi.config('token', '&lt;token&gt;')"</code></li>
+</ul>
+<h2 id="opcion-2-totalmente-local">Opción 2: totalmente local<a class="headerlink" href="#opcion-2-totalmente-local" title="Permanent link">&para;</a></h2>
+<p>Python y ejecutable FDTD locales. Disponible para clientes de pago que superen cierto umbral de gasto. </p>
 <!-- Only relevant for customers who  -->
 <!-- Buy once run forever no license server.  -->
 
