@@ -1,0 +1,1780 @@
+
+
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.luminescentai.com/ko/guide/">
+      
+      
+      
+      
+        <link rel="prev" href="../fdtd_setup/">
+      
+      
+        <link rel="next" href="../api/">
+      
+      
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/?hl=en" hreflang="en">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/de/?hl=de" hreflang="de">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/es/?hl=es" hreflang="es">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/fr/?hl=fr" hreflang="fr">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/it/?hl=it" hreflang="it">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/pt/?hl=pt" hreflang="pt">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/tr/?hl=tr" hreflang="tr">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ru/?hl=ru" hreflang="ru">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ar/?hl=ar" hreflang="ar">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/hi/?hl=hi" hreflang="hi">
+        
+          <link rel="alternate" href="https://zh.luminescentai.com/docs/?hl=zh" hreflang="zh">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ja/?hl=ja" hreflang="ja">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ko/?hl=ko" hreflang="ko">
+        
+      
+      
+      <link rel="icon" href="../logo.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>사용 가이드 - Lumi FDTD</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        콘텐츠로 이동
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="./.." title="Lumi FDTD" class="md-header__button md-logo" aria-label="Lumi FDTD" data-md-component="logo">
+      
+  <img src="../logo.png" alt="Lumi FDTD">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">네비게이션</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Lumi FDTD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              사용 가이드
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="언어설정">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/?hl=en" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/de/?hl=de" hreflang="de" class="md-select__link">
+              Deutsch
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/es/?hl=es" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/fr/?hl=fr" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/it/?hl=it" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/pt/?hl=pt" hreflang="pt" class="md-select__link">
+              Português
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/tr/?hl=tr" hreflang="tr" class="md-select__link">
+              Türkçe
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ru/?hl=ru" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ar/?hl=ar" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/hi/?hl=hi" hreflang="hi" class="md-select__link">
+              हिन्दी
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://zh.luminescentai.com/docs/?hl=zh" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ja/?hl=ja" hreflang="ja" class="md-select__link">
+              日本語
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ko/?hl=ko" hreflang="ko" class="md-select__link">
+              한국어
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">검색</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="검색">
+  <button type="button" class="md-search__button">
+    검색
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/paulxshen/Luminescent.jl" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Lumi FDTD" class="md-nav__button md-logo" aria-label="Lumi FDTD" data-md-component="logo">
+      
+  <img src="../logo.png" alt="Lumi FDTD">
+
+    </a>
+    Lumi FDTD
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/paulxshen/Luminescent.jl" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  홈
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fdtd_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  설치
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  사용 가이드
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  사용 가이드
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        워크플로
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        규칙
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="규칙">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        단위 및 주파수
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        격자 및 해상도
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        재료 특성
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        프레임
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        포트 및 S-parameters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        역설계
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thermal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Thermal
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#charge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Charge
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        실행 폴더 및 파일
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API 레퍼런스
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FDTD 시뮬레이션
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  FDTD 시뮬레이션
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  광자 회로
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  광자 회로
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  도파로 벤드: 빠른 시작
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SOI_coupler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SOI 방향성 결합기: Tidy3D 비교
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  표준 그레이팅 커플러: 파라미터 최적화
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  마이크로 링 공진기
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TFLN_coupler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  방향성 결합기 (이방성 TFLN): 파라미터 스윕
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  메타표면
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  메타표면
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FSS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  메타표면: 마이크로파 주파수 선택 표면(FSS)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metalens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  메타표면: 메타렌즈 단위 셀 라이브러리
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RF 회로
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  RF 회로
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stub_filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RF 마이크로스트립: 1/4 파장 스터브 필터
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FDTD 역설계
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  FDTD 역설계
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GC_invd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  역설계 격자 결합기: 정사각형 설계 영역
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  열 해석
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  열 해석
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../heater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  열광학 위상 변조기: 히터 온도
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  전하 수송
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  전하 수송
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pn_phase_shifter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  캐리어 공핍형 위상 변조기: CHARGE + MODE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  벤치마크 보고서
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        워크플로
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        규칙
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="규칙">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        단위 및 주파수
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        격자 및 해상도
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        재료 특성
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        프레임
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        포트 및 S-parameters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        역설계
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thermal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Thermal
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#charge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Charge
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        실행 폴더 및 파일
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="_1">사용 가이드<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h2 id="_2">워크플로<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ol>
+<li>포트가 있는 gdsfactory 컴포넌트로 소자를 그리고(또는 .gds를 가져오고), 각 층의 두께와 재료를 지정하는 <code>LayerStack</code>을 준비합니다.</li>
+<li><code>materials</code>, <code>frames</code>, <code>sources</code>, <code>monitors</code>를 정의합니다.</li>
+<li><code>lumi.mesh(path, c, layer_stack, materials, zmin, zmax)</code>는 3D 메시와 레이아웃(<code>layout.gds</code>)을 시뮬레이션 폴더 <code>path</code>에 기록합니다.</li>
+<li><code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code>는 시뮬레이션 문제를 기록합니다. <code>solvers</code>에는 <code>lumi.THERMAL</code>(열전도), <code>lumi.CHARGE</code>(반도체 드리프트-확산), <code>lumi.MODE</code>(프레임 위의 모드 솔버: neff, 손실, 군굴절률, 굽힘 모드, 공진), <code>lumi.FDTD</code>를 나열하며, 목록 순서대로 실행됩니다(<code>MODE</code>가 <code>FDTD</code>보다 먼저). <code>FDTD</code>가 없으면 나머지 솔버를 실행한 후 종료됩니다.</li>
+<li><code>lumi.solve(path)</code>로 실행합니다. Lumi Colab 서버에서 실행됩니다.</li>
+<li><code>lumi.app(path)</code>(<code>setup</code> 이후)는 GUI에서 실행 과정을 보여 주며, 해석이 완료되면 필드 동영상도 표시합니다. <code>sol = lumi.load(path)</code>로 결과를 불러옵니다.</li>
+</ol>
+<p>최소 예제는 <a href="../bend/">bend</a>를 참조하십시오.</p>
+<h2 id="_3">규칙<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="_4">단위 및 주파수<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>길이 단위는 임의로 정할 수 있지만 일관되어야 합니다. 예: 포토닉스에서는 um, RF에서는 mm.</li>
+<li>포토닉스: <code>wl</code>(중심 파장)과 <code>wls</code>(결과 파장)는 길이 단위로 지정합니다.</li>
+<li>RF: <code>f</code>와 <code>fs</code>를 <code>c0</code>(사용 중인 단위로 나타낸 광속)와 함께 사용합니다. 예: mm와 GHz의 경우 <code>c0=300</code>.</li>
+<li>결과는 <code>wls</code> 또는 <code>fs</code>에 대한 배열이며, 주어진 순서를 따릅니다.</li>
+<li>시간(<code>tmax</code>, <code>shot_every</code>, <code>t0</code>)은 중심 주파수의 주기 단위입니다.</li>
+<li>한 번의 실행으로 전체 스펙트럼을 계산하므로, 파장을 추가해도 실행 시간은 거의 늘어나지 않습니다.</li>
+</ul>
+<h3 id="_5">격자 및 해상도<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>nres</code>: 재료 내 파장당 격자점 수입니다. 포토닉스에서는 6으로 시작하는 것이 좋습니다. 일반적으로 nres=8 이후에는 1% 미만으로 수렴합니다. 고Q 공진기(링, 공동)는 정확한 Q를 얻기 위해 nres &gt;= 8과 분산 재료(예: <code>length_unit</code>을 지정한 <code>Si_dispersive</code>, <code>SiO2_Malitson</code>)가 필요합니다. 그렇지 않으면 공진이 이중선(doublet)으로 분리될 수 있습니다.</li>
+<li><code>nres</code>는 낮게 유지하십시오! 서브픽셀 스무딩 텐서 덕분에 Lumi는 더 낮은 nres에서도 비슷한 정확도를 얻을 수 있습니다. 실행 시간은 O(N^4), 도메인 크기는 O(N^3)으로 증가합니다. 높은 nres는 쓸모가 없으며 무료 티어의 셀 한도를 초과하게 됩니다. 무료 티어: nres ≤ 10.</li>
+<li>격자는 각 재료의 <code>n</code>에 맞게 조정됩니다. <code>subpixel_smoothing</code>은 재료 경계를 평균화합니다: 1은 이방성(정확), 0은 스칼라 체적 평균(안정), 그 사이 값은 둘의 혼합입니다. PEC 경계에는 등각(Yu–Mittra) 에지 가중이 사용됩니다.</li>
+<li>결과가 더 이상 변하지 않을 때까지 <code>nres</code>를 높여 수렴을 확인하십시오.</li>
+<li>대칭을 이용해 도메인을 절반으로 줄이십시오: 한쪽에 PMC 또는 PEC 경계를 둡니다. 예: <code>("PMC", "PML")</code>.</li>
+<li><code>bbox</code> 가장자리에서 잘린 구조물은 그 너머로 변함없이 이어집니다. 예를 들어 가장자리에서 끝나는 도파로는 무한 도파로처럼 PML 안으로 이어집니다. 포트는 가장자리에 위치해도 됩니다.</li>
+</ul>
+<h3 id="_6">재료 특성<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>lumi.material(n)</code> 또는 <code>lumi.material(epsilon=...)</code>: 상대 유전율로, 스칼라 또는 비등방성 재료의 경우 3x3 텐서입니다.</li>
+<li>그 외 <code>mu</code>, <code>sigma</code>(상대 단위: S/m 값에 <code>377 * (characteristic wavelength in m)</code>을 곱함), <code>chi2</code>, <code>chi3</code>, <code>dispersion</code>: <code>lumi.lorentzian</code>, <code>lumi.drude</code> 또는 <code>lumi.gain</code> 항의 리스트(Meep 규약)도 지정할 수 있습니다.</li>
+<li><code>n</code>은 진공 대비 메쉬 밀도도 설정하며, 기본값은 <code>sqrt(epsilon * mu)</code>입니다. 이 값을 높이거나 <code>setup(material_nres={name: nres})</code> 또는 <code>setup(material_dx={name: dx})</code>(지오메트리 단위의 격자 간격)를 설정하면 해당 재료의 격자를 재정의할 수 있습니다(예: 얇은 금속의 격자 세분화).</li>
+<li><code>k</code>: 열전도율 [W/m/K]로, <code>THERMAL</code>에 사용됩니다. <code>MATERIALS</code>에는 일반적인 재료에 대한 값이 포함되어 있습니다.</li>
+<li><code>charge</code>: <code>CHARGE</code>용 <code>lumi.semiconductor(...)</code> 또는 <code>lumi.insulator(epsilon)</code> 모델입니다. <code>MATERIALS</code>에는 Si(반도체), SiO2 및 SiN(절연체)이 포함되어 있습니다.</li>
+<li><code>lumi.PEC(n)</code>: 금속용 완전 도체입니다.</li>
+<li><code>lumi.placeholder_material()</code>: 메쉬는 생성되지만(설계의 채움 재료 및 공극 재료만큼 세밀하게) 물리적 특성이 없는 재료로, 설계 영역 등에 사용됩니다. 이름이 "design"으로 시작하는 재료는 기본적으로 이 재료가 됩니다.</li>
+<li><code>lumi.MATERIALS</code>: 재료 라이브러리입니다. 예: <code>MATERIALS["Si"]</code>(일정한 n) 또는 <code>MATERIALS["Si_dispersive"]</code>, <code>"SiO2_Malitson"</code>, <code>"Au_Rakic"</code>(분산 피팅으로, <code>setup</code>에서 <code>length_unit</code>이 필요함, 예: µm의 경우 1e-6).</li>
+<li><code>materials</code>는 이름과 재료를 매핑하는 dict이며, <code>LayerStack</code> 레이어와 <code>background</code>는 이 이름을 참조합니다.</li>
+</ul>
+<h3 id="_7">프레임<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li>샘플링 영역 또는 점을 가진 좌표 프레임으로, <code>frame="name"</code>을 통해 서로 다른 위치에 있는 여러 소스 및 모니터에서 재사용할 수 있습니다. 모든 프레임을 <code>setup(frames=...)</code>에 전달하십시오.</li>
+<li>로컬 좌표: 원점은 소스 또는 모니터의 <code>origin</code>이며, 축은 해당 기저(basis)를 따릅니다. <code>mirror="x"</code>(또는 <code>"y"</code>)는 로컬 x=0(또는 y=0)을 기준으로 반전시키며, 예를 들어 대칭 소자의 반대쪽에 있는 포트에 사용됩니다.</li>
+<li>유형 및 결과:</li>
+<li><code>plane_frame</code>: 모드를 계산한 포트 단면입니다. 결과는 <code>modal</code>, <code>flux</code>, <code>power</code>입니다. 소스에는 반드시 이 프레임이 필요합니다.</li>
+<li><code>points_frame</code>: 점에서의 필드, 또는 RF용 <code>sensor="voltage"</code> / <code>"current"</code> 적분입니다.</li>
+<li><code>box_frame</code>: 샘플링된 체적 내의 필드입니다.</li>
+<li><code>cage_frame</code>: 닫힌 박스 표면입니다. 면별 플럭스, 파워, 원거리장(far field)을 제공합니다.</li>
+<li><code>spherical_frame</code>: 반지름 <code>r</code>인 구입니다. 플럭스, 파워, 그리고 닫혀 있는 경우 원거리장을 제공합니다.</li>
+<li>결과는 기본적으로 <code>wls</code> 또는 <code>fs</code>에서의 주파수 영역 값이며, <code>time_domain=True</code>로 설정하면 대신 시간 신호를 기록합니다.</li>
+</ul>
+<h3 id="s-parameters">포트 및 S-parameters<a class="headerlink" href="#s-parameters" title="Permanent link">&para;</a></h3>
+<ul>
+<li>소스 및 모니터 이름은 gdsfactory 포트 이름과 일치합니다(예: <code>"o1"</code>). <code>gf_source</code>와 <code>gf_monitor</code>는 이들을 포트 위치에 배치합니다.</li>
+<li>일반 생성자: <code>source</code> <code>monitor</code></li>
+<li>포트 기저의 행: 로컬 x, 로컬 y, 바깥 방향 법선. 소스는 양방향으로 주입합니다.</li>
+<li>모니터 결과: <code>sol["monitors"][name]["modal"][mode number]["+" or "-"]</code>이며, <code>"+"</code>는 출사(법선 방향), <code>"-"</code>는 입사를 나타냅니다.</li>
+<li>S-parameters는 모드 진폭의 비율입니다. 예:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">S21</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o2"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"+"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"-"</span><span class="p">]</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">S11</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"+"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"-"</span><span class="p">]</span>
+</code></pre></div></li>
+<li>역설계 목표는 <code>"port@mode±"</code> 형식을 사용합니다. 예: <code>lumi.target("o1@0-", "o2@0+", 1)</code>.</li>
+</ul>
+<h3 id="_8">역설계<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>S-parameter 목표를 충족하도록 설계 영역 내의 재료 배치를 최적화합니다. Max 티어 전용입니다. <a href="../GC_invd/">GC_invd</a>를 참조하십시오.</p>
+<ol>
+<li>컴포넌트에서 설계 영역을 별도의 레이어에 그립니다.</li>
+<li><code>LayerStack</code>에서 해당 레이어에 재료 <code>lumi.placeholder_material()</code>(또는 "design"으로 시작하는 임의의 재료 이름)을 지정하고, 다른 레이어보다 우선하도록 가장 낮은 <code>mesh_order</code>를 부여하며, 패터닝할 수직 범위를 설정합니다.</li>
+<li><code>lumi.design(name, layer, lmin, fill_material, void_material, ...)</code>: 최소 피처 크기 <code>lmin</code>으로 <code>fill_material</code>과 <code>void_material</code>이 패터닝되는 영역입니다. <code>repdims=[3]</code>은 평면 패턴을 z 방향으로 압출하며, <code>symdims</code>는 대칭성을 강제합니다.</li>
+<li><code>lumi.target(src, dst, target, wl=...)</code>: 목적 함수마다 하나씩 지정합니다. 예를 들어 <code>"o2@0-"</code>에서 <code>"o1@0+"</code>로의 완전 투과에는 <code>target=1</code>을 사용합니다. 손실은 타깃 오차의 가중합이며, 광대역 설계에서는 파장마다 타깃을 하나씩 사용합니다.</li>
+<li><code>lumi.optimizer(iters, stoploss, ...)</code>: <code>iters</code>회 반복 후 또는 손실이 <code>stoploss</code> 미만이 되면 중지합니다. <code>contrast</code>가 1 미만이면 토폴로지 변경이 허용되며, 손실이 <code>lowloss</code>에 가까워짐에 따라, 또는 25회 반복까지 1(이진)로 선형 증가합니다.</li>
+<li><code>designs</code>, <code>targets</code>, <code>optimizer</code>를 <code>setup</code>에 전달한 후 <code>solve</code>를 호출하면 최적화가 실행됩니다.</li>
+</ol>
+<p>실행 폴더의 출력: <code>history.json</code>(반복별 손실)과 <code>designs/&lt;name&gt;/mask.npy</code>(최적화된 불리언 채움 마스크).</p>
+<h3 id="thermal">Thermal<a class="headerlink" href="#thermal" title="Permanent link">&para;</a></h3>
+<p><code>lumi.THERMAL</code>은 정상 상태 열전도 문제를 3D로 풉니다(예: 도파로 위의 금속 히터). 또는 단면을 따라 균일한 히터의 경우 <code>THERMAL(x=...)</code>(또는 <code>y=</code>)를 사용해 단면에서 2D로 풉니다. <a href="../heater/">heater</a>를 참조하십시오.</p>
+<ul>
+<li><code>setup</code>에 <code>length_unit</code>이 필요하며, 사용되는 모든 재료에 <code>k</code>가 필요합니다. <code>THERMAL</code>만 사용하는 경우 <code>wl</code>을 생략할 수 있고 <code>sources</code>, <code>monitors</code>는 비워 둘 수 있습니다.</li>
+<li><code>lumi.heater(layer, power)</code>: <code>power</code> [W]는 레이어 부피 전체에 균일하게 분포됩니다. 또는 스윕할 전력 목록을 지정할 수 있으며(히터 하나), 이 경우 결과는 전력별 리스트가 됩니다.</li>
+<li><code>boundaries</code>: 축별 (최소 측, 최대 측)이며, 각각 <code>None</code>(단열), <code>lumi.isothermal(T)</code> 또는 <code>lumi.convection(h, T)</code>입니다. 기본값: zmin에서 등온 <code>T0</code>(300 K), 그 외에는 단열.</li>
+<li><code>bbox</code>: 열 해석 영역이며 기본값은 <code>setup</code>의 영역입니다. 일반적으로 기판 안쪽까지 확장합니다. <code>dx</code>: 최대 격자 간격으로, 숫자 또는 재료별로 지정하며 기본값은 bbox의 가장 짧은 변 / 50입니다. 각 구조체는 단면 방향으로 최소 3개의 셀을 갖습니다.</li>
+<li>결과 <code>sol["thermal"]</code>: 셀 중심 <code>x</code>, <code>y</code>, <code>z</code>에서의 <code>T</code> [K], <code>power</code>, <code>Tmax</code>, <code>Tmin</code>, <code>thermal_resistance</code> = (Tmax - T0) / power [K/W], 그리고 레이어별 <code>Tmax</code>, <code>Tmean</code>.</li>
+<li>2D: <code>bbox</code>와 <code>boundaries</code>는 면내 축에만 지정합니다. 히터 <code>power</code> [W/길이 단위]; 결과 <code>T</code>는 <code>y</code>(또는 <code>x</code>)와 <code>z</code>에서 주어지며, <code>axis</code>, <code>position</code>, <code>thermal_resistance</code> [K·길이 단위/W]를 포함합니다.</li>
+<li>열광학 효과: 이후의 평면 <code>MODE</code>도 굴절률 변화 <code>dndT</code> (T - T0)를 적용하여 각 전력에서 풉니다(<code>material(dndT=...)</code>; <code>MATERIALS</code>에는 Si, SiO2, SiN이 있습니다). 결과 <code>sol["modes"][frame]["thermal"]</code>: 전력별 <code>power</code>, <code>neff</code>, <code>loss</code>. 2D: 포트는 같은 축에 수직이어야 합니다.</li>
+<li><code>dx</code>를 절반으로 줄여 수렴성을 확인하십시오.</li>
+</ul>
+<h3 id="charge">Charge<a class="headerlink" href="#charge" title="Permanent link">&para;</a></h3>
+<p><code>lumi.CHARGE</code>는 단면에서 정상 상태 드리프트-확산(Poisson, 전자 및 정공 연속 방정식)을 풉니다(예: PN 위상 변조기). <a href="../pn_phase_shifter/">pn_phase_shifter</a>를 참조하십시오.</p>
+<ul>
+<li><code>CHARGE(x=...)</code>(또는 <code>y=</code>): 단면 위치이며, 형상은 법선 방향을 따라 균일한 것으로 간주합니다. <code>length_unit</code>이 필요합니다. <code>CHARGE</code>만 사용하는 경우 <code>wl</code>을 생략할 수 있습니다.</li>
+<li><code>lumi.implant(layer, "n" or "p", N, depth, straggle, lateral)</code>: GDS 마스크 레이어(<code>LayerStack</code>에 포함되지 않음) 아래의 도핑 농도 [cm⁻³]로, 실리콘 상단 아래에서 균일 또는 가우시안 분포입니다.</li>
+<li><code>lumi.contact(layer, V)</code>: 레이어 스택 레이어(실리콘 위의 금속)의 오믹 접촉입니다. 하나의 접촉에 대해 전압 목록을 스윕할 수 있습니다.</li>
+<li>결과 <code>sol["charge"]</code>: 접촉별 <code>V</code>, <code>I</code> [A/길이 단위], <code>C</code> [F/길이 단위], 그리고 바이어스별로 셀 중심에서의 <code>psi</code> [V], <code>n</code>, <code>p</code> [cm⁻³] 및 순 도핑 농도 <code>N</code>.</li>
+<li>같은 축에 수직인 포트에 대한 이후의 <code>MODE</code>도 자유 캐리어에 의한 굴절률 및 흡수 변화를 적용하여 바이어스별로 풉니다: <code>sol["modes"][frame]["charge"]</code>에는 <code>V</code>, <code>neff</code>, <code>loss</code>가 있습니다.</li>
+<li>반도체 영역에서 <code>dx</code>를 절반으로 줄여 수렴성을 확인하십시오.</li>
+</ul>
+<h3 id="_9">실행 폴더 및 파일<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>시뮬레이션마다 하나의 폴더를 사용합니다. 예: <code>runs/bend</code>:</p>
+<ul>
+<li><code>geometry/</code>: <code>mesh</code>에서 생성된 <code>.obj</code> 메시, 레이어별로 이름 지정</li>
+<li><code>geometry.csv</code>: 메시별 <code>file,material,layer</code>, 메시 순서대로 나열 (앞의 항목이 우선 적용)</li>
+<li><code>problem.json</code>, <code>modes/</code>, <code>info.json</code>, <code>visualization.json</code>: <code>setup</code>에서 생성</li>
+<li><code>solution.json</code>: <code>solve</code>의 결과, <code>load</code>로 읽어 들임</li>
+<li><code>fields/</code>, <code>*.gif</code>, <code>*.webp</code>: <code>views</code>가 설정된 경우 필드 스냅샷 및 동영상</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="하단/푸터" >
+        
+          
+          <a href="../fdtd_setup/" class="md-footer__link md-footer__link--prev" aria-label="이전: 설치">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                이전
+              </span>
+              <div class="md-ellipsis">
+                설치
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../api/" class="md-footer__link md-footer__link--next" aria-label="다음: API 레퍼런스">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                다음
+              </span>
+              <div class="md-ellipsis">
+                API 레퍼런스
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"클립보드에 복사됨","clipboard.copy":"클립보드로 복사","clipboard.error":"Could not copy to clipboard","search.result.more.one":"이 문서에서 1개의 검색 결과 더 보기","search.result.more.other":"이 문서에서 #개의 검색 결과 더 보기","search.result.none":"검색어와 일치하는 문서가 없습니다","search.result.one":"1개의 일치하는 문서","search.result.other":"#개의 일치하는 문서","search.result.placeholder":"검색어를 입력하세요","search.result.term.missing":"포함되지 않은 검색어","select.version":"버전 선택"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+        <script src="../javascripts/lang.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1780 @@
+
+
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.luminescentai.com/ja/guide/">
+      
+      
+      
+      
+        <link rel="prev" href="../fdtd_setup/">
+      
+      
+        <link rel="next" href="../api/">
+      
+      
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/?hl=en" hreflang="en">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/de/?hl=de" hreflang="de">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/es/?hl=es" hreflang="es">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/fr/?hl=fr" hreflang="fr">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/it/?hl=it" hreflang="it">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/pt/?hl=pt" hreflang="pt">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/tr/?hl=tr" hreflang="tr">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ru/?hl=ru" hreflang="ru">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ar/?hl=ar" hreflang="ar">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/hi/?hl=hi" hreflang="hi">
+        
+          <link rel="alternate" href="https://zh.luminescentai.com/docs/?hl=zh" hreflang="zh">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ja/?hl=ja" hreflang="ja">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ko/?hl=ko" hreflang="ko">
+        
+      
+      
+      <link rel="icon" href="../logo.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>使用ガイド - Lumi FDTD</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        コンテンツにスキップ
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="./.." title="Lumi FDTD" class="md-header__button md-logo" aria-label="Lumi FDTD" data-md-component="logo">
+      
+  <img src="../logo.png" alt="Lumi FDTD">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">ナビゲーション</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Lumi FDTD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              使用ガイド
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="言語切り替え">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/?hl=en" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/de/?hl=de" hreflang="de" class="md-select__link">
+              Deutsch
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/es/?hl=es" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/fr/?hl=fr" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/it/?hl=it" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/pt/?hl=pt" hreflang="pt" class="md-select__link">
+              Português
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/tr/?hl=tr" hreflang="tr" class="md-select__link">
+              Türkçe
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ru/?hl=ru" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ar/?hl=ar" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/hi/?hl=hi" hreflang="hi" class="md-select__link">
+              हिन्दी
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://zh.luminescentai.com/docs/?hl=zh" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ja/?hl=ja" hreflang="ja" class="md-select__link">
+              日本語
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ko/?hl=ko" hreflang="ko" class="md-select__link">
+              한국어
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">検索</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="検索">
+  <button type="button" class="md-search__button">
+    検索
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/paulxshen/Luminescent.jl" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Lumi FDTD" class="md-nav__button md-logo" aria-label="Lumi FDTD" data-md-component="logo">
+      
+  <img src="../logo.png" alt="Lumi FDTD">
+
+    </a>
+    Lumi FDTD
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/paulxshen/Luminescent.jl" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ホーム
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fdtd_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  インストール
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  使用ガイド
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  使用ガイド
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ワークフロー
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        規約
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="規約">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        単位と周波数
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        グリッドと分解能
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        材料特性
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        フレーム
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ポートと S-parameters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        逆設計
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thermal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Thermal
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#charge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Charge
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        実行フォルダとファイル
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API リファレンス
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FDTDシミュレーション
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  FDTDシミュレーション
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  フォトニック回路
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  フォトニック回路
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  導波路ベンド：クイックスタート
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SOI_coupler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SOI方向性結合器：Tidy3Dとの比較
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  標準グレーティングカプラ：パラメータ最適化
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  マイクロリング共振器
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TFLN_coupler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  方向性結合器（異方性TFLN）：パラメータスイープ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  メタサーフェス
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  メタサーフェス
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FSS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  メタサーフェス：マイクロ波周波数選択表面（FSS）
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metalens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  メタサーフェス：メタレンズ単位セルライブラリ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RF回路
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  RF回路
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stub_filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RFマイクロストリップ：1/4波長スタブフィルタ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FDTD逆設計
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  FDTD逆設計
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GC_invd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  逆設計グレーティングカプラ：正方形設計領域
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  熱解析
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  熱解析
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../heater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  熱光学位相シフタ：ヒーター温度
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  電荷輸送
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  電荷輸送
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pn_phase_shifter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  キャリア空乏型位相シフタ：CHARGE + MODE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ベンチマークレポート
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ワークフロー
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        規約
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="規約">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        単位と周波数
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        グリッドと分解能
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        材料特性
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        フレーム
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ポートと S-parameters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        逆設計
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thermal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Thermal
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#charge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Charge
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        実行フォルダとファイル
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="_1">使用ガイド<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h2 id="_2">ワークフロー<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ol>
+<li>デバイスをポート付きの gdsfactory コンポーネントとして描画し（または .gds をインポートし）、各レイヤーに厚さと材料を割り当てる <code>LayerStack</code> を用意します。</li>
+<li><code>materials</code>、<code>frames</code>、<code>sources</code>、<code>monitors</code> を定義します。</li>
+<li><code>lumi.mesh(path, c, layer_stack, materials, zmin, zmax)</code> は、3D メッシュとレイアウト（<code>layout.gds</code>）をシミュレーションフォルダ <code>path</code> に書き出します。</li>
+<li><code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code> はシミュレーション問題を書き出します。<code>solvers</code> には <code>lumi.THERMAL</code>（熱伝導）、<code>lumi.CHARGE</code>（半導体ドリフト拡散）、<code>lumi.MODE</code>（フレーム上のモードソルバー：実効屈折率 neff、損失、群屈折率、曲げモード、共振）、および <code>lumi.FDTD</code> を指定し、リストの順に実行されます（<code>MODE</code> は <code>FDTD</code> より前）。<code>FDTD</code> を含めない場合は、他のソルバーの実行後に終了します。</li>
+<li><code>lumi.solve(path)</code> で実行します。実行は Lumi Colab サーバー上で行われます。</li>
+<li><code>lumi.app(path)</code>（<code>setup</code> の後）で実行内容を GUI に表示し、求解後はフィールドの動画も表示されます。<code>sol = lumi.load(path)</code> で結果を読み込みます。</li>
+</ol>
+<p>最小限の例については <a href="../bend/">bend</a> を参照してください。</p>
+<h2 id="_3">規約<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="_4">単位と周波数<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>長さの単位は任意ですが、一貫している必要があります。例：フォトニクスでは um、RF では mm。</li>
+<li>フォトニクス：<code>wl</code>（中心波長）と <code>wls</code>（結果を求める波長）は長さの単位で指定します。</li>
+<li>RF：<code>f</code> と <code>fs</code> を <code>c0</code>（使用する単位での光速）とともに指定します。例：mm と GHz の場合は <code>c0=300</code>。</li>
+<li>結果は <code>wls</code> または <code>fs</code> に対する配列として、指定した順序で返されます。</li>
+<li>時間（<code>tmax</code>、<code>shot_every</code>、<code>t0</code>）は中心周波数の周期単位で指定します。</li>
+<li>1 回の実行でスペクトル全体を計算します。波長を増やしても実行時間はほとんど増えません。</li>
+</ul>
+<h3 id="_5">グリッドと分解能<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>nres</code>：材料中の 1 波長あたりのグリッド点数。フォトニクスでは 6 から始めるのが適切です。通常、nres=8 以降で収束誤差は 1% 未満になります。高 Q 共振器（リング、キャビティ）では、正確な Q を得るために nres &gt;= 8 と分散性材料（例：<code>Si_dispersive</code>、<code>SiO2_Malitson</code>、<code>length_unit</code> を指定）が必要です。そうしないと、共振がダブレットに分裂する場合があります。</li>
+<li><code>nres</code> は低く抑えてください！サブピクセル平滑化テンソルにより、Lumi は低い nres でも同等の精度を達成できます。実行時間は O(N^4)、領域サイズは O(N^3) でスケールします。高い nres は無意味であり、無料枠のセル数上限を超えてしまいます。無料枠：nres ≤ 10。</li>
+<li>グリッドは各材料の <code>n</code> に適応します。<code>subpixel_smoothing</code> は材料境界を平均化します：1 は異方性（高精度）、0 はスカラー体積平均（安定）、その中間はそれらのブレンドです。PEC 境界には共形（Yu–Mittra）エッジ重み付けが用いられます。</li>
+<li>結果が変化しなくなるまで <code>nres</code> を増やして収束を確認してください。</li>
+<li>対称性を利用して計算領域を半分にできます：片側に PMC または PEC 境界を設定します。例：<code>("PMC", "PML")</code>。</li>
+<li><code>bbox</code> の端で切れている構造は、その外側にもそのまま続いているものとして扱われます。例えば、端で終わる導波路は無限長導波路のように PML へ入り込みます。ポートは端に配置しても構いません。</li>
+</ul>
+<h3 id="_6">材料特性<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>lumi.material(n)</code> または <code>lumi.material(epsilon=...)</code>：比誘電率。スカラー、または異方性材料の場合は 3x3 テンソル。</li>
+<li>その他に <code>mu</code>、<code>sigma</code>（相対単位：S/m の値に <code>377 * (characteristic wavelength in m)</code> を掛ける）、<code>chi2</code>、<code>chi3</code>、<code>dispersion</code>（<code>lumi.lorentzian</code>、<code>lumi.drude</code>、または <code>lumi.gain</code> 項のリスト、Meep の規約に準拠）を指定可能。</li>
+<li><code>n</code> は真空に対する相対的なメッシュ密度も決定し、デフォルトは <code>sqrt(epsilon * mu)</code>。材料内のグリッドを上書きするには（例：薄い金属を細かくする）、この値を大きくするか、<code>setup(material_nres={name: nres})</code> または <code>setup(material_dx={name: dx})</code>（グリッド間隔、ジオメトリ単位）を設定する。</li>
+<li><code>k</code>：熱伝導率 [W/m/K]。<code>THERMAL</code> 用。<code>MATERIALS</code> には一般的な材料の値が含まれている。</li>
+<li><code>charge</code>：<code>lumi.semiconductor(...)</code> または <code>lumi.insulator(epsilon)</code> モデル。<code>CHARGE</code> 用。<code>MATERIALS</code> には Si（半導体）、SiO2 および SiN（絶縁体）が含まれている。</li>
+<li><code>lumi.PEC(n)</code>：金属用の完全導体。</li>
+<li><code>lumi.placeholder_material()</code>：メッシュ化される（デザインの充填材料および空隙材料と同じ細かさで）が、物理的特性を持たない材料。例：デザイン領域。名前が "design" で始まる材料はデフォルトでこれになる。</li>
+<li><code>lumi.MATERIALS</code>：材料ライブラリ。例：<code>MATERIALS["Si"]</code>（屈折率一定）、または <code>MATERIALS["Si_dispersive"]</code>、<code>"SiO2_Malitson"</code>、<code>"Au_Rakic"</code>（分散フィッティング。<code>setup</code> で <code>length_unit</code> の指定が必要。例：µm の場合は 1e-6）。</li>
+<li><code>materials</code> は名前から材料への辞書。<code>LayerStack</code> のレイヤーおよび <code>background</code> はこれらの名前を参照する。</li>
+</ul>
+<h3 id="_7">フレーム<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li>サンプリング領域または点を持つ座標フレーム。<code>frame="name"</code> により、異なる位置にある任意の数のソースおよびモニターで再利用可能。すべてのフレームを <code>setup(frames=...)</code> に渡す。</li>
+<li>ローカル座標：原点はソースまたはモニターの <code>origin</code>、軸はその基底から定まる。<code>mirror="x"</code>（または <code>"y"</code>）はローカル座標の x=0（または y=0）に関して反転する。例：対称デバイスの反対側にあるポート。</li>
+<li>種類と結果：</li>
+<li><code>plane_frame</code>：モードを求解したポート断面。結果は <code>modal</code>、<code>flux</code>、<code>power</code>。ソースには必須。</li>
+<li><code>points_frame</code>：点における電磁界、または RF 用の <code>sensor="voltage"</code> / <code>"current"</code> 積分。</li>
+<li><code>box_frame</code>：サンプリングされた体積内の電磁界。</li>
+<li><code>cage_frame</code>：閉じた箱の表面。面ごとのフラックス、パワー、遠方界。</li>
+<li><code>spherical_frame</code>：半径 <code>r</code> の球面。フラックス、パワー、閉じている場合は遠方界。</li>
+<li>結果はデフォルトで <code>wls</code> または <code>fs</code> における周波数領域の値。<code>time_domain=True</code> を指定すると、代わりに時間信号を記録する。</li>
+</ul>
+<h3 id="s-parameters">ポートと S-parameters<a class="headerlink" href="#s-parameters" title="Permanent link">&para;</a></h3>
+<ul>
+<li>ソースおよびモニターの名前は gdsfactory のポート名に対応する。例：<code>"o1"</code>。<code>gf_source</code> および <code>gf_monitor</code> はそれらをポート位置に配置する。</li>
+<li>汎用コンストラクタ：<code>source</code>、<code>monitor</code></li>
+<li>ポートの基底の各行：ローカル x、ローカル y、外向き法線。ソースは双方向に励振する。</li>
+<li>モニターの結果：<code>sol["monitors"][name]["modal"][mode number]["+" or "-"]</code>。<code>"+"</code> は出射（法線方向）、<code>"-"</code> は入射を表す。</li>
+<li>S-parameters はモード振幅の比。例：
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">S21</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o2"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"+"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"-"</span><span class="p">]</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">S11</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"+"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"-"</span><span class="p">]</span>
+</code></pre></div></li>
+<li>逆設計のターゲットには <code>"port@mode±"</code> を使用する。例：<code>lumi.target("o1@0-", "o2@0+", 1)</code>。</li>
+</ul>
+<h3 id="_8">逆設計<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>S-parameters のターゲットを満たすように、デザイン領域内の材料配置を最適化する。Max ティアのみ。<a href="../GC_invd/">GC_invd</a> を参照。</p>
+<ol>
+<li>コンポーネント内で、設計領域を専用のレイヤーに描画します。</li>
+<li><code>LayerStack</code> において、そのレイヤーにマテリアル <code>lumi.placeholder_material()</code>（または "design" で始まる任意のマテリアル名）を割り当て、他のレイヤーを上書きするよう <code>mesh_order</code> を最小にし、パターニングする垂直方向の範囲を設定します。</li>
+<li><code>lumi.design(name, layer, lmin, fill_material, void_material, ...)</code>: 最小加工寸法 <code>lmin</code> で <code>fill_material</code> と <code>void_material</code> によってパターニングされる領域です。<code>repdims=[3]</code> は平面パターンを z 方向に押し出し、<code>symdims</code> は対称性を課します。</li>
+<li><code>lumi.target(src, dst, target, wl=...)</code>: 目的ごとに 1 つ指定します。例えば <code>"o2@0-"</code> から <code>"o1@0+"</code> へ、完全透過には <code>target=1</code> とします。損失はターゲット誤差の重み付き和です。広帯域の場合は波長ごとに 1 つのターゲットを使用します。</li>
+<li><code>lumi.optimizer(iters, stoploss, ...)</code>: <code>iters</code> 回の反復後、または <code>stoploss</code> を下回った時点で停止します。<code>contrast</code> を 1 未満にするとトポロジーの変化が許容され、損失が <code>lowloss</code> に近づくにつれて、または反復 25 回目までに、1（二値）まで線形に増加します。</li>
+<li><code>designs</code>、<code>targets</code>、<code>optimizer</code> を <code>setup</code> に渡すと、<code>solve</code> が最適化を実行します。</li>
+</ol>
+<p>実行フォルダへの出力: <code>history.json</code>（反復ごとの損失）と <code>designs/&lt;name&gt;/mask.npy</code>（最適化されたブール型の充填マスク）。</p>
+<h3 id="thermal">Thermal<a class="headerlink" href="#thermal" title="Permanent link">&para;</a></h3>
+<p><code>lumi.THERMAL</code> は定常熱伝導を解きます。3D では例えば導波路上の金属ヒーターを、2D では <code>THERMAL(x=...)</code>（または <code>y=</code>）による断面で、その方向に一様なヒーターを扱います。<a href="../heater/">heater</a> を参照してください。</p>
+<ul>
+<li><code>setup</code> に <code>length_unit</code> が、使用するすべてのマテリアルに <code>k</code> が必要です。<code>THERMAL</code> のみの場合は <code>wl</code> を省略でき、<code>sources</code>、<code>monitors</code> は空にできます。</li>
+<li><code>lumi.heater(layer, power)</code>: <code>power</code> [W] をレイヤーの体積全体に一様に分布させます。スイープするパワーのリスト（ヒーター 1 つ）も指定可能で、その場合、結果はパワーごとのリストになります。</li>
+<li><code>boundaries</code>: 軸ごとに（最小側, 最大側）を指定し、それぞれ <code>None</code>（断熱）、<code>lumi.isothermal(T)</code> または <code>lumi.convection(h, T)</code> とします。デフォルト: zmin で等温 <code>T0</code>（300 K）、それ以外は断熱。</li>
+<li><code>bbox</code>: 熱解析領域で、デフォルトは <code>setup</code> のものです。通常は基板内まで拡張します。<code>dx</code>: 最大グリッド間隔で、数値またはマテリアルごとに指定し、デフォルトは bbox の最小辺 / 50 です。各構造体は少なくとも 3 セルの幅を持ちます。</li>
+<li>結果 <code>sol["thermal"]</code>: セル中心 <code>x</code>、<code>y</code>、<code>z</code> 上の <code>T</code> [K]、<code>power</code>、<code>Tmax</code>、<code>Tmin</code>、<code>thermal_resistance</code> = (Tmax - T0) / power [K/W]、およびレイヤーごとの <code>Tmax</code>、<code>Tmean</code>。</li>
+<li>2D: <code>bbox</code> と <code>boundaries</code> は面内の軸のみ。ヒーターの <code>power</code> は [W/長さ単位]。結果は <code>y</code>（または <code>x</code>）と <code>z</code> 上の <code>T</code> で、<code>axis</code>、<code>position</code>、<code>thermal_resistance</code> [K·長さ単位/W] を含みます。</li>
+<li>熱光学効果: 後続の平面 <code>MODE</code> も、屈折率変化 <code>dndT</code> (T - T0) を用いて各パワーで解かれます（<code>material(dndT=...)</code>。<code>MATERIALS</code> には Si、SiO2、SiN があります）。結果 <code>sol["modes"][frame]["thermal"]</code>: パワーごとの <code>power</code>、<code>neff</code>、<code>loss</code>。2D: ポートは同じ軸に垂直とします。</li>
+<li><code>dx</code> を半分にして収束を確認してください。</li>
+</ul>
+<h3 id="charge">Charge<a class="headerlink" href="#charge" title="Permanent link">&para;</a></h3>
+<p><code>lumi.CHARGE</code> は断面上で定常ドリフト拡散（ポアソン方程式、電子および正孔の連続の式）を解きます。例: PN 位相シフター。<a href="../pn_phase_shifter/">pn_phase_shifter</a> を参照してください。</p>
+<ul>
+<li><code>CHARGE(x=...)</code>（または <code>y=</code>）: 断面の位置。形状は法線方向に一様とみなされます。<code>length_unit</code> が必要です。<code>CHARGE</code> のみの場合は <code>wl</code> を省略できます。</li>
+<li><code>lumi.implant(layer, "n" or "p", N, depth, straggle, lateral)</code>: GDS マスクレイヤー（<code>LayerStack</code> には含まれない）下のドーピング [cm⁻³] で、シリコン上面から下に一様またはガウス分布とします。</li>
+<li><code>lumi.contact(layer, V)</code>: レイヤースタックのレイヤー（シリコン上の金属）上のオーミックコンタクト。1 つのコンタクトで電圧のリストをスイープできます。</li>
+<li>結果 <code>sol["charge"]</code>: <code>V</code>、コンタクトごとの <code>I</code> [A/長さ単位]、<code>C</code> [F/長さ単位]、およびバイアスごとのセル中心上の <code>psi</code> [V]、<code>n</code>、<code>p</code> [cm⁻³] と正味ドーピング <code>N</code>。</li>
+<li>同じ軸に垂直なポート上の後続の <code>MODE</code> も、自由キャリアによる屈折率および吸収の変化を用いてバイアスごとに解かれます: <code>sol["modes"][frame]["charge"]</code> には <code>V</code>、<code>neff</code>、<code>loss</code> が含まれます。</li>
+<li>半導体内の <code>dx</code> を半分にして収束を確認してください。</li>
+</ul>
+<h3 id="_9">実行フォルダとファイル<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>シミュレーションごとに 1 つのフォルダ、例: <code>runs/bend</code>:</p>
+<ul>
+<li><code>geometry/</code>: <code>mesh</code> で生成された <code>.obj</code> メッシュ（レイヤー名で命名）</li>
+<li><code>geometry.csv</code>: メッシュごとの <code>file,material,layer</code>（メッシュ順、先頭のものが優先）</li>
+<li><code>problem.json</code>、<code>modes/</code>、<code>info.json</code>、<code>visualization.json</code>: <code>setup</code> で生成</li>
+<li><code>solution.json</code>: <code>solve</code> による結果（<code>load</code> で読み込み）</li>
+<li><code>fields/</code>、<code>*.gif</code>、<code>*.webp</code>: フィールドのスナップショットおよび動画（<code>views</code> を設定した場合）</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../fdtd_setup/" class="md-footer__link md-footer__link--prev" aria-label="前: インストール">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                インストール
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../api/" class="md-footer__link md-footer__link--next" aria-label="次: API リファレンス">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                API リファレンス
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","clipboard.error":"Could not copy to clipboard","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+        <script src="../javascripts/lang.js"></script>
+      
+    
+  </body>
+</html>

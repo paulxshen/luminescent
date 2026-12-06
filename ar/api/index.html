@@ -1,0 +1,2500 @@
+
+
+
+<!doctype html>
+<html lang="ar" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.luminescentai.com/ar/api/">
+      
+      
+      
+      
+        <link rel="prev" href="../guide/">
+      
+      
+        <link rel="next" href="../bend/">
+      
+      
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/?hl=en" hreflang="en">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/de/?hl=de" hreflang="de">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/es/?hl=es" hreflang="es">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/fr/?hl=fr" hreflang="fr">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/it/?hl=it" hreflang="it">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/pt/?hl=pt" hreflang="pt">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/tr/?hl=tr" hreflang="tr">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ru/?hl=ru" hreflang="ru">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ar/?hl=ar" hreflang="ar">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/hi/?hl=hi" hreflang="hi">
+        
+          <link rel="alternate" href="https://zh.luminescentai.com/docs/?hl=zh" hreflang="zh">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ja/?hl=ja" hreflang="ja">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ko/?hl=ko" hreflang="ko">
+        
+      
+      
+      <link rel="icon" href="../logo.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>مرجع API - Lumi FDTD</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="rtl">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        انتقل إلى المحتوى
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="عنوان العارضة">
+    <a href="./.." title="Lumi FDTD" class="md-header__button md-logo" aria-label="Lumi FDTD" data-md-component="logo">
+      
+  <img src="../logo.png" alt="Lumi FDTD">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">تصفح</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Lumi FDTD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              مرجع API
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="إختر اللغة">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/?hl=en" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/de/?hl=de" hreflang="de" class="md-select__link">
+              Deutsch
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/es/?hl=es" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/fr/?hl=fr" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/it/?hl=it" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/pt/?hl=pt" hreflang="pt" class="md-select__link">
+              Português
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/tr/?hl=tr" hreflang="tr" class="md-select__link">
+              Türkçe
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ru/?hl=ru" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ar/?hl=ar" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/hi/?hl=hi" hreflang="hi" class="md-select__link">
+              हिन्दी
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://zh.luminescentai.com/docs/?hl=zh" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ja/?hl=ja" hreflang="ja" class="md-select__link">
+              日本語
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ko/?hl=ko" hreflang="ko" class="md-select__link">
+              한국어
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">إبحث</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="إبحث">
+  <button type="button" class="md-search__button">
+    إبحث
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/paulxshen/Luminescent.jl" title="اذهب إلى المصدر" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="تصفح" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Lumi FDTD" class="md-nav__button md-logo" aria-label="Lumi FDTD" data-md-component="logo">
+      
+  <img src="../logo.png" alt="Lumi FDTD">
+
+    </a>
+    Lumi FDTD
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/paulxshen/Luminescent.jl" title="اذهب إلى المصدر" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  الصفحة الرئيسية
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fdtd_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  التثبيت
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  دليل الاستخدام
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  مرجع API
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  مرجع API
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="جدول المحتويات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      جدول المحتويات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        سير العمل
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="سير العمل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        mesh
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        setup
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MODE
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fdtd" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        FDTD
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solve" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        solve
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#load" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        load
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        view
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gui" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        gui
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        المواد
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="المواد">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#material" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        material
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pec" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PEC
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#placeholder_material" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        placeholder_material
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lorentzian" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        lorentzian
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#drude" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        drude
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gain" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        gain
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        المصادر وأجهزة الرصد
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="المصادر وأجهزة الرصد">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#source" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        source
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#monitor" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        monitor
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gf_source" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        gf_source
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gf_monitor" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        gf_monitor
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gaussian_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        gaussian_mode
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        الإطارات
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="الإطارات">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#plane_frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        plane_frame
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#points_frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        points_frame
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#box_frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        box_frame
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cage_frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        cage_frame
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spherical_frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        spherical_frame
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        التصميم العكسي
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="التصميم العكسي">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#design" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        design
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#target" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        target
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optimizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        optimizer
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  محاكاة FDTD
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  محاكاة FDTD
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  الدوائر الضوئية
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  الدوائر الضوئية
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  انحناء الدليل الموجي: البدء السريع
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SOI_coupler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  مقرن اتجاهي SOI: مقارنة مع Tidy3D
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  مقرنة المحزوز القياسية: تحسين المعاملات
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  مرنان حلقي دقيق
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TFLN_coupler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  المقرن الاتجاهي (TFLN متباين الخواص): مسح المعاملات
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  الأسطح الفوقية
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  الأسطح الفوقية
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FSS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  سطح ميتا: سطح انتقائي للترددات (FSS) في نطاق الموجات الميكروية
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metalens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  السطح الفوقي: مكتبة خلايا الوحدة للعدسة الفوقية
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  دوائر الترددات الراديوية
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  دوائر الترددات الراديوية
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stub_filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  الشريط الدقيق (microstrip) للترددات الراديوية RF: مرشح بجذع ربع موجي
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  التصميم العكسي FDTD
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  التصميم العكسي FDTD
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GC_invd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  مُقرِن شبكي مُصمَّم بالتصميم العكسي: منطقة تصميم مربعة
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  الحراري
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  الحراري
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../heater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  مُزيح الطور الحراري: درجة حرارة السخّان
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  نقل الشحنة
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  نقل الشحنة
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pn_phase_shifter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  مُزيح الطور بإفراغ حاملات الشحنة: CHARGE + MODE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  تقرير المقارنة المرجعية
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="جدول المحتويات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      جدول المحتويات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        سير العمل
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="سير العمل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        mesh
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        setup
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MODE
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fdtd" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        FDTD
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solve" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        solve
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#load" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        load
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        view
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gui" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        gui
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        المواد
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="المواد">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#material" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        material
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pec" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PEC
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#placeholder_material" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        placeholder_material
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lorentzian" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        lorentzian
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#drude" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        drude
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gain" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        gain
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        المصادر وأجهزة الرصد
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="المصادر وأجهزة الرصد">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#source" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        source
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#monitor" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        monitor
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gf_source" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        gf_source
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gf_monitor" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        gf_monitor
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gaussian_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        gaussian_mode
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        الإطارات
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="الإطارات">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#plane_frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        plane_frame
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#points_frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        points_frame
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#box_frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        box_frame
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cage_frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        cage_frame
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spherical_frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        spherical_frame
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        التصميم العكسي
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="التصميم العكسي">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#design" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        design
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#target" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        target
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optimizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        optimizer
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="api">مرجع API<a class="headerlink" href="#api" title="Permanent link">&para;</a></h1>
+<h2 id="_1">سير العمل<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h3 id="mesh">mesh<a class="headerlink" href="#mesh" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">mesh</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">component</span><span class="p">,</span> <span class="n">layer_stack</span><span class="p">,</span> <span class="n">materials</span><span class="p">,</span> <span class="n">zmin</span><span class="p">,</span> <span class="n">zmax</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="mf">0.001</span><span class="p">)</span>
+</code></pre></div>
+يكتب شبكات ‎.obj‎ لمكوّن gdsfactory ‏<code>component</code> بعد بثقه وفق <code>layer_stack</code>، مقصوصةً ضمن [zmin, zmax]، في مجلد المحاكاة <code>path</code>. يُستدعى قبل <code>setup</code>.
+تُبسَّط المضلعات ضمن حدود <code>tolerance</code> ‏[um] قبل البثق؛ القيمة 0 تُعطّل التبسيط.
+كما يحفظ المكوّن باسم layout.gds في <code>path</code>.</p>
+<h3 id="setup">setup<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">sources</span><span class="p">,</span> <span class="n">monitors</span><span class="p">,</span> <span class="n">nres</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">wls</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">wl</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">f</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">c0</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">solvers</span><span class="o">=</span><span class="p">[],</span> <span class="n">approx_2D_mode</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</code></pre></div>
+يكتب مسألة المحاكاة في المجلد <code>path</code>. استدعِ <code>mesh</code> أولًا، ثم <code>solve</code>.</p>
+<p>المعاملات:</p>
+<ul>
+<li>wl و/أو wls: الطول الموجي المركزي والأطوال الموجية التي تُحسب عندها النتائج، أو</li>
+<li>f و/أو fs مع c0: التردد المركزي والترددات، مع سرعة الضوء c0 بوحداتك، مثل 300 ‏[mm GHz]. تُرتَّب النتائج حينئذٍ حسب التردد</li>
+<li>sources وmonitors: من <code>source</code> و<code>monitor</code> و<code>gf_source</code> و<code>gf_monitor</code></li>
+<li>frames: من <code>plane_frame</code> و<code>box_frame</code> و<code>spherical_frame</code> و<code>points_frame</code> و<code>cage_frame</code></li>
+<li>materials: قاموس يربط الاسم بـ <code>material</code>، مثلًا من <code>MATERIALS</code></li>
+<li>length_unit: وحدة الطول بالمتر، مثل 1e-6، وهي مطلوبة لمدخلات <code>MATERIALS</code> المشتِّتة</li>
+<li>background: اسم المادة التي تملأ الفراغ</li>
+<li>bbox: صندوق المحاكاة [[xmin, ymin, zmin], [xmax, ymax, zmax]]. تستمر البنى المقطوعة عند حافته دون تغيير بعدها (داخل PML)</li>
+<li>boundaries: لكل محور "PML" أو "PEC" أو "PMC" أو "periodic" أو زوج (الجانب الأدنى، الجانب الأعلى)، مثل ("PEC", "PML")</li>
+<li>k_bloch: متجه موجة Bloch ‏[kx, ky, kz] بوحدة rad لكل وحدة طول على المحاور الدورية، مثلًا من <code>k_bloch</code>. تكتسب الحقول طورًا e^(i k L) عبر كل دورة. القيم غير الصفرية تجعل الحقول مركّبة (ضعف الذاكرة)</li>
+<li>nres: عدد نقاط الشبكة لكل طول موجي داخل المادة. القيمة 6 نقطة بداية جيدة في الفوتونيات؛ زِدها للتحقق من التقارب</li>
+<li>material_nres: تجاوز لقيمة <code>nres</code> حسب اسم المادة، مثل {"Si": 10}، لشبكتَي <code>MODE</code> و<code>FDTD</code></li>
+<li>material_dx: تباعد الشبكة حسب اسم المادة بوحدات الطول، مثل {"Si": 0.02}، ويُحوَّل إلى <code>material_nres</code></li>
+<li>solvers: قائمة من <code>THERMAL</code> و<code>CHARGE</code> و<code>MODE</code> و<code>FDTD</code>، تُشغَّل بترتيب القائمة (<code>MODE</code> قبل <code>FDTD</code>؛ و<code>CHARGE</code> قبل <code>MODE</code> الذي يستخدمه). من دون <code>FDTD</code> يتوقف التشغيل بعد المحلّلات الأخرى. مع <code>THERMAL</code> أو <code>CHARGE</code> فقط، يمكن حذف wl/f وترك sources وmonitors فارغة</li>
+<li>PML_decay: توهين الحقل في PML، قيمة عددية أو لكل محور</li>
+<li>subpixel_smoothing: التنعيم دون البكسلي لحدود المواد: 1 متباين الخواص (دقيق)، 0 متوسط حجمي عددي (مستقر)، وما بينهما مزيج من الاثنين؛ قيمة سالبة لعدم التنعيم (درجات سلّمية)</li>
+<li>views: من <code>view</code>، لإنتاج الفيلم</li>
+<li>device: ‏"gpu" (الافتراضي) أو "cpu"</li>
+<li>approx_2D_mode: التقريب ثنائي الأبعاد</li>
+</ul>
+<h3 id="mode">MODE<a class="headerlink" href="#mode" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">MODE</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">nmodes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">wls</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bend_radius</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">wl</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ks</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">boundaries</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+محلّل أنماط على الإطار <code>frame</code> (الاسم)، لاستخدامه في <code>setup(solvers=[...])</code>. يعمل أولًا، قبل توليد شبكة المحاكاة؛ ومن دون <code>FDTD</code> يتوقف التشغيل بعده. يجب أن يستخدم مصدرٌ أو مرصدٌ هذا الإطار (إذ يحدد أصله وأساسه). النتائج في sol["modes"][frame].</p>
+<p>الإطار المستوي: أنماط المقطع العرضي للمنفذ، دون تشتت الشبكة. النتائج: الطول الموجي، ولكل [نمط][طول موجي]: neff، والفقد loss ‏[dB لكل وحدة طول]، وte_fraction، وng (معامل الانكسار الجماعي، عند تعدد الأطوال الموجية). المقاطع الجانبية للأنماط في <code>path</code>/modes/<frame>/<wavelength>. يستخدم <code>FDTD</code> هذه الأنماط بعد تنقيحها على شبكته.</p>
+<ul>
+<li>nmodes وwls: تتجاوزان قيمتَي <code>nmodes</code> و<code>wls_mode_solver</code> الخاصتين بالإطار</li>
+<li>bend_radius: أنماط انحناء بهذا نصف القطر (مركز التقوّس عند x المحلي = ‎-bend_radius). يستخدمها <code>FDTD</code> كما هي</li>
+</ul>
+<p>الإطار الصندوقي: الأنماط الرنينية للصندوق وحده، مثل المرنان الحلقي أو تجويف البلورة الفوتونية. النتائج: الطول الموجي، وQ لكل نمط، أو لكل k ونمط مع <code>ks</code> (النطاقات). من دون <code>ks</code> (أو مع k واحد)، تُسقِط مراصد <code>FDTD</code> الصندوقية على الإطار نتائجَها على هذه الأنماط (النتائج النمطية، الأهداف).</p>
+<ul>
+<li>nmodes: عدد الأنماط الأقرب إلى <code>wl</code> (الافتراضي 1)</li>
+<li>wl: الطول الموجي المستهدف، والافتراضي هو <code>wl</code> الخاص بالإعداد</li>
+<li>ks: متجهات موجة بلوخ [kx, ky, kz] بوحدة راديان لكل وحدة طول، مع حلّ منفصل لكل منها. يتطلب <code>boundaries</code> دورية على امتداد مركّبات k غير الصفرية</li>
+<li>boundaries: حدود الصندوق لكل محور كما في <code>setup</code>، والافتراضي "PML"</li>
+</ul>
+<h3 id="fdtd">FDTD<a class="headerlink" href="#fdtd" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">FDTD</span><span class="p">(</span><span class="n">tmax</span><span class="p">,</span> <span class="n">shutoff</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">courant</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span> <span class="n">shot_every</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">_shot_every</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">log_every</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">full_fields</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">designs</span><span class="o">=</span><span class="p">[],</span> <span class="n">targets</span><span class="o">=</span><span class="p">[],</span> <span class="n">load_designs</span><span class="o">=</span><span class="p">[],</span> <span class="n">optimizer</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+محلّل FDTD لاستخدامه في <code>setup(solvers=[...])</code>. يعمل بعد محلّلات <code>MODE</code>؛ وفي غيابه تتوقف عملية التشغيل بعدها.</p>
+<ul>
+<li>tmax: أقصى زمن للمحاكاة [بالدورات]</li>
+<li>shutoff: إيقاف المحاكاة قبل <code>tmax</code> عندما تضمحل طاقة المجال إلى هذا الكسر. لا يقل عن 1e-3 عندما يكون nres &lt;= 10</li>
+<li>courant: الخطوة الزمنية نسبةً إلى أقصى خطوة مستقرة. إذا أصبح التشغيل غير مستقر، يُعاد بقيمة subpixel_smoothing تساوي 0.75، ثم 0.5، ثم courant بقيمة 0.75 مع subpixel_smoothing بقيمة 0.5، ثم 0 (لا تُرفع القيم المحددة أبدًا)</li>
+<li>shot_every: حفظ إطار فيديو كل _ دورة</li>
+<li>_shot_every: للتصميم العكسي: يحل محل shot_every في التكرار الأخير (None: الإبقاء على shot_every)</li>
+<li>log_every: طباعة التقدم كل _ دورة (الافتراضي shot_every)</li>
+<li>full_fields: حفظ لقطات كاملة ثلاثية الأبعاد للمجال لجميع المركّبات بدلًا من مقاطع العرض فقط لمجالات العرض، بحيث يمكن لـ <code>movie(path, views=...)</code> إعادة عرض مقاطع ومجالات جديدة</li>
+<li>designs, targets, optimizer, load_designs: للتصميم العكسي، من <code>design</code> و<code>target</code> و<code>optimizer</code>؛ والتصاميم التي يُبدأ منها</li>
+</ul>
+<h3 id="solve">solve<a class="headerlink" href="#solve" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">monitor_fields</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">gzip</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">run</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+تشغيل المحاكاة في المجلد <code>path</code> الذي أعدّه <code>setup</code>. يكتب الملف solution.json.
+<code>run=False</code>: الإعداد فقط (الشبكة وأنماط المنافذ) والتوقف قبل الخطو الزمني.
+يعمل على خادم Lumi Colab (انظر <code>remote_solve</code>؛ يُمرَّر إليه <code>monitor_fields</code> و<code>gzip</code>).
+يعرض التشغيل في واجهة رسومية مفتوحة (انظر <code>app</code>).</p>
+<h3 id="load">load<a class="headerlink" href="#load" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+تحميل قاموس الحل من <code>path</code>. نتائج المراقِبات موجودة في sol["monitors"][name]، مثل ["modal"][رقم النمط]["+" أو "-"] كمصفوفة على الأطوال الموجية (أو الترددات إذا كان الإعداد باستخدام fs). مصفوفات مجال التردد يكون فيها الطول الموجي هو المحور الأخير: ["fields"][component] مثل [x, y, wavelength]، و["flux"]، و["power"]، و["farfield"] و["directivity"] [theta, phi, wavelength]، والقفص ["flux"][face]. أنماط الحجم في مراقِب الصندوق ليس لها اتجاه: ["modal"][رقم النمط] هو متوسط سعة النمط بعد t0، و|a|^2 هي الطاقة المخزّنة. نتائج محلّل MODE موجودة في sol["modes"][اسم الإطار] (انظر <code>MODE</code>).</p>
+<h3 id="view">view<a class="headerlink" href="#view" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="s1">'n'</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">field_color_intensity</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">show_grid</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">show_box</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">,</span> <span class="n">mirrors</span><span class="o">=</span><span class="p">[])</span>
+</code></pre></div>
+عرض الفيديو: مقاطع من <code>field</code> متراكبة فوق خاصية المادة <code>prop</code>، لاستخدامها في <code>setup(views=...)</code>.</p>
+<p>الوسائط:</p>
+<ul>
+<li>field: مركّبة المجال مثل "Ey" و"Hz"</li>
+<li>name: اسم ملف الفيديو، والافتراضي مبني على المجال ومواضع المقاطع</li>
+<li>prop: خاصية المادة في الخلفية مثل "n" و"epsilon"</li>
+<li>x, y, z: موضع المقطع على امتداد ذلك المحور، أو "half" لمركز صندوق المحاكاة. حدّد واحدًا فقط؛ واستخدم عدة عروض للحصول على عدة مقاطع</li>
+<li>field_color_intensity: يضبط تشبّع لون المجال</li>
+<li>show_grid: رسم خطوط الشبكة</li>
+<li>show_box: رسم حدود صندوق المحاكاة</li>
+<li>labels: "auto" لتسمية المصادر والمراقِبات، أو قاموس يربط الاسم بالتسمية</li>
+<li>mirrors: الانعكاس عبر حدود التناظر لأغراض العرض مثل ["z-"]</li>
+</ul>
+<h3 id="gui">gui<a class="headerlink" href="#gui" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">gui</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">open</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+مُهمَل: استخدم <code>app</code>.</p>
+<h2 id="_2">المواد<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="material">material<a class="headerlink" href="#material" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">material</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">epsilon</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mu</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">chi2</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">chi3</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">dispersion</span><span class="o">=</span><span class="p">[],</span> <span class="n">placeholder</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rho_c</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dndT</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">charge</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+تعريف خصائص المادة بوحدات نسبية</p>
+<p>الوسائط:</p>
+<ul>
+<li>epsilon: السماحية النسبية الحقيقية؛ وهي القيمة اللحظية (عند التردد اللانهائي) عند تعيين <code>dispersion</code>. استخدم <code>sigma</code> أو <code>dispersion</code> لتمثيل الفقد</li>
+<li>mu: النفاذية المغناطيسية النسبية</li>
+<li>sigma: الموصلية (اضربها في <code>377 * (characteristic wavelength in m)</code> للتحويل من الوحدات المترية (<code>S/m, 1 /(Ω m)</code>) إلى الوحدات النسبية)</li>
+<li>chi2: القابلية اللاخطية من الرتبة الثانية (تأثير Pockels)</li>
+<li>chi3: القابلية اللاخطية من الرتبة الثالثة (تأثير Kerr)</li>
+<li>dispersion: قائمة حدود من <code>lorentzian</code> أو <code>drude</code> أو <code>gain</code>، مثل <code>[lumi.lorentzian(f, gamma, sigma)]</code>. نستخدم اصطلاح Meep https://meep.readthedocs.io/en/latest/Materials/#material-dispersion والوحدات النسبية.</li>
+<li>n: كثافة الشبكة الحقيقية نسبةً إلى الفراغ، وقيمتها الافتراضية الجذر التربيعي للسماحية النسبية. تُعيِّن epsilon إذا لم تُعطَ epsilon</li>
+<li>k: الموصلية الحرارية [W/m/K]، لـ <code>THERMAL</code></li>
+<li>rho_c: السعة الحرارية الحجمية [J/m³/K]، لـ <code>THERMAL</code> العابر (غير مستخدمة بعد)</li>
+<li>dndT: المعامل الحراري البصري [1/K]، لـ <code>MODE</code> المستوي بعد <code>THERMAL</code></li>
+<li>charge: نموذج <code>semiconductor</code> أو <code>insulator</code>، لـ <code>CHARGE</code></li>
+</ul>
+<p>تُضبط دقة الشبكة لكل مادة في <code>setup(material_nres=..., material_dx=...)</code> و<code>THERMAL(dx=...)</code>.</p>
+<h3 id="pec">PEC<a class="headerlink" href="#pec" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">PEC</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+مادة موصل كهربائي مثالي لنمذجة المعادن. <code>k</code>: الموصلية الحرارية [W/m/K]، لـ <code>THERMAL</code></p>
+<h3 id="placeholder_material">placeholder_material<a class="headerlink" href="#placeholder_material" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">placeholder_material</span><span class="p">()</span>
+</code></pre></div>
+مادة نائبة تُسهم في توليد الشبكة دون أن تُسهم في الخواص الفيزيائية، وتُستخدم مثلًا لمنطقة التصميم. كثافة الشبكة: أكبر قيمة لـ <code>n</code> بين مادتي الملء والفراغ في التصاميم (1 في حال عدم وجود تصاميم)</p>
+<h3 id="lorentzian">lorentzian<a class="headerlink" href="#lorentzian" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">lorentzian</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">gamma</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span>
+</code></pre></div>
+حد تشتت لورنتزي لـ <code>material(dispersion=[...])</code>: تردد الرنين <code>f</code>، والتخميد <code>gamma</code>، والشدة <code>sigma</code> (اصطلاح Meep، وحدات نسبية)</p>
+<h3 id="drude">drude<a class="headerlink" href="#drude" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">drude</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">gamma</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span>
+</code></pre></div>
+حد تشتت درود لـ <code>material(dispersion=[...])</code>: تردد شبيه بتردد البلازما <code>f</code>، والتخميد <code>gamma</code>، والشدة <code>sigma</code> (اصطلاح Meep، وحدات نسبية)</p>
+<h3 id="gain">gain<a class="headerlink" href="#gain" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">gain</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">gamma</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span>
+</code></pre></div>
+حد كسب لورنتزي لـ <code>material(dispersion=[...])</code>: مثل <code>lorentzian</code> ولكن بشدة سالبة</p>
+<h2 id="_3">المصادر وأجهزة الرصد<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="source">source<a class="headerlink" href="#source" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">source</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mirror</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">wl</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">f</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bandwidth</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">modenums</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</code></pre></div>
+مصدر نبضة غاوسية مُعدَّلة مع انحدار طيفي تدريجي عند حدود عرض النطاق. يصبح موجة مستمرة إذا كان <code>bandwidth=0</code>.</p>
+<p>الوسائط:</p>
+<ul>
+<li>name: يجب أن يطابق اسم منفذ، مثل "o1"</li>
+<li>origin: الموضع [x, y, z]، أو الإحداثي على امتداد <code>dim</code> لإطارات <code>face</code></li>
+<li>basis: الصفوف هي x المحلي، وy المحلي، والعمودي المتجه للخارج. يحقن المصدر في الاتجاهين (على امتداد ±العمودي)</li>
+<li>frame: اسم <code>plane_frame</code> أو <code>face</code> الذي يحمل مقطع النمط</li>
+<li>dim: العمودي المتجه للخارج على امتداد المحور ±1، ±2، ±3 (x، y، z) بدلًا من <code>basis</code></li>
+<li>mirror: 'x' أو 1، 'y' أو 2: عكس الإطار والأنماط حول x=0 أو y=0 المحليين، مثلًا لمنفذ على الجانب المقابل من إطار متماثل. None: بدون انعكاس</li>
+<li>wl أو f: الطول الموجي أو التردد، حدِّد أحدهما (لا كليهما). يتطلب f تعيين c0 في setup</li>
+<li>bandwidth: بنفس وحدات ما سبق</li>
+<li>modenums: قائمة أرقام الأنماط المراد إثارتها</li>
+</ul>
+<h3 id="monitor">monitor<a class="headerlink" href="#monitor" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">monitor</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mirror</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">t0</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s1">'+'</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+جهاز رصد يسجِّل نتائج <code>frame</code> عند <code>origin</code> في <code>basis</code>.</p>
+<p>الوسائط:</p>
+<ul>
+<li>name: يجب أن يطابق اسم منفذ، مثل "o1". فريد بين أجهزة الرصد</li>
+<li>origin: الموضع [x, y, z]، أو الإحداثي على امتداد <code>dim</code> لإطارات <code>face</code></li>
+<li>basis: الصفوف هي x المحلي، وy المحلي، والعمودي المتجه للخارج. نتائج "+" تنتشر على امتداد العمودي، ونتائج "-" عكسه</li>
+<li>frame: اسم الإطار</li>
+<li>dim: العمودي المتجه للخارج على امتداد المحور ±1، ±2، ±3 (x، y، z) بدلًا من <code>basis</code></li>
+<li>mirror: 'x' أو 1، 'y' أو 2: عكس الإطار والأنماط حول x=0 أو y=0 المحليين. None: بدون انعكاس</li>
+<li>t0: بدء تسجيل الإشارات في النطاق الزمني عند t0 [بالدورات]</li>
+</ul>
+<h3 id="gf_source">gf_source<a class="headerlink" href="#gf_source" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">gf_source</span><span class="p">(</span><span class="n">port</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">layer_stack</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</code></pre></div>
+<code>source</code> عند منفذ gdsfactory <code>port</code> للمكوّن <code>c</code>، مع إزاحة <code>offset</code> على امتداد العمودي المتجه إلى الخارج. القيمة الافتراضية لـ <code>name</code> هي اسم المنفذ. تُمرَّر kwargs إلى <code>source</code>.</p>
+<h3 id="gf_monitor">gf_monitor<a class="headerlink" href="#gf_monitor" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">gf_monitor</span><span class="p">(</span><span class="n">port</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">layer_stack</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</code></pre></div>
+<code>monitor</code> عند منفذ gdsfactory <code>port</code> للمكوّن <code>c</code>. القيمة الافتراضية لـ <code>name</code> هي اسم المنفذ. تُمرَّر kwargs إلى <code>monitor</code>.</p>
+<h3 id="gaussian_mode">gaussian_mode<a class="headerlink" href="#gaussian_mode" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">gaussian_mode</span><span class="p">(</span><span class="n">D</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="n">wl</span><span class="p">,</span> <span class="n">theta</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">half</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">Dlim</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+نمط حزمة غاوسية مائلة لاستخدامه في <code>plane_frame(modes=...)</code>، مثل الألياف الضوئية.</p>
+<p>المعاملات:</p>
+<ul>
+<li>D: قطر مجال النمط (عند شدة 1/e^2)</li>
+<li>n: معامل الانكسار للوسط</li>
+<li>dx: خطوة أخذ العينات</li>
+<li>wl: الطول الموجي في الفراغ</li>
+<li>theta: زاوية الميل [rad] داخل الوسط في المستوى xz المحلي</li>
+<li>half: القيمة "y+" لنصف الإطار y&gt;=0 (مستوى التناظر عند y=0)</li>
+<li>Dlim: العرض الكامل للإطار، والقيمة الافتراضية 1.5*D</li>
+</ul>
+<h2 id="_4">الإطارات<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="plane_frame">plane_frame<a class="headerlink" href="#plane_frame" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">plane_frame</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">,</span> <span class="n">fs_mode_solver</span><span class="o">=</span><span class="p">[],</span> <span class="n">wls_mode_solver</span><span class="o">=</span><span class="p">[],</span> <span class="n">modes</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">,</span> <span class="n">nmodes</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">metallic_boundaries</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">boundaries</span><span class="o">=</span><span class="p">(</span><span class="s1">'PML'</span><span class="p">,</span> <span class="s1">'PML'</span><span class="p">),</span> <span class="n">time_domain</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">frequency_domain</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+إطار منفذ مستوٍ بين النقطتين المحليتين <code>start</code> و<code>stop</code> (إحداثيان في الحالة ثلاثية الأبعاد). تُحسب حلول الأنماط عند الترددات أو الأطوال الموجية المحددة؛ وتستخدم المصادر والمراقِبات الأنماطَ عند أقرب الأطوال الموجية (أو تستكملها). النتائج: النمطية، والتدفق، والقدرة. يسجّل نتائج المجال الترددي افتراضيًا، أو إشارات المجال الزمني إذا كان <code>time_domain=True</code> (أو <code>frequency_domain=False</code>).</p>
+<p>المعاملات:</p>
+<ul>
+<li>fs_mode_solver أو wls_mode_solver: الترددات (يتطلب ذلك تحديد c0 في الإعداد) أو الأطوال الموجية التي تُحل الأنماط عندها؛ حدّد أحدهما (لا كليهما)</li>
+<li>modes: القيمة "auto" للحل، وإلا فمجالات محسوبة مسبقًا مثل [[{'Ex': np_array, 'Hy': ...}, ...], ...]</li>
+<li>nmodes: عدد الأنماط المطلوب حلها</li>
+<li>metallic_boundaries: حدود PEC لحلّال الأنماط: أسماء الطبقات أو حواف الإطار "x-" و"x+" و"y-" و"y+"</li>
+</ul>
+<h3 id="points_frame">points_frame<a class="headerlink" href="#points_frame" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">points_frame</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="n">sensor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">time_domain</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">frequency_domain</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+نقاط في أساس المراقِب. يسجّل نتائج المجال الترددي افتراضيًا، أو إشارات المجال الزمني إذا كان <code>time_domain=True</code> (أو <code>frequency_domain=False</code>).</p>
+<p>المعاملات:</p>
+<ul>
+<li>sensor: القيمة "voltage": ‏∫E·dl على امتداد الخط المتعدد <code>points</code>. القيمة "current": ‏∮H·dl حول الحلقة المغلقة <code>points</code>. القيمة None: المجالات الخام.</li>
+</ul>
+<h3 id="box_frame">box_frame<a class="headerlink" href="#box_frame" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">box_frame</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">,</span> <span class="n">dr</span><span class="p">,</span> <span class="n">modes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">wavelengths</span><span class="o">=</span><span class="p">[],</span> <span class="n">time_domain</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">frequency_domain</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+إطار حجمي على شكل صندوق بين النقطتين المحليتين <code>start</code> و<code>stop</code> (ثلاثة إحداثيات في الحالة ثلاثية الأبعاد)، تُؤخذ عيناته كل <code>dr</code> (قيمة قياسية أو لكل محور). النتائج: المجالات في أساس المراقِب. يسجّل نتائج المجال الترددي افتراضيًا، أو إشارات المجال الزمني إذا كان <code>time_domain=True</code> (أو <code>frequency_domain=False</code>).</p>
+<ul>
+<li>modes: أنماط حجمية اختيارية مثل أنماط المرنان [[{'Ex': np_array, ..., 'Hz': ...}, ...], ...] لكل طول موجي، مأخوذة العينات على الصندوق (تتجاوز <code>dr</code>). تتضمن النتائج حينئذٍ أيضًا القيمة النمطية: متوسط الإسقاط بعد t0 للمراقِب على كل نمط مُطبَّع إلى طاقة مخزّنة واحدية، بحيث تمثل |a|^2 الطاقة في النمط. لا يوجد اتجاه: استخدمه في الأهداف بصيغة مثل "o2@0"</li>
+<li>wavelengths: الأطوال الموجية لـ <code>modes</code>. القيمة الفارغة تعني استخدام الأنماط نفسها عند جميع الأطوال الموجية</li>
+</ul>
+<h3 id="cage_frame">cage_frame<a class="headerlink" href="#cage_frame" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">cage_frame</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">,</span> <span class="n">dr</span><span class="p">,</span> <span class="n">theta</span><span class="o">=</span><span class="mf">3.141592653589793</span><span class="p">,</span> <span class="n">phi</span><span class="o">=</span><span class="mf">6.283185307179586</span><span class="p">,</span> <span class="n">dtheta</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">(</span><span class="mf">0.08726646259971647</span><span class="p">),</span> <span class="n">dphi</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">(</span><span class="mf">0.08726646259971647</span><span class="p">),</span> <span class="n">time_domain</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">frequency_domain</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+القفص: سطح مغلق لصندوق بين النقطتين المحليتين <code>start</code> و<code>stop</code> (في الحالة ثلاثية الأبعاد فقط)، تُؤخذ عينات أوجهه كل <code>dr</code> (قيمة قياسية أو لكل محور). النتائج: التدفق لكل وجه (نحو الخارج)، والقدرة، وشدة المجال البعيد والاتجاهية على شبكة (theta, phi). ‏theta و phi: الزاوية القصوى (المدى يبدأ من 0) أو [min, max]. يسجّل نتائج المجال الترددي افتراضيًا، أو إشارات المجال الزمني إذا كان <code>time_domain=True</code> (أو <code>frequency_domain=False</code>).</p>
+<h3 id="spherical_frame">spherical_frame<a class="headerlink" href="#spherical_frame" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">spherical_frame</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">theta</span><span class="o">=</span><span class="mf">3.141592653589793</span><span class="p">,</span> <span class="n">phi</span><span class="o">=</span><span class="mf">6.283185307179586</span><span class="p">,</span> <span class="n">dtheta</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">(</span><span class="mf">0.08726646259971647</span><span class="p">),</span> <span class="n">dphi</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">(</span><span class="mf">0.08726646259971647</span><span class="p">),</span> <span class="n">time_domain</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">frequency_domain</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+كرة (دائرة في البعدين) نصف قطرها <code>r</code> حول أصل المراقب، في أساس المراقب. theta وphi: الزاوية القصوى (المدى يبدأ من 0) أو [min, max]. النتائج: التدفق (الشعاعي)، والقدرة، وفي حال كانت مغلقة (theta وphi كاملتان) شدة المجال البعيد والاتجاهية على شبكة (theta, phi). تُسجَّل نتائج مجال التردد افتراضيًا، أو إشارات المجال الزمني إذا كان <code>time_domain=True</code> (أو <code>frequency_domain=False</code>).</p>
+<h2 id="_5">التصميم العكسي<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h3 id="design">design<a class="headerlink" href="#design" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">design</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">layer</span><span class="p">,</span> <span class="n">lmin</span><span class="p">,</span> <span class="n">fill_material</span><span class="p">,</span> <span class="n">void_material</span><span class="p">,</span> <span class="n">symdims</span><span class="o">=</span><span class="p">[],</span> <span class="n">repdims</span><span class="o">=</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">anchordims</span><span class="o">=</span><span class="p">[],</span> <span class="n">shape_opt_only</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">contour_layer</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+منطقة التصميم المراد تحسينها. تُؤخذ الهندسة (bbox، ومدى z، والمحيط) من المكوّن ومكدّس الطبقات المُمرَّرين إلى <code>mesh</code>، والمواد من <code>setup</code></p>
+<p>الوسائط:</p>
+<ul>
+<li>name: اسم التصميم مثل "d1"</li>
+<li>layer: طبقة مؤقتة لمنطقة التصميم</li>
+<li>lmin: الحد الأدنى لحجم العناصر</li>
+<li>fill_material: مثل 'Si'</li>
+<li>void_material: مثل 'SiO2'</li>
+<li>symdims: مثل ["x","y","diagonal"]</li>
+<li>repdims: مثل [3] لمنطقة تصميم مستوية مبثوقة على طول z</li>
+<li>anchordims: أبعاد ذات إشارة مثل [-1, 2] تكون حواف التصميم الموافقة لها (x-، y+) مغلقة بدلًا من مفتوحة</li>
+<li>shape_opt_only: تجميد الطوبولوجيا (لا ثقوب أو جزر جديدة)، مع تحريك الحدود فقط</li>
+<li>contour_layer: طبقة اختيارية تحجب مضلعاتُها منطقةَ التصميم؛ إذ تُحسَّن البكسلات الواقعة داخلها فقط، ويحتفظ الباقي بالهندسة الأولية. إذا كانت طبقةَ تصميمٍ آخر، فإن القناع يتبع ذلك التصميم المُحسَّن بدلًا من ذلك (مثل حفر الأسنان على اللوح المُحسَّن فقط)</li>
+</ul>
+<h3 id="target">target<a class="headerlink" href="#target" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">target</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">dst</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">target_func</span><span class="o">=</span><span class="s1">'abs2'</span><span class="p">,</span> <span class="n">error_func</span><span class="o">=</span><span class="s1">'abs'</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">f</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">wl</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">Q0</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+- src: منفذ المصدر والنمط مثل "o1@0-" (النمط 0 الداخل)
+- dst: منفذ الوجهة والنمط مثل "o2@0+" (النمط 0 الخارج)، أو النمط الحجمي لمراقب صندوقي مثل "o2@0" (بلا اتجاه): وعندئذٍ تمثل abs2 الطاقة المخزنة في النمط لكل كثافة طيفية ساقطة عند <code>src</code>، بشكل مستقل عن شكل النبضة
+- target: القيمة المستهدفة
+- target_func: تُطبَّق على معامل S قبل مقارنته بالقيمة المستهدفة، مثل "abs2" للقدرة
+- weight: وزن هذا الهدف في دالة الخسارة الإجمالية
+- f or wl: التردد أو الطول الموجي، حدّد أحدهما (لا كليهما)
+- error_func: دالة الخطأ <code>abs, identity, -, relu, relu-'
+- Q0: مع</code>dst<code>من نوع النمط الحجمي، هو عامل الجودة Q الناتج عن الفقد بخلاف الاقتران مع</code>src<code>. تصبح القيمة نسبةَ القدرة في الحالة المستقرة من</code>src` إلى النمط، أي 4 g g0 / (g + g0)^2، حيث g = abs2 أعلاه هو معدل الاقتران وg0 = 2 pi f / Q0. القيمة المستهدفة 1 تعني الاقتران الحرج</p>
+<h3 id="optimizer">optimizer<a class="headerlink" href="#optimizer" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">optimizer</span><span class="p">(</span><span class="n">contrast</span><span class="p">,</span> <span class="n">loss_rate</span><span class="p">,</span> <span class="n">lookback_iters</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">stoploss</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">lowloss</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">momentum</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">dA_init</span><span class="o">=</span><span class="mf">0.003</span><span class="p">,</span> <span class="n">ckptat</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lbfgs</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">dA_stall</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">save_history</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">iters</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+الوسائط:</p>
+<h1 id="-iters">- iters: الحد الأقصى لعدد تكرارات التحسين<a class="headerlink" href="#-iters" title="Permanent link">&para;</a></h1>
+<ul>
+<li>stoploss: إيقاف التحسين إذا انخفضت الخسارة عن هذه القيمة عند التباين الأخير</li>
+<li>contrast: التباين الثنائي (من 0 إلى 1) لكل مرحلة، أو رقم واحد لمرحلة واحدة. القيمة &lt;1 تتيح تغيير الطوبولوجيا (ثقوب أو جزر جديدة). القيمة =1 تُثبّت الطوبولوجيا، مثل تحسين الشكل</li>
+<li>loss_rate: لكل مرحلة. يُنتقل إلى المرحلة التالية عندما يتحسّن أفضل خسارة في آخر <code>lookback_iters</code> تكرارًا على أفضل خسارة قبلها بأقل من هذه القيمة. تُستأنف كل مرحلة من أفضل تصميم في المرحلة السابقة</li>
+<li>lookback_iters: عدد تكرارات النظر إلى الخلف المستخدمة في <code>loss_rate</code></li>
+</ul>
+<h1 id="-startloss">- startloss: التقدير الأولي للخسارة<a class="headerlink" href="#-startloss" title="Permanent link">&para;</a></h1>
+<ul>
+<li>lowloss: الخسارة التي يبلغ عندها التباين القيمة 1. القيمة الافتراضية 0.2 * stoploss + 0.8</li>
+</ul>
+<h1 id="-highiter-1-none">- highiter: التكرار الذي يبلغ عنده التباين القيمة 1. القيمة None تجعل الزيادة معتمدة على الخسارة فقط<a class="headerlink" href="#-highiter-1-none" title="Permanent link">&para;</a></h1>
+<ul>
+<li>momentum: زخم المُحسِّن، أو قيمة لكل مرحلة (قائمة مثل <code>contrast</code>). يُعاد ضبطه عند كل مرحلة</li>
+</ul>
+<h1 id="-contrast-0-1-1-1-1-lowloss">- contrast: التباين الثنائي الأولي (من 0 إلى 1). القيمة الأقل بقليل من 1 تتيح تغيير الطوبولوجيا (ثقوب أو جزر جديدة). القيمة =1 تُثبّت الطوبولوجيا، مثل تحسين الشكل. يزداد التباين تلقائيًا بشكل خطي حتى 1 مع انخفاض الخسارة إلى <code>lowloss</code><a class="headerlink" href="#-contrast-0-1-1-1-1-lowloss" title="Permanent link">&para;</a></h1>
+<ul>
+<li>dA_init: تغيّر التصميم (الحد الأقصى عبر التصاميم لنسبة المساحة المتغيّرة من كل تصميم) في الخطوة الأولى. يحدد حجم الخطوة الأولي</li>
+<li>ckptat: حفظ نقطة تحقق للتحسين كل _ تكرارًا</li>
+</ul>
+<h1 id="-gradckptat">- gradckptat: حفظ نقاط التحقق للتدرج<a class="headerlink" href="#-gradckptat" title="Permanent link">&para;</a></h1>
+<ul>
+<li>lbfgs: استخدام L-BFGS مع بحث خطي بالتراجع (3 محاولات كحد أقصى، ثم تنتهي المرحلة) في مراحل التباين 1 بدلًا من الزخم</li>
+<li>dA_stall: تغيّر التصميم الأقل من هذه القيمة يُعدّ ركودًا، فينهي المرحلة كما في حالة الاستواء</li>
+<li>save_history: حفظ أقنعة التصميم لكل تكرار في history/<iter></li>
+<li>iters: الحد الأقصى لتكرارات التحسين. None: حتى تستوي المرحلة الأخيرة</li>
+</ul>
+<h3 id="apply_design">apply_design<a class="headerlink" href="#apply_design" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">apply_design</span><span class="p">(</span><span class="n">c0</span><span class="p">,</span> <span class="n">sol</span><span class="p">)</span>
+</code></pre></div>
+استبدال مناطق التصميم في المكوّن <code>c0</code> بالتصاميم المُحسَّنة من الحل <code>sol</code>.</p>
+<h3 id="design_from_gds">design_from_gds<a class="headerlink" href="#design_from_gds" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">design_from_gds</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">i</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</code></pre></div>
+استيراد التصميم المُحسَّن رقم <code>i</code> من <code>path</code> كمكوّن gdsfactory.</p>
+<h2 id="_6">أدوات مساعدة<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h3 id="straight">straight<a class="headerlink" href="#straight" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">straight</span><span class="p">(</span><span class="n">length</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</code></pre></div>
+مكوّن gdsfactory مستطيل بمنفذين "o1" (غربًا) و"o2" (شرقًا).</p>
+<h3 id="remote_solve">remote_solve<a class="headerlink" href="#remote_solve" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">remote_solve</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">api</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">poll</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">monitor_fields</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">gzip</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">wait_down</span><span class="o">=</span><span class="mi">1800</span><span class="p">)</span>
+</code></pre></div>
+تشغيل المحاكاة الموجودة في المجلد <code>path</code> على خادم Luminescent. يرفع المدخلات، ويبث السجل، وينزّل النتائج إلى <code>path</code>.
+يتولى الخادم إنشاء الفيلم؛ ولا تُنزَّل لقطات المجال.
+لا تُنزَّل مستويات المجال الخاصة بمراقبات المنافذ (كبيرة الحجم: كل مركّبة عند كل طول موجي) إلا إذا كان <code>monitor_fields</code>.
+لا تُضغط عمليات الرفع والتنزيل بـ gzip إلا إذا كان <code>gzip</code>.
+يستخدم الرمز المميز المحفوظ بواسطة <code>config("token", ...)</code>.
+القيمة الافتراضية لـ <code>api</code> هي أقرب خادم Lumi.
+يعيد استخدام حل سابق له نفس <code>watermark</code> (في هذا المجلد، أو في مهمة سابقة لك على الخادم) بدلًا من التشغيل مجددًا.
+تُحفظ أيضًا نسخة من التشغيل في مساحتك الرئيسية على Lumi Colab في ~/projects/<project>/runs/<folder name> (<project>: اسم المجلد الذي يحتوي على runs/، وإلا فاسم المجلد الأب للتشغيل)، ويمكن عرضها في واجهة التشغيل الرسومية (Projects في الصفحة الرئيسية لـ Lumi Colab).
+إذا توقف الخادم أثناء تشغيل المهمة، يستمر في الانتظار حتى <code>wait_down</code> ثانية لعودته (وتُستأنف المهمة).
+يُطلق خطأً إذا توفر إصدار أحدث من luminescent على PyPI.</p>
+<h3 id="load_sparams">load_sparams<a class="headerlink" href="#load_sparams" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">load_sparams</span><span class="p">(</span><span class="n">sparams</span><span class="p">)</span>
+</code></pre></div>
+تحويل القواميس {"re", "im"} إلى قيم مركّبة.</p>
+<h3 id="version">version<a class="headerlink" href="#version" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">version</span><span class="p">()</span>
+</code></pre></div>
+إصدار حزمة luminescent المثبّتة لـ Python. يجب أن يطابق الجزء X.Y منه الإصدار X.Y.0 للملف التنفيذي للمُحلِّل.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  عد إلى الأعلى
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="هامش سفلي" >
+        
+          
+          <a href="../guide/" class="md-footer__link md-footer__link--prev" aria-label="السابقة: دليل الاستخدام">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                السابقة
+              </span>
+              <div class="md-ellipsis">
+                دليل الاستخدام
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../bend/" class="md-footer__link md-footer__link--next" aria-label="التالية: انحناء الدليل الموجي: البدء السريع">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                التالية
+              </span>
+              <div class="md-ellipsis">
+                انحناء الدليل الموجي: البدء السريع
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"تم النسخ الى الحافظة","clipboard.copy":"نسخ إلى الحافظة","clipboard.error":"Could not copy to clipboard","search.result.more.one":"أكثر من 1 في هذه الصفحة","search.result.more.other":"أكثر من # في هذه الصفحة","search.result.none":"لا توجد نتائج","search.result.one":"نتائج البحث مستند واحد","search.result.other":"نتائج البحث # مستندات","search.result.placeholder":"اكتب لبدء البحث","search.result.term.missing":"مفقود","select.version":"إختر الإصدار"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+        <script src="../javascripts/lang.js"></script>
+      
+    
+  </body>
+</html>

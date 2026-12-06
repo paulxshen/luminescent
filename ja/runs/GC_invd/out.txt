@@ -1,0 +1,190 @@
+========================================
+backend using simulation folder /home/weihu/moon/docs/runs/GC_invd
+========================================
+setting up simulation...
+max cell grade per axis: Float32[1.104, 1.101, 1.109]
+processing geometry bodies...
+generating voxels...
+Yee mode λ=1.0: neff 2.4602
+making sources o2 ...
+making monitors o1 o2 ...
+making designs design ...
+========================================
+run: /home/weihu/moon/docs/runs/GC_invd
+processor: GPU
+cpu threads: 48
+
+nres: 10.0
+courant: 0.8
+subpixel_smoothing: 0.5
+  
+boundaries: [:PML :PML; :PEC :PML; :PML :PML]
+
+sources
+   o2: -0.61, 0, 1.72 
+
+monitors
+   o1: -21.84, 0, 0 
+   o2: -0.65, 0, 1.42 
+
+original size: (637, 219, 39)
+padded size: (696, 234, 73)
+cell count: 11,889,072
+
+step size: 60.0 steps/period
+source duration: 7.97 periods
+
+max time: 114.22 periods
+max steps: 6,853
+max load: 74,104,585,776 cell-steps
+
+
+starting optimization... first iter will be slow due to adjoint compilation.
+
+[1]
+contrast: 0.8, momentum: 0.0
+saving designs to /home/weihu/moon/docs/runs/GC_invd/designs...
+========================================
+running simulation...
+applying design region: design
+grad ckpt at 623
+simulation completed.
+- o2@0-->o1@0+ λ=1.5450000000000002 target=1 value=0.0006666261767067649 loss=0.33311113453524954
+- o2@0-->o1@0+ λ=1.55 target=1 value=0.0006707912371248852 loss=0.33310974618173544
+- o2@0-->o1@0+ λ=1.555 target=1 value=0.0006741043696228453 loss=0.3331086418042032
+loss: 0.9993295225211881
+gradient: 220.0 s
+159
+η: 3.8144955e6, dA: 0.01164
+design regions change fracs: Any[0.011640567f0]
+memory usage: 38.75 GB / 189.91 GB (20.4%)
+GPU memory usage: 100.92 GB / 101.98 GB (99.0%)
+losses: Any[0.9993295225211881]
+
+[2]
+contrast: 0.8, momentum: 0.35
+saving designs to /home/weihu/moon/docs/runs/GC_invd/designs...
+========================================
+running simulation...
+applying design region: design
+grad ckpt at 623
+simulation completed.
+- o2@0-->o1@0+ λ=1.5450000000000002 target=1 value=0.03342338267128296 loss=0.322192215378315
+- o2@0-->o1@0+ λ=1.55 target=1 value=0.02779774649440655 loss=0.3240674274931595
+- o2@0-->o1@0+ λ=1.555 target=1 value=0.02237399868733483 loss=0.3258753434827302
+loss: 0.9721349863542046
+gradient: 74.1 s
+0
+η: 4.0052202e6, dA: 0.11704
+design regions change fracs: Any[0.11704313f0, 0.011640567f0]
+memory usage: 39.07 GB / 189.91 GB (20.6%)
+GPU memory usage: 101.96 GB / 101.98 GB (100.0%)
+losses: Any[0.9721349863542046, 0.9993295225211881]
+
+[3]
+contrast: 0.819, momentum: 0.467
+saving designs to /home/weihu/moon/docs/runs/GC_invd/designs...
+========================================
+running simulation...
+applying design region: design
+grad ckpt at 623
+simulation completed.
+- o2@0-->o1@0+ λ=1.5450000000000002 target=1 value=0.009077511844479262 loss=0.33030750589577074
+- o2@0-->o1@0+ λ=1.55 target=1 value=0.007818385896111314 loss=0.330727214557735
+- o2@0-->o1@0+ λ=1.555 target=1 value=0.006539752922548062 loss=0.33115342556162486
+loss: 0.9921881460151306
+gradient: 75.5 s
+loss went up, retracing halfway
+η: 2.0026101e6, dA: 0.06195
+design regions change fracs: Any[0.061949812f0, 0.11704313f0, 0.011640567f0]
+memory usage: 38.99 GB / 189.91 GB (20.5%)
+GPU memory usage: 95.95 GB / 101.98 GB (94.1%)
+losses: Any[0.9921881460151306, 0.9721349863542046, 0.9993295225211881]
+
+[4]
+contrast: 0.819, momentum: 0.525
+saving designs to /home/weihu/moon/docs/runs/GC_invd/designs...
+========================================
+running simulation...
+applying design region: design
+grad ckpt at 623
+simulation completed.
+- o2@0-->o1@0+ λ=1.5450000000000002 target=1 value=0.03836970204014918 loss=0.32054344220622233
+- o2@0-->o1@0+ λ=1.55 target=1 value=0.028917774976096315 loss=0.3236940846548031
+- o2@0-->o1@0+ λ=1.555 target=1 value=0.02064424869122742 loss=0.32645192683194946
+loss: 0.9706894536929749
+gradient: 74.6 s
+0
+η: 2.1027408e6, dA: 0.09293
+design regions change fracs: Any[0.092933655f0, 0.061949812f0, 0.11704313f0, 0.011640567f0]
+memory usage: 39.06 GB / 189.91 GB (20.6%)
+GPU memory usage: 98.67 GB / 101.98 GB (96.8%)
+losses: Any[0.9706894536929749, 0.9921881460151306, 0.9721349863542046, 0.9993295225211881]
+
+[5]
+contrast: 0.82, momentum: 0.56
+saving designs to /home/weihu/moon/docs/runs/GC_invd/designs...
+========================================
+running simulation...
+applying design region: design
+grad ckpt at 623
+simulation completed.
+- o2@0-->o1@0+ λ=1.5450000000000002 target=1 value=0.01776343495371764 loss=0.3274121981064044
+- o2@0-->o1@0+ λ=1.55 target=1 value=0.017844074007567223 loss=0.3273853184209868
+- o2@0-->o1@0+ λ=1.555 target=1 value=0.01588854285867401 loss=0.32803716215671097
+loss: 0.9828346786841021
+gradient: 74.6 s
+loss went up, retracing halfway
+η: 1.0513704e6, dA: 0.04004
+design regions change fracs: Any[0.040040597f0, 0.092933655f0, 0.061949812f0, 0.11704313f0, 0.011640567f0]
+memory usage: 39.12 GB / 189.91 GB (20.6%)
+GPU memory usage: 98.63 GB / 101.98 GB (96.7%)
+losses: Any[0.9828346786841021, 0.9706894536929749, 0.9921881460151306, 0.9721349863542046, 0.9993295225211881]
+
+[6]
+contrast: 0.82, momentum: 0.583
+saving designs to /home/weihu/moon/docs/runs/GC_invd/designs...
+========================================
+running simulation...
+applying design region: design
+grad ckpt at 623
+simulation completed.
+- o2@0-->o1@0+ λ=1.5450000000000002 target=1 value=0.09553423234049717 loss=0.30148859820489443
+- o2@0-->o1@0+ λ=1.55 target=1 value=0.09106460404131919 loss=0.30297847434902214
+- o2@0-->o1@0+ λ=1.555 target=1 value=0.07911020207832987 loss=0.30696327512210825
+loss: 0.9114303476760248
+gradient: 75.1 s
+0
+η: 1.1039389e6, dA: 0.0574
+design regions change fracs: Any[0.057399135f0, 0.040040597f0, 0.092933655f0, 0.061949812f0, 0.11704313f0, 0.011640567f0]
+memory usage: 39.29 GB / 189.91 GB (20.7%)
+GPU memory usage: 95.18 GB / 101.98 GB (93.3%)
+losses: Any[0.9114303476760248, 0.9828346786841021, 0.9706894536929749, 0.9921881460151306, 0.9721349863542046, 0.9993295225211881]
+
+[7]
+contrast: 0.859, momentum: 0.6
+saving designs to /home/weihu/moon/docs/runs/GC_invd/designs...
+========================================
+running simulation...
+applying design region: design
+grad ckpt at 623
+simulation completed.
+- o2@0-->o1@0+ λ=1.5450000000000002 target=1 value=0.019656571021959016 loss=0.3267811527315173
+- o2@0-->o1@0+ λ=1.55 target=1 value=0.017699029192632103 loss=0.3274336666940727
+- o2@0-->o1@0+ λ=1.555 target=1 value=0.013106536094513725 loss=0.32896449777240117
+loss: 0.9831793171979912
+gradient: 75.3 s
+loss went up, retracing halfway
+η: 551969.44, dA: 0.02662
+design regions change fracs: Any[0.026624922f0, 0.057399135f0, 0.040040597f0, 0.092933655f0, 0.061949812f0, 0.11704313f0, 0.011640567f0]
+memory usage: 39.18 GB / 189.91 GB (20.6%)
+GPU memory usage: 98.9 GB / 101.98 GB (97.0%)
+losses: Any[0.9831793171979912, 0.9114303476760248, 0.9828346786841021, 0.9706894536929749, 0.9921881460151306, 0.9721349863542046, 0.9993295225211881]
+
+[8]
+contrast: 0.859, momentum: 0.612
+saving designs to /home/weihu/moon/docs/runs/GC_invd/designs...
+========================================
+running simulation...
+applying design region: design
+grad ckpt at 623
