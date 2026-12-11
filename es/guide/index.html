@@ -542,10 +542,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#carpeta-de-ejecucion-y-archivos" class="md-nav__link">
+  <a href="#carpeta-y-archivos-de-ejecucion" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Carpeta de ejecución y archivos
+        Carpeta y archivos de ejecución
       </span>
     </span>
   </a>
@@ -1515,10 +1515,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#carpeta-de-ejecucion-y-archivos" class="md-nav__link">
+  <a href="#carpeta-y-archivos-de-ejecucion" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Carpeta de ejecución y archivos
+        Carpeta y archivos de ejecución
       </span>
     </span>
   </a>
@@ -1561,18 +1561,18 @@
 <h1 id="guia-de-uso">Guía de uso<a class="headerlink" href="#guia-de-uso" title="Permanent link">&para;</a></h1>
 <h2 id="flujo-de-trabajo">Flujo de trabajo<a class="headerlink" href="#flujo-de-trabajo" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Dibuje el dispositivo como un componente de gdsfactory (o importe un .gds) con puertos, además de un <code>LayerStack</code> que asigne espesor y material a cada capa.</li>
+<li>Dibuje el dispositivo como un componente de gdsfactory (o importe un .gds) con puertos, junto con un <code>LayerStack</code> que asigne espesor y material a cada capa.</li>
 <li>Defina <code>materials</code>, <code>frames</code>, <code>sources</code> y <code>monitors</code>.</li>
 <li><code>lumi.mesh(path, c, layer_stack, materials, zmin, zmax)</code> escribe las mallas 3D y el layout (<code>layout.gds</code>) en la carpeta de simulación <code>path</code>.</li>
-<li><code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code> escribe el problema de simulación. <code>solvers</code> enumera <code>lumi.THERMAL</code> (conducción de calor), <code>lumi.CHARGE</code> (deriva-difusión en semiconductores), <code>lumi.MODE</code> (solucionador de modos sobre un frame: neff, pérdidas, índice de grupo, modos en curvas, resonancias) y <code>lumi.FDTD</code>, que se ejecutan en el orden de la lista (<code>MODE</code> antes que <code>FDTD</code>); sin <code>FDTD</code>, la ejecución se detiene tras los demás.</li>
-<li><code>lumi.solve(path)</code> lo ejecuta. Se ejecuta en el servidor Lumi Colab.</li>
+<li><code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code> escribe el problema de simulación. <code>solvers</code> enumera <code>lumi.THERMAL</code> (conducción de calor), <code>lumi.CHARGE</code> (deriva-difusión en semiconductores), <code>lumi.MODE</code> (solucionador de modos sobre un frame: neff, pérdidas, índice de grupo, modos en curvaturas, resonancias) y <code>lumi.FDTD</code>, que se ejecutan en el orden de la lista (<code>MODE</code> antes de <code>FDTD</code>); sin <code>FDTD</code>, la ejecución se detiene tras los demás.</li>
+<li><code>lumi.solve(path)</code> la ejecuta. Se ejecuta en el servidor Colab de Lumi.</li>
 <li><code>lumi.app(path)</code> (después de <code>setup</code>) muestra la ejecución en la GUI, con la animación del campo una vez resuelta; <code>sol = lumi.load(path)</code> carga los resultados.</li>
 </ol>
-<p>Consulte <a href="../bend/">bend</a> para un ejemplo mínimo.</p>
+<p>Consulte <a href="../bend/">bend</a> para ver un ejemplo mínimo.</p>
 <h2 id="convenciones">Convenciones<a class="headerlink" href="#convenciones" title="Permanent link">&para;</a></h2>
 <h3 id="unidades-y-frecuencia">Unidades y frecuencia<a class="headerlink" href="#unidades-y-frecuencia" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Las unidades de longitud son arbitrarias pero deben ser coherentes: p. ej., um para fotónica, mm para RF.</li>
+<li>Las unidades de longitud son arbitrarias, pero deben ser coherentes: p. ej., um para fotónica, mm para RF.</li>
 <li>Fotónica: <code>wl</code> (central) y <code>wls</code> (longitudes de onda de los resultados) en unidades de longitud.</li>
 <li>RF: <code>f</code> y <code>fs</code> con <code>c0</code>, la velocidad de la luz en sus unidades, p. ej., <code>c0=300</code> para mm y GHz.</li>
 <li>Los resultados son arrays sobre <code>wls</code> o <code>fs</code>, en el orden indicado.</li>
@@ -1582,82 +1582,95 @@
 <h3 id="malla-y-resolucion">Malla y resolución<a class="headerlink" href="#malla-y-resolucion" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>nres</code>: puntos de malla por longitud de onda en el material. 6 es un buen punto de partida para fotónica. La convergencia suele ser &lt;1% a partir de nres=8. Los resonadores de alto Q (anillos, cavidades) requieren nres &gt;= 8 y materiales dispersivos (p. ej., <code>Si_dispersive</code>, <code>SiO2_Malitson</code>, con <code>length_unit</code>) para obtener un Q preciso; de lo contrario, las resonancias pueden desdoblarse en dobletes.</li>
+<li>Resonadores (anillos, cavidades): <code>shutoff=0.01</code>, y la longitud de onda y el Q se obtienen con <code>harminv</code> a partir de un monitor <code>points_frame</code> en el dominio del tiempo situado en el resonador; ejecute hasta el decaimiento completo (<code>shutoff</code> más bajo) solo si se necesitan espectros.</li>
 <li>¡Mantenga <code>nres</code> bajo! Gracias a los tensores de suavizado subpíxel, Lumi puede lograr una precisión comparable con un nres menor. El tiempo de ejecución escala como O(N^4) y el tamaño del dominio como O(N^3). Un nres alto es inútil y superará el límite de celdas del nivel gratuito. Nivel gratuito: nres ≤ 10.</li>
-<li>La malla se adapta al <code>n</code> de cada material; <code>subpixel_smoothing</code> promedia las interfaces entre materiales: 1 anisótropo (preciso), 0 promedio volumétrico escalar (estable), y los valores intermedios son una mezcla; las interfaces PEC usan ponderación conforme de aristas (Yu–Mittra).</li>
+<li>La malla se adapta al <code>n</code> de cada material; <code>subpixel_smoothing</code> promedia las interfaces entre materiales: 1 anisótropo (preciso), 0 promedio volumétrico escalar (estable), y valores intermedios dan una mezcla; las fronteras PEC usan ponderación conforme de aristas (Yu–Mittra).</li>
 <li>Compruebe la convergencia aumentando <code>nres</code> hasta que los resultados dejen de cambiar.</li>
-<li>Use la simetría para reducir el dominio a la mitad: condición de contorno PMC o PEC en un lado, p. ej., <code>("PMC", "PML")</code>.</li>
-<li>Las estructuras cortadas en el borde de <code>bbox</code> continúan sin cambios más allá de él; p. ej., una guía de ondas que termina en el borde se adentra en la PML como una guía de ondas infinita. Los puertos pueden situarse en el borde.</li>
+<li>Use la simetría para reducir el dominio a la mitad: frontera PMC o PEC en un lado, p. ej., <code>("PMC", "PML")</code>.</li>
+<li>Las estructuras cortadas en el borde de <code>bbox</code> continúan sin cambios más allá de él; p. ej., una guía de onda que termina en el borde se adentra en la PML como una guía de onda infinita. Los puertos pueden situarse en el borde.</li>
 </ul>
 <h3 id="propiedades-de-los-materiales">Propiedades de los materiales<a class="headerlink" href="#propiedades-de-los-materiales" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>lumi.material(n)</code> o <code>lumi.material(epsilon=...)</code>: permitividad relativa, escalar o tensor 3x3 para materiales anisótropos.</li>
 <li>También <code>mu</code>, <code>sigma</code> (unidades relativas: multiplique S/m por <code>377 * (characteristic wavelength in m)</code>), <code>chi2</code>, <code>chi3</code>, <code>dispersion</code>: lista de términos <code>lumi.lorentzian</code>, <code>lumi.drude</code> o <code>lumi.gain</code> (convención de Meep).</li>
-<li><code>n</code> también fija la densidad de malla relativa al vacío, por defecto <code>sqrt(epsilon * mu)</code>. Auméntelo, o establezca <code>setup(material_nres={name: nres})</code> o <code>setup(material_dx={name: dx})</code> (espaciado de la malla en unidades de la geometría), para sobrescribir la malla en un material, p. ej., para refinar metales delgados.</li>
+<li><code>n</code> también fija la densidad de mallado relativa al vacío; por defecto <code>sqrt(epsilon * mu)</code>. Auméntelo, o use <code>setup(material_nres={name: nres})</code> o <code>setup(material_dx={name: dx})</code> (espaciado de la malla en unidades de la geometría), para modificar la malla en un material, p. ej., refinar metales delgados.</li>
 <li><code>k</code>: conductividad térmica [W/m/K], para <code>THERMAL</code>. <code>MATERIALS</code> la incluye para los materiales comunes.</li>
 <li><code>charge</code>: modelo <code>lumi.semiconductor(...)</code> o <code>lumi.insulator(epsilon)</code>, para <code>CHARGE</code>. <code>MATERIALS</code> incluye Si (semiconductor), SiO2 y SiN (aislantes).</li>
 <li><code>lumi.PEC(n)</code>: conductor perfecto para metales.</li>
-<li><code>lumi.placeholder_material()</code>: mallado (tan finamente como los materiales de relleno y de vacío de los diseños) pero sin propiedades físicas, p. ej., para regiones de diseño. Los nombres de materiales que empiezan por "design" lo usan por defecto.</li>
-<li><code>lumi.MATERIALS</code>: biblioteca, p. ej., <code>MATERIALS["Si"]</code> (n constante) o <code>MATERIALS["Si_dispersive"]</code>, <code>"SiO2_Malitson"</code>, <code>"Au_Rakic"</code> (ajustes dispersivos, requieren <code>length_unit</code> en <code>setup</code>, p. ej., 1e-6 para µm).</li>
+<li><code>lumi.placeholder_material()</code>: se malla (con la misma finura que los materiales de relleno y de vacío de los diseños) pero sin propiedades físicas, p. ej., regiones de diseño. Los nombres de materiales que empiezan por "design" lo usan por defecto.</li>
+<li><code>lumi.MATERIALS</code>: biblioteca, p. ej., <code>MATERIALS["Si"]</code> (n constante) o <code>MATERIALS["Si_dispersive"]</code>, <code>"SiO2_Malitson"</code>, <code>"Au_Rakic"</code> (ajustes dispersivos; requieren <code>length_unit</code> en <code>setup</code>, p. ej., 1e-6 para µm).</li>
 <li><code>materials</code> es un diccionario de nombres a materiales; las capas de <code>LayerStack</code> y <code>background</code> hacen referencia a estos nombres.</li>
 </ul>
 <h3 id="marcos">Marcos<a class="headerlink" href="#marcos" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Marco de coordenadas con regiones o puntos de muestreo, reutilizable por cualquier número de fuentes y monitores en distintas posiciones mediante <code>frame="name"</code>. Pase todos los marcos a <code>setup(frames=...)</code>.</li>
-<li>Coordenadas locales: origen en el <code>origin</code> de la fuente o del monitor, ejes a partir de su base. <code>mirror="x"</code> (o <code>"y"</code>) refleja respecto a x=0 local (o y=0), p. ej., para un puerto en el lado opuesto de un dispositivo simétrico.</li>
+<li>Coordenadas locales: origen en el <code>origin</code> de la fuente o del monitor, ejes según su base. <code>mirror="x"</code> (o <code>"y"</code>) refleja respecto a x=0 (o y=0) local, p. ej., para un puerto en el lado opuesto de un dispositivo simétrico.</li>
 <li>Tipos y resultados:</li>
 <li><code>plane_frame</code>: sección transversal del puerto con modos resueltos. Resultados <code>modal</code>, <code>flux</code>, <code>power</code>. Las fuentes necesitan uno.</li>
 <li><code>points_frame</code>: campos en puntos, o integrales <code>sensor="voltage"</code> / <code>"current"</code> para RF.</li>
 <li><code>box_frame</code>: campos en un volumen muestreado.</li>
 <li><code>cage_frame</code>: superficie de caja cerrada. Flujo por cara, potencia, campo lejano.</li>
-<li><code>spherical_frame</code>: esfera de radio <code>r</code>. Flujo, potencia, campo lejano si está cerrada.</li>
-<li>Por defecto, los resultados están en el dominio de la frecuencia en <code>wls</code> o <code>fs</code>; <code>time_domain=True</code> registra en su lugar señales temporales.</li>
+<li><code>spherical_frame</code>: esfera de radio <code>r</code>. Flujo, potencia, campo lejano si es cerrada.</li>
+<li>Por defecto, los resultados están en el dominio de la frecuencia en <code>wls</code> o <code>fs</code>; <code>time_domain=True</code> registra en su lugar señales temporales; los monitores <code>points_frame</code> en el dominio del tiempo también proporcionan <code>harminv</code>: resonancias dentro de la banda (longitud de onda, Q, ...) del decaimiento libre en cada punto.</li>
 </ul>
 <h3 id="puertos-y-s-parameters">Puertos y S-parameters<a class="headerlink" href="#puertos-y-s-parameters" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Los nombres de fuentes y monitores coinciden con los nombres de puertos de gdsfactory, p. ej., <code>"o1"</code>. <code>gf_source</code> y <code>gf_monitor</code> los colocan en los puertos.</li>
 <li>Constructores generales <code>source</code> <code>monitor</code></li>
-<li>Filas de la base del puerto: x local, y local, normal hacia fuera. Las fuentes inyectan de forma bidireccional.</li>
+<li>Filas de la base del puerto: x local, y local, normal hacia el exterior. Las fuentes inyectan de forma bidireccional.</li>
 <li>Resultados del monitor: <code>sol["monitors"][name]["modal"][mode number]["+" or "-"]</code>, donde <code>"+"</code> es saliente (a lo largo de la normal) y <code>"-"</code> entrante.</li>
-<li>Los S-parameters son cocientes de amplitudes modales, p. ej.,
+<li>Los S-parameters son cocientes de amplitudes modales, p. ej.
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">S21</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o2"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"+"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"-"</span><span class="p">]</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">S11</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"+"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"-"</span><span class="p">]</span>
 </code></pre></div></li>
-<li>Los objetivos de diseño inverso usan <code>"port@mode±"</code>, p. ej., <code>lumi.target("o1@0-", "o2@0+", 1)</code>.</li>
 </ul>
+<!-- - Inverse design targets use `"port@mode±"`, eg `lumi.target("o1@0-", "o2@0+", 1)`. -->
+
 <h3 id="diseno-inverso">Diseño inverso<a class="headerlink" href="#diseno-inverso" title="Permanent link">&para;</a></h3>
-<p>Optimiza la distribución del material en las regiones de diseño para cumplir los objetivos de S-parameters. Solo en el nivel Max. Véase <a href="../GC_invd/">GC_invd</a>.</p>
+<p>Optimiza la distribución de material en las regiones de diseño para cumplir los objetivos de S-parameters. Solo en el nivel Max. Consulte <a href="../GC_invd/">GC_invd</a>.</p>
 <ol>
-<li>Dibuje la región de diseño en su propia capa en el componente.</li>
-<li>Asigne a esa capa el material <code>lumi.placeholder_material()</code> (o cualquier nombre de material que empiece por "design") en el <code>LayerStack</code>, con el <code>mesh_order</code> más bajo para que prevalezca sobre las demás capas, y la extensión vertical que se va a estructurar.</li>
-<li><code>lumi.design(name, layer, lmin, fill_material, void_material, ...)</code>: región estructurada con <code>fill_material</code> y <code>void_material</code> con tamaño mínimo de característica <code>lmin</code>. <code>repdims=[3]</code> extruye un patrón planar a lo largo de z; <code>symdims</code> impone simetría.</li>
-<li><code>lumi.target(src, dst, target, wl=...)</code>: uno por objetivo, p. ej. de <code>"o2@0-"</code> a <code>"o1@0+"</code> con <code>target=1</code> para transmisión completa. La pérdida es la suma ponderada de los errores respecto a los objetivos; use un objetivo por longitud de onda para banda ancha.</li>
-<li><code>lumi.optimizer(iters, stoploss, ...)</code>: se detiene tras <code>iters</code> iteraciones o por debajo de <code>stoploss</code>. Un <code>contrast</code> inferior a 1 permite cambios de topología y aumenta linealmente hasta 1 (binario) a medida que la pérdida se aproxima a <code>lowloss</code>, o como muy tarde en la iteración 25.</li>
-<li>Pase <code>designs</code>, <code>targets</code> y <code>optimizer</code> a <code>setup</code>; después, <code>solve</code> ejecuta la optimización.</li>
+<li>Dibuje la región de diseño en su propia capa dentro del componente.</li>
+<li>Asigne a esa capa el material <code>lumi.placeholder_material()</code> en el <code>LayerStack</code>.</li>
+<li><code>lumi.design(...)</code>: región estructurada con un material de relleno y un material de vacío.</li>
+<li><code>lumi.target(...)</code>: uno por objetivo. La pérdida es la suma ponderada de los errores de los objetivos.</li>
+<li><code>lumi.optimizer(...)</code>: parámetros de la optimización.</li>
+<li>Páselos a <code>lumi.FDTD(...)</code> en <code>solvers</code>; después, <code>solve</code> ejecuta la optimización.</li>
 </ol>
 <p>Salidas en la carpeta de ejecución: <code>history.json</code> (pérdida por iteración) y <code>designs/&lt;name&gt;/mask.npy</code> (máscara booleana de relleno optimizada).</p>
+<!--
+1. Draw the design region on its own layer in the component.
+2. Give that layer the material `lumi.placeholder_material()` (or any material name starting with "design") in the `LayerStack`, with the lowest `mesh_order` so it overrides other layers, and the vertical extent to be patterned.
+3. `lumi.design(name, layer, lfeat, fill_material, void_material, ...)`: region patterned with `fill_material` and `void_material` at minimum feature size `lfeat`. `repdims=[3]` extrudes a planar pattern along z; `symdims` enforces symmetry.
+4. `lumi.target(src, dst, target, wl=...)`: one per objective, eg `"o2@0-"` to `"o1@0+"` with `target=1` for full transmission. Loss is the weighted sum of target errors; use one target per wavelength for broadband.
+5. `lumi.optimizer(iters, stoploss, ...)`: stops after `iters` or below `stoploss`. `contrast` below 1 allows topology change and rises linearly to 1 (binary) as loss approaches `lowloss`, or by iteration 25.
+6. Pass `designs`, `targets`, `optimizer` to `setup`, then `solve` runs the optimization.
+
+Outputs in the run folder: `history.json` (loss per iteration) and `designs/<name>/mask.npy` (optimized boolean fill mask).
+-->
+
 <h3 id="termico">Térmico<a class="headerlink" href="#termico" title="Permanent link">&para;</a></h3>
-<p><code>lumi.THERMAL</code> resuelve la conducción de calor en estado estacionario en 3D, p. ej. un calentador metálico sobre una guía de ondas, o en 2D sobre una sección transversal con <code>THERMAL(x=...)</code> (o <code>y=</code>) para calentadores uniformes a lo largo de ella. Véase <a href="../heater/">heater</a>.</p>
+<p><code>lumi.THERMAL</code> resuelve la conducción de calor en estado estacionario en 3D, p. ej. un calentador metálico sobre una guía de onda, o en 2D sobre una sección transversal con <code>THERMAL(x=...)</code> (o <code>y=</code>) para calentadores uniformes a lo largo de ella. Consulte <a href="../heater/">heater</a>.</p>
 <ul>
-<li>Requiere <code>length_unit</code> en <code>setup</code> y <code>k</code> en todos los materiales utilizados. Con solo <code>THERMAL</code>, se puede omitir <code>wl</code> y dejar vacíos <code>sources</code> y <code>monitors</code>.</li>
+<li>Requiere <code>length_unit</code> en <code>setup</code> y <code>k</code> en cada material utilizado. Con solo <code>THERMAL</code>, se puede omitir <code>wl</code> y dejar <code>sources</code> y <code>monitors</code> vacíos.</li>
 <li><code>lumi.heater(layer, power)</code>: <code>power</code> [W] distribuida uniformemente en el volumen de la capa, o una lista de potencias para barrer (un solo calentador); los resultados son entonces listas por potencia.</li>
 <li><code>boundaries</code>: por eje (lado mínimo, lado máximo), cada uno <code>None</code> (adiabático), <code>lumi.isothermal(T)</code> o <code>lumi.convection(h, T)</code>. Por defecto: isotérmico <code>T0</code> (300 K) en zmin, adiabático en el resto.</li>
-<li><code>bbox</code>: dominio térmico, por defecto el de <code>setup</code>; normalmente se extiende hasta el sustrato. <code>dx</code>: espaciado máximo de la malla, un número o por material, por defecto el lado más pequeño de bbox / 50; cada cuerpo tiene al menos 3 celdas de ancho.</li>
+<li><code>bbox</code>: dominio térmico, por defecto el de <code>setup</code>; normalmente se extiende hacia el sustrato. <code>dx</code>: espaciado máximo de la malla, un número o por material, por defecto el lado más pequeño del bbox / 50; cada cuerpo tiene al menos 3 celdas de ancho.</li>
 <li>Resultados <code>sol["thermal"]</code>: <code>T</code> [K] en los centros de celda <code>x</code>, <code>y</code>, <code>z</code>, <code>power</code>, <code>Tmax</code>, <code>Tmin</code>, <code>thermal_resistance</code> = (Tmax - T0) / power [K/W], y por capa <code>Tmax</code>, <code>Tmean</code>.</li>
 <li>2D: <code>bbox</code> y <code>boundaries</code> solo en los ejes del plano; <code>power</code> del calentador [W por unidad de longitud]; resultados <code>T</code> en <code>y</code> (o <code>x</code>) y <code>z</code>, con <code>axis</code>, <code>position</code> y <code>thermal_resistance</code> [K·unidad de longitud/W].</li>
-<li>Termoóptico: un <code>MODE</code> plano posterior también se resuelve para cada potencia con la variación de índice <code>dndT</code> (T - T0) (<code>material(dndT=...)</code>; <code>MATERIALS</code> incluye Si, SiO2, SiN). Resultados <code>sol["modes"][frame]["thermal"]</code>: <code>power</code>, <code>neff</code>, <code>loss</code> por potencia. 2D: puerto normal al mismo eje.</li>
-<li>Compruebe la convergencia reduciendo <code>dx</code> a la mitad.</li>
+<li>Termoóptico: un <code>MODE</code> plano posterior también se resuelve para cada potencia con el cambio de índice <code>dndT</code> (T - T0) (<code>material(dndT=...)</code>; <code>MATERIALS</code> incluye Si, SiO2, SiN). Resultados <code>sol["modes"][frame]["thermal"]</code>: <code>power</code>, <code>neff</code>, <code>loss</code> por potencia. 2D: puerto normal al mismo eje.</li>
+<li>Verifique la convergencia reduciendo <code>dx</code> a la mitad.</li>
 </ul>
 <h3 id="carga">Carga<a class="headerlink" href="#carga" title="Permanent link">&para;</a></h3>
-<p><code>lumi.CHARGE</code> resuelve el modelo de deriva-difusión en estado estacionario (Poisson, continuidad de electrones y huecos) sobre una sección transversal, p. ej. un desfasador PN. Véase <a href="../pn_phase_shifter/">pn_phase_shifter</a>.</p>
+<p><code>lumi.CHARGE</code> resuelve deriva-difusión en estado estacionario (Poisson, continuidad de electrones y huecos) sobre una sección transversal, p. ej. un desfasador PN. Consulte <a href="../pn_phase_shifter/">pn_phase_shifter</a>.</p>
 <ul>
 <li><code>CHARGE(x=...)</code> (o <code>y=</code>): posición de la sección transversal; la geometría se considera uniforme a lo largo de la normal. Requiere <code>length_unit</code>. Con solo <code>CHARGE</code>, se puede omitir <code>wl</code>.</li>
-<li><code>lumi.implant(layer, "n" or "p", N, depth, straggle, lateral)</code>: dopaje [cm⁻³] bajo una capa de máscara GDS (no en el <code>LayerStack</code>), uniforme o gaussiano por debajo de la superficie superior del silicio.</li>
-<li><code>lumi.contact(layer, V)</code>: contacto óhmico en una capa del layer stack (metal sobre silicio); un contacto puede barrer una lista de tensiones.</li>
-<li>Resultados <code>sol["charge"]</code>: <code>V</code>, <code>I</code> por contacto [A por unidad de longitud], <code>C</code> [F por unidad de longitud] y, para cada polarización, <code>psi</code> [V], <code>n</code>, <code>p</code> [cm⁻³] con el dopaje neto <code>N</code> en los centros de celda.</li>
-<li>Un <code>MODE</code> posterior en un puerto normal al mismo eje también se resuelve para cada polarización con la variación de índice y de absorción por portadores libres: <code>sol["modes"][frame]["charge"]</code> contiene <code>V</code>, <code>neff</code>, <code>loss</code>.</li>
-<li>Compruebe la convergencia reduciendo <code>dx</code> a la mitad en los semiconductores.</li>
+<li><code>lumi.implant(layer, "n" or "p", N, depth, straggle, lateral)</code>: dopaje [cm⁻³] bajo una capa de máscara GDS (no incluida en el <code>LayerStack</code>), uniforme o gaussiano por debajo de la cara superior del silicio.</li>
+<li><code>lumi.contact(layer, V)</code>: contacto óhmico sobre una capa del layer stack (metal sobre silicio); un contacto puede barrer una lista de tensiones.</li>
+<li>Resultados <code>sol["charge"]</code>: <code>V</code>, <code>I</code> por contacto [A por unidad de longitud], <code>C</code> [F por unidad de longitud] y, por polarización, <code>psi</code> [V], <code>n</code>, <code>p</code> [cm⁻³] con el dopaje neto <code>N</code> en los centros de celda.</li>
+<li>Un <code>MODE</code> posterior en un puerto normal al mismo eje también se resuelve para cada polarización con el cambio de índice y de absorción por portadores libres: <code>sol["modes"][frame]["charge"]</code> contiene <code>V</code>, <code>neff</code>, <code>loss</code>.</li>
+<li>Verifique la convergencia reduciendo <code>dx</code> a la mitad en los semiconductores.</li>
 </ul>
-<h3 id="carpeta-de-ejecucion-y-archivos">Carpeta de ejecución y archivos<a class="headerlink" href="#carpeta-de-ejecucion-y-archivos" title="Permanent link">&para;</a></h3>
+<h3 id="carpeta-y-archivos-de-ejecucion">Carpeta y archivos de ejecución<a class="headerlink" href="#carpeta-y-archivos-de-ejecucion" title="Permanent link">&para;</a></h3>
 <p>Una carpeta por simulación, p. ej. <code>runs/bend</code>:</p>
 <ul>
 <li><code>geometry/</code>: mallas <code>.obj</code> generadas por <code>mesh</code>, nombradas por capa</li>

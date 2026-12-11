@@ -1136,7 +1136,7 @@
   <span class="md-ellipsis">
     
   
-  Ters tasarlanmış ızgara kuplörü: kare tasarım bölgesi
+  Ters tasarımlı ızgara kuplörü: kare tasarım bölgesi
 
     
   </span>
@@ -1561,12 +1561,12 @@
 <h1 id="kullanm-klavuzu">Kullanım kılavuzu<a class="headerlink" href="#kullanm-klavuzu" title="Permanent link">&para;</a></h1>
 <h2 id="is-aks">İş akışı<a class="headerlink" href="#is-aks" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Cihazı portlara sahip bir gdsfactory bileşeni olarak çizin (veya bir .gds içe aktarın) ve her katmana kalınlık ve malzeme atayan bir <code>LayerStack</code> tanımlayın.</li>
+<li>Cihazı portları olan bir gdsfactory bileşeni olarak çizin (veya bir .gds içe aktarın) ve her katman için kalınlık ve malzeme atayan bir <code>LayerStack</code> tanımlayın.</li>
 <li><code>materials</code>, <code>frames</code>, <code>sources</code> ve <code>monitors</code> tanımlayın.</li>
-<li><code>lumi.mesh(path, c, layer_stack, materials, zmin, zmax)</code>, 3B ağları ve yerleşimi (<code>layout.gds</code>) <code>path</code> simülasyon klasörüne yazar.</li>
-<li><code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code> simülasyon problemini yazar. <code>solvers</code>; <code>lumi.THERMAL</code> (ısı iletimi), <code>lumi.CHARGE</code> (yarı iletken sürüklenme-difüzyon), <code>lumi.MODE</code> (bir çerçeve üzerinde mod çözücü: neff, kayıp, grup indisi, büküm modları, rezonanslar) ve <code>lumi.FDTD</code> çözücülerini listeler; bunlar liste sırasıyla çalıştırılır (<code>MODE</code>, <code>FDTD</code>'den önce). <code>FDTD</code> yoksa çalışma diğerlerinden sonra durur.</li>
+<li><code>lumi.mesh(path, c, layer_stack, materials, zmin, zmax)</code> 3B ağları ve yerleşimi (<code>layout.gds</code>) <code>path</code> simülasyon klasörüne yazar.</li>
+<li><code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code> simülasyon problemini yazar. <code>solvers</code>; <code>lumi.THERMAL</code> (ısı iletimi), <code>lumi.CHARGE</code> (yarı iletken sürüklenme-difüzyon), <code>lumi.MODE</code> (bir frame üzerinde mod çözücü: neff, kayıp, grup indisi, büküm modları, rezonanslar) ve <code>lumi.FDTD</code> çözücülerini listeler; bunlar liste sırasıyla çalıştırılır (<code>MODE</code>, <code>FDTD</code>'den önce). <code>FDTD</code> yoksa çalıştırma diğerlerinden sonra durur.</li>
 <li><code>lumi.solve(path)</code> simülasyonu çalıştırır. Lumi Colab sunucusunda çalışır.</li>
-<li><code>lumi.app(path)</code> (<code>setup</code> sonrasında) çalışmayı GUI'de gösterir; çözüldükten sonra alan filmi de görüntülenir. <code>sol = lumi.load(path)</code> sonuçları yükler.</li>
+<li><code>lumi.app(path)</code> (<code>setup</code> sonrasında) çalıştırmayı GUI'de gösterir; çözüldükten sonra alan animasyonu da görüntülenir. <code>sol = lumi.load(path)</code> sonuçları yükler.</li>
 </ol>
 <p>Minimal bir örnek için <a href="../bend/">bend</a> sayfasına bakın.</p>
 <h2 id="kurallar">Kurallar<a class="headerlink" href="#kurallar" title="Permanent link">&para;</a></h2>
@@ -1574,97 +1574,110 @@
 <ul>
 <li>Uzunluk birimleri keyfidir ancak tutarlı olmalıdır: örn. fotonik için um, RF için mm.</li>
 <li>Fotonik: <code>wl</code> (merkez) ve <code>wls</code> (sonuç dalga boyları) uzunluk birimlerindedir.</li>
-<li>RF: <code>f</code> ve <code>fs</code>, <code>c0</code> ile birlikte kullanılır; <code>c0</code> kendi birimlerinizdeki ışık hızıdır, örn. mm ve GHz için <code>c0=300</code>.</li>
-<li>Sonuçlar, verilen sırada <code>wls</code> veya <code>fs</code> üzerindeki dizilerdir.</li>
+<li>RF: <code>f</code> ve <code>fs</code> ile birlikte <code>c0</code> kullanılır; <code>c0</code> sizin birimlerinizde ışık hızıdır, örn. mm ve GHz için <code>c0=300</code>.</li>
+<li>Sonuçlar, verilen sırayla <code>wls</code> veya <code>fs</code> üzerinde dizilerdir.</li>
 <li>Zamanlar (<code>tmax</code>, <code>shot_every</code>, <code>t0</code>) merkez frekansın periyotları cinsindendir.</li>
 <li>Tek bir çalıştırma tüm spektrumu hesaplar; daha fazla dalga boyu çalışma süresine çok az ekler.</li>
 </ul>
 <h3 id="izgara-ve-cozunurluk">Izgara ve çözünürlük<a class="headerlink" href="#izgara-ve-cozunurluk" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>nres</code>: malzeme içindeki dalga boyu başına ızgara noktası sayısı. Fotonik için 6 iyi bir başlangıçtır. Yakınsama genellikle nres=8'den sonra %1'in altındadır. Yüksek Q'lu rezonatörler (halkalar, kaviteler) doğru Q için nres &gt;= 8 ve dispersif malzemeler (örn. <code>length_unit</code> ile <code>Si_dispersive</code>, <code>SiO2_Malitson</code>) gerektirir; aksi halde rezonanslar ikililere (doublet) ayrılabilir.</li>
-<li><code>nres</code> değerini düşük tutun! Alt piksel yumuşatma tensörleri sayesinde Lumi daha düşük nres değerlerinde benzer doğruluğa ulaşabilir. Çalışma süresi O(N^4), alan boyutu ise O(N^3) ile ölçeklenir. Yüksek nres gereksizdir ve ücretsiz katmanın hücre sınırını aşar. Ücretsiz katman: nres ≤ 10.</li>
-<li>Izgara her malzemenin <code>n</code> değerine uyum sağlar; <code>subpixel_smoothing</code> malzeme sınırlarının ortalamasını alır: 1 anizotropik (doğru), 0 skaler hacim ortalaması (kararlı), arada bir değer ise ikisinin karışımıdır; PEC sınırları konformal (Yu–Mittra) kenar ağırlıklandırması kullanır.</li>
+<li><code>nres</code>: malzeme içinde dalga boyu başına ızgara noktası sayısı. Fotonik için 6 iyi bir başlangıçtır. Yakınsama genellikle nres=8'den sonra &lt;%1'dir. Yüksek Q'lu rezonatörler (halkalar, kaviteler) doğru Q için nres &gt;= 8 ve dispersif malzemeler (örn. <code>length_unit</code> ile <code>Si_dispersive</code>, <code>SiO2_Malitson</code>) gerektirir; aksi halde rezonanslar dubletlere ayrılabilir.</li>
+<li>Rezonatörler (halkalar, kaviteler): <code>shutoff=0.01</code> kullanın; dalga boyu ve Q, rezonatör içindeki zaman alanı <code>points_frame</code> monitörünün <code>harminv</code> analizinden elde edilir. Yalnızca spektrum gerekiyorsa tam sönüme kadar çalıştırın (daha düşük <code>shutoff</code>).</li>
+<li><code>nres</code> değerini düşük tutun! Alt piksel yumuşatma tensörleri sayesinde Lumi daha düşük nres ile benzer doğruluğa ulaşabilir. Çalışma süresi O(N^4), alan boyutu ise O(N^3) ölçeklenir. Yüksek nres gereksizdir ve ücretsiz katmanın hücre sınırını aşar. Ücretsiz katman: nres ≤ 10.</li>
+<li>Izgara her malzemenin <code>n</code> değerine uyum sağlar; <code>subpixel_smoothing</code> malzeme sınırlarının ortalamasını alır: 1 anizotropik (doğru), 0 skaler hacim ortalaması (kararlı), aradaki değerler bir karışımdır; PEC sınırları konformal (Yu–Mittra) kenar ağırlıklandırması kullanır.</li>
 <li>Sonuçlar değişmeyi bırakana kadar <code>nres</code> değerini artırarak yakınsamayı kontrol edin.</li>
-<li>Alanı yarıya indirmek için simetriden yararlanın: bir tarafta PMC veya PEC sınırı, örn. <code>("PMC", "PML")</code>.</li>
-<li><code>bbox</code> kenarında kesilen yapılar kenarın ötesinde değişmeden devam eder; örn. kenarda biten bir dalga kılavuzu, sonsuz bir dalga kılavuzu gibi PML'ye uzanır. Portlar kenarda yer alabilir.</li>
+<li>Alanı yarıya indirmek için simetri kullanın: bir tarafta PMC veya PEC sınırı, örn. <code>("PMC", "PML")</code>.</li>
+<li><code>bbox</code> kenarında kesilen yapılar kenarın ötesinde değişmeden devam eder; örn. kenarda biten bir dalga kılavuzu PML'ye sonsuz bir dalga kılavuzu gibi girer. Portlar kenarda yer alabilir.</li>
 </ul>
 <h3 id="malzeme-ozellikleri">Malzeme özellikleri<a class="headerlink" href="#malzeme-ozellikleri" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>lumi.material(n)</code> veya <code>lumi.material(epsilon=...)</code>: bağıl dielektrik geçirgenlik; skaler ya da anizotropik malzemeler için 3x3 tensör.</li>
 <li>Ayrıca <code>mu</code>, <code>sigma</code> (bağıl birimler: S/m değerini <code>377 * (characteristic wavelength in m)</code> ile çarpın), <code>chi2</code>, <code>chi3</code>, <code>dispersion</code>: <code>lumi.lorentzian</code>, <code>lumi.drude</code> veya <code>lumi.gain</code> terimlerinden oluşan liste (Meep kuralı).</li>
-<li><code>n</code> aynı zamanda ağ yoğunluğunu vakuma göre belirler; varsayılan değer <code>sqrt(epsilon * mu)</code>'dur. Bir malzemedeki ızgarayı geçersiz kılmak için (ör. ince metalleri inceltmek için) bu değeri artırın veya <code>setup(material_nres={name: nres})</code> ya da <code>setup(material_dx={name: dx})</code> (geometri birimlerinde ızgara aralığı) ayarlayın.</li>
+<li><code>n</code> ayrıca vakuma göre ağ yoğunluğunu belirler, varsayılan değer <code>sqrt(epsilon * mu)</code>'dur. Bir malzemedeki ızgarayı geçersiz kılmak için (örn. ince metalleri inceltmek) bu değeri artırın ya da <code>setup(material_nres={name: nres})</code> veya <code>setup(material_dx={name: dx})</code> (geometri birimlerinde ızgara aralığı) ayarlayın.</li>
 <li><code>k</code>: <code>THERMAL</code> için ısıl iletkenlik [W/m/K]. <code>MATERIALS</code> yaygın malzemeler için bu değeri içerir.</li>
-<li><code>charge</code>: <code>CHARGE</code> için <code>lumi.semiconductor(...)</code> veya <code>lumi.insulator(epsilon)</code> modeli. <code>MATERIALS</code>, Si (yarı iletken), SiO2 ve SiN (yalıtkanlar) içerir.</li>
+<li><code>charge</code>: <code>CHARGE</code> için <code>lumi.semiconductor(...)</code> veya <code>lumi.insulator(epsilon)</code> modeli. <code>MATERIALS</code> Si (yarı iletken), SiO2 ve SiN (yalıtkanlar) içerir.</li>
 <li><code>lumi.PEC(n)</code>: metaller için mükemmel iletken.</li>
-<li><code>lumi.placeholder_material()</code>: ağ örülür (tasarımların dolgu ve boşluk malzemeleri kadar ince), ancak fiziksel özelliği yoktur; ör. tasarım bölgeleri. "design" ile başlayan malzeme adları varsayılan olarak bunu kullanır.</li>
-<li><code>lumi.MATERIALS</code>: kütüphane; ör. <code>MATERIALS["Si"]</code> (sabit n) veya <code>MATERIALS["Si_dispersive"]</code>, <code>"SiO2_Malitson"</code>, <code>"Au_Rakic"</code> (dispersif uyumlar; <code>setup</code> içinde <code>length_unit</code> gerektirir, ör. µm için 1e-6).</li>
+<li><code>lumi.placeholder_material()</code>: ağ örülür (tasarımların dolgu ve boşluk malzemeleri kadar ince), ancak fiziksel özelliği yoktur; örn. tasarım bölgeleri. Adı "design" ile başlayan malzemeler varsayılan olarak bunu kullanır.</li>
+<li><code>lumi.MATERIALS</code>: kütüphane; örn. <code>MATERIALS["Si"]</code> (sabit n) veya <code>MATERIALS["Si_dispersive"]</code>, <code>"SiO2_Malitson"</code>, <code>"Au_Rakic"</code> (dispersif uyumlamalar; <code>setup</code> içinde <code>length_unit</code> gerektirir, örn. µm için 1e-6).</li>
 <li><code>materials</code>, addan malzemeye bir sözlüktür; <code>LayerStack</code> katmanları ve <code>background</code> bu adlara başvurur.</li>
 </ul>
 <h3 id="cerceveler">Çerçeveler<a class="headerlink" href="#cerceveler" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Örnekleme bölgeleri veya noktaları içeren koordinat çerçevesi; <code>frame="name"</code> aracılığıyla farklı konumlardaki istenen sayıda kaynak ve monitör tarafından yeniden kullanılabilir. Tüm çerçeveleri <code>setup(frames=...)</code> öğesine geçirin.</li>
-<li>Yerel koordinatlar: orijin, kaynağın veya monitörün <code>origin</code> noktasındadır; eksenler onun tabanından gelir. <code>mirror="x"</code> (veya <code>"y"</code>) yerel x=0 (veya y=0) boyunca yansıtır; ör. simetrik bir aygıtın karşı tarafındaki bir port için.</li>
+<li>Örnekleme bölgeleri veya noktaları içeren koordinat çerçevesi; <code>frame="name"</code> aracılığıyla farklı konumlardaki istenen sayıda kaynak ve monitör tarafından yeniden kullanılabilir. Tüm çerçeveleri <code>setup(frames=...)</code> öğesine iletin.</li>
+<li>Yerel koordinatlar: orijin kaynağın veya monitörün <code>origin</code> noktasındadır, eksenler onun tabanından gelir. <code>mirror="x"</code> (veya <code>"y"</code>) yerel x=0 (veya y=0) boyunca yansıtır; örn. simetrik bir aygıtın karşı tarafındaki bir port için.</li>
 <li>Türler ve sonuçlar:</li>
 <li><code>plane_frame</code>: çözülmüş modlara sahip port kesiti. Sonuçlar: <code>modal</code>, <code>flux</code>, <code>power</code>. Kaynaklar bir tane gerektirir.</li>
 <li><code>points_frame</code>: noktalardaki alanlar veya RF için <code>sensor="voltage"</code> / <code>"current"</code> integralleri.</li>
 <li><code>box_frame</code>: örneklenmiş bir hacimdeki alanlar.</li>
 <li><code>cage_frame</code>: kapalı kutu yüzeyi. Yüz başına akı, güç, uzak alan.</li>
 <li><code>spherical_frame</code>: <code>r</code> yarıçaplı küre. Akı, güç, kapalıysa uzak alan.</li>
-<li>Sonuçlar varsayılan olarak <code>wls</code> veya <code>fs</code> değerlerinde frekans alanındadır; <code>time_domain=True</code> bunun yerine zaman sinyallerini kaydeder.</li>
+<li>Sonuçlar varsayılan olarak <code>wls</code> veya <code>fs</code> değerlerinde frekans alanındadır; <code>time_domain=True</code> bunun yerine zaman sinyallerini kaydeder; zaman alanındaki <code>points_frame</code> monitörleri ayrıca <code>harminv</code> verir: her noktanın sönümlenmesindeki bant içi rezonanslar (dalga boyu, Q, ...).</li>
 </ul>
 <h3 id="portlar-ve-s-parameters">Portlar ve S-parameters<a class="headerlink" href="#portlar-ve-s-parameters" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Kaynak ve monitör adları gdsfactory port adlarıyla eşleşir, ör. <code>"o1"</code>. <code>gf_source</code> ve <code>gf_monitor</code> bunları portlara yerleştirir.</li>
+<li>Kaynak ve monitör adları gdsfactory port adlarıyla eşleşir, örn. <code>"o1"</code>. <code>gf_source</code> ve <code>gf_monitor</code> bunları portlara yerleştirir.</li>
 <li>Genel yapıcılar: <code>source</code> <code>monitor</code></li>
-<li>Port tabanı satırları: yerel x, yerel y, dışa doğru normal. Kaynaklar çift yönlü enjeksiyon yapar.</li>
-<li>Monitör sonuçları: <code>sol["monitors"][name]["modal"][mode number]["+" or "-"]</code>; burada <code>"+"</code> giden (normal yönünde), <code>"-"</code> gelendir.</li>
-<li>S-parameters mod genliklerinin oranlarıdır, ör.
+<li>Port tabanı satırları: yerel x, yerel y, dışa dönük normal. Kaynaklar çift yönlü enjeksiyon yapar.</li>
+<li>Monitör sonuçları: <code>sol["monitors"][name]["modal"][mode number]["+" or "-"]</code>; burada <code>"+"</code> giden (normal boyunca), <code>"-"</code> gelen anlamına gelir.</li>
+<li>S-parameters mod genliklerinin oranlarıdır, örn.
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">S21</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o2"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"+"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"-"</span><span class="p">]</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">S11</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"+"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"-"</span><span class="p">]</span>
 </code></pre></div></li>
-<li>Ters tasarım hedefleri <code>"port@mode±"</code> kullanır, ör. <code>lumi.target("o1@0-", "o2@0+", 1)</code>.</li>
 </ul>
+<!-- - Inverse design targets use `"port@mode±"`, eg `lumi.target("o1@0-", "o2@0+", 1)`. -->
+
 <h3 id="ters-tasarm">Ters tasarım<a class="headerlink" href="#ters-tasarm" title="Permanent link">&para;</a></h3>
 <p>S-parameter hedeflerini karşılamak için tasarım bölgelerindeki malzeme yerleşimini optimize eder. Yalnızca Max katmanında. Bkz. <a href="../GC_invd/">GC_invd</a>.</p>
 <ol>
-<li>Tasarım bölgesini bileşen içinde kendine ait bir katmana çizin.</li>
-<li>Bu katmana <code>LayerStack</code> içinde <code>lumi.placeholder_material()</code> malzemesini (veya adı "design" ile başlayan herhangi bir malzemeyi) atayın; diğer katmanları geçersiz kılması için en düşük <code>mesh_order</code> değerini ve desenlenecek dikey kalınlığı verin.</li>
-<li><code>lumi.design(name, layer, lmin, fill_material, void_material, ...)</code>: <code>fill_material</code> ve <code>void_material</code> ile minimum özellik boyutu <code>lmin</code> olacak şekilde desenlenen bölge. <code>repdims=[3]</code> düzlemsel bir deseni z boyunca uzatır; <code>symdims</code> simetriyi zorunlu kılar.</li>
-<li><code>lumi.target(src, dst, target, wl=...)</code>: her hedef fonksiyon için bir tane, örn. tam iletim için <code>target=1</code> ile <code>"o2@0-"</code> kapısından <code>"o1@0+"</code> kapısına. Kayıp, hedef hatalarının ağırlıklı toplamıdır; geniş bant için her dalga boyu başına bir hedef kullanın.</li>
-<li><code>lumi.optimizer(iters, stoploss, ...)</code>: <code>iters</code> iterasyondan sonra veya kayıp <code>stoploss</code> altına düştüğünde durur. 1'in altındaki <code>contrast</code> topoloji değişimine izin verir ve kayıp <code>lowloss</code> değerine yaklaştıkça ya da en geç 25. iterasyonda doğrusal olarak 1'e (ikili) yükselir.</li>
-<li><code>designs</code>, <code>targets</code>, <code>optimizer</code> parametrelerini <code>setup</code> fonksiyonuna verin; ardından <code>solve</code> optimizasyonu çalıştırır.</li>
+<li>Tasarım bölgesini bileşende kendi katmanına çizin.</li>
+<li>Bu katmana <code>LayerStack</code> içinde <code>lumi.placeholder_material()</code> malzemesini atayın.</li>
+<li><code>lumi.design(...)</code>: bir dolgu ve bir boşluk malzemesiyle desenlenen bölge.</li>
+<li><code>lumi.target(...)</code>: her amaç için bir tane. Kayıp, hedef hatalarının ağırlıklı toplamıdır.</li>
+<li><code>lumi.optimizer(...)</code>: optimizasyon ayarları.</li>
+<li>Bunları <code>solvers</code> içinde <code>lumi.FDTD(...)</code> öğesine iletin; ardından <code>solve</code> optimizasyonu çalıştırır.</li>
 </ol>
 <p>Çalıştırma klasöründeki çıktılar: <code>history.json</code> (iterasyon başına kayıp) ve <code>designs/&lt;name&gt;/mask.npy</code> (optimize edilmiş boolean dolgu maskesi).</p>
+<!--
+1. Draw the design region on its own layer in the component.
+2. Give that layer the material `lumi.placeholder_material()` (or any material name starting with "design") in the `LayerStack`, with the lowest `mesh_order` so it overrides other layers, and the vertical extent to be patterned.
+3. `lumi.design(name, layer, lfeat, fill_material, void_material, ...)`: region patterned with `fill_material` and `void_material` at minimum feature size `lfeat`. `repdims=[3]` extrudes a planar pattern along z; `symdims` enforces symmetry.
+4. `lumi.target(src, dst, target, wl=...)`: one per objective, eg `"o2@0-"` to `"o1@0+"` with `target=1` for full transmission. Loss is the weighted sum of target errors; use one target per wavelength for broadband.
+5. `lumi.optimizer(iters, stoploss, ...)`: stops after `iters` or below `stoploss`. `contrast` below 1 allows topology change and rises linearly to 1 (binary) as loss approaches `lowloss`, or by iteration 25.
+6. Pass `designs`, `targets`, `optimizer` to `setup`, then `solve` runs the optimization.
+
+Outputs in the run folder: `history.json` (loss per iteration) and `designs/<name>/mask.npy` (optimized boolean fill mask).
+-->
+
 <h3 id="termal">Termal<a class="headerlink" href="#termal" title="Permanent link">&para;</a></h3>
-<p><code>lumi.THERMAL</code>, kararlı durum ısı iletimini 3B'de (örn. bir dalga kılavuzu üzerindeki metal ısıtıcı) veya boyunca düzgün olan ısıtıcılar için <code>THERMAL(x=...)</code> (ya da <code>y=</code>) ile bir kesit üzerinde 2B'de çözer. Bkz. <a href="../heater/">heater</a>.</p>
+<p><code>lumi.THERMAL</code>, kararlı durum ısı iletimini 3B'de (ör. bir dalga kılavuzu üzerindeki metal ısıtıcı) ya da boyunca düzgün olan ısıtıcılar için <code>THERMAL(x=...)</code> (veya <code>y=</code>) ile bir kesit üzerinde 2B'de çözer. Bkz. <a href="../heater/">heater</a>.</p>
 <ul>
-<li><code>setup</code> içinde <code>length_unit</code> ve kullanılan her malzemede <code>k</code> gerekir. Yalnızca <code>THERMAL</code> kullanıldığında <code>wl</code> atlanabilir, <code>sources</code> ve <code>monitors</code> boş bırakılabilir.</li>
-<li><code>lumi.heater(layer, power)</code>: <code>power</code> [W] katmanın hacmine düzgün olarak dağıtılır ya da taranacak güçlerin bir listesi verilebilir (tek ısıtıcı); bu durumda sonuçlar güç başına listeler olur.</li>
-<li><code>boundaries</code>: her eksen için (min tarafı, max tarafı), her biri <code>None</code> (adyabatik), <code>lumi.isothermal(T)</code> veya <code>lumi.convection(h, T)</code>. Varsayılan: zmin üzerinde izotermal <code>T0</code> (300 K), diğer yerlerde adyabatik.</li>
-<li><code>bbox</code>: ısı alanı, varsayılan olarak <code>setup</code> değeri; genellikle alttaşın içine uzanır. <code>dx</code>: maksimum ızgara aralığı, sayı veya malzeme başına, varsayılan en küçük bbox kenarı / 50; her gövde enine en az 3 hücre alır.</li>
+<li><code>setup</code> içinde <code>length_unit</code> ve kullanılan her malzemede <code>k</code> gerekir. Yalnızca <code>THERMAL</code> ile <code>wl</code> atlanabilir, <code>sources</code> ve <code>monitors</code> boş bırakılabilir.</li>
+<li><code>lumi.heater(layer, power)</code>: <code>power</code> [W] katmanın hacmine düzgün olarak dağıtılır ya da taranacak güçlerin bir listesi verilebilir (tek ısıtıcı); bu durumda sonuçlar güç başına listelerdir.</li>
+<li><code>boundaries</code>: eksen başına (min tarafı, max tarafı), her biri <code>None</code> (adyabatik), <code>lumi.isothermal(T)</code> veya <code>lumi.convection(h, T)</code>. Varsayılan: zmin'de izotermal <code>T0</code> (300 K), diğer yerlerde adyabatik.</li>
+<li><code>bbox</code>: ısı alanı, varsayılan olarak <code>setup</code>'ınki; genellikle alttaşın içine uzanır. <code>dx</code>: maksimum ızgara aralığı, sayı veya malzeme başına, varsayılan en küçük bbox kenarı / 50; her gövde boyunca en az 3 hücre bulunur.</li>
 <li>Sonuçlar <code>sol["thermal"]</code>: hücre merkezleri <code>x</code>, <code>y</code>, <code>z</code> üzerinde <code>T</code> [K], <code>power</code>, <code>Tmax</code>, <code>Tmin</code>, <code>thermal_resistance</code> = (Tmax - T0) / power [K/W] ve katman başına <code>Tmax</code>, <code>Tmean</code>.</li>
 <li>2B: <code>bbox</code> ve <code>boundaries</code> yalnızca düzlem içi eksenlerde; ısıtıcı <code>power</code> [uzunluk birimi başına W]; sonuçlar <code>y</code> (veya <code>x</code>) ve <code>z</code> üzerinde <code>T</code>, ayrıca <code>axis</code>, <code>position</code> ve <code>thermal_resistance</code> [K·uzunluk birimi/W].</li>
-<li>Termo-optik: sonraki bir düzlemsel <code>MODE</code> da her güçte kırılma indisi değişimi <code>dndT</code> (T - T0) ile çözülür (<code>material(dndT=...)</code>; <code>MATERIALS</code> içinde Si, SiO2, SiN bulunur). Sonuçlar <code>sol["modes"][frame]["thermal"]</code>: güç başına <code>power</code>, <code>neff</code>, <code>loss</code>. 2B: kapı aynı eksene dik olmalıdır.</li>
-<li>Yakınsamayı <code>dx</code> değerini yarıya indirerek kontrol edin.</li>
+<li>Termo-optik: sonraki bir düzlemsel <code>MODE</code>, her güçte <code>dndT</code> (T - T0) kırılma indisi değişimiyle de çözülür (<code>material(dndT=...)</code>; <code>MATERIALS</code> içinde Si, SiO2, SiN bulunur). Sonuçlar <code>sol["modes"][frame]["thermal"]</code>: güç başına <code>power</code>, <code>neff</code>, <code>loss</code>. 2B: port aynı eksene dik olmalıdır.</li>
+<li>Yakınsamayı <code>dx</code>'i yarıya indirerek kontrol edin.</li>
 </ul>
 <h3 id="yuk">Yük<a class="headerlink" href="#yuk" title="Permanent link">&para;</a></h3>
-<p><code>lumi.CHARGE</code>, bir kesit üzerinde kararlı durum sürüklenme-difüzyon denklemlerini (Poisson, elektron ve boşluk süreklilik) çözer, örn. bir PN faz kaydırıcı. Bkz. <a href="../pn_phase_shifter/">pn_phase_shifter</a>.</p>
+<p><code>lumi.CHARGE</code>, kararlı durum sürüklenme-difüzyon denklemlerini (Poisson, elektron ve boşluk süreklilik denklemleri) bir kesit üzerinde çözer, ör. bir PN faz kaydırıcı. Bkz. <a href="../pn_phase_shifter/">pn_phase_shifter</a>.</p>
 <ul>
-<li><code>CHARGE(x=...)</code> (veya <code>y=</code>): kesit konumu; geometri normal boyunca düzgün kabul edilir. <code>length_unit</code> gerekir. Yalnızca <code>CHARGE</code> kullanıldığında <code>wl</code> atlanabilir.</li>
-<li><code>lumi.implant(layer, "n" or "p", N, depth, straggle, lateral)</code>: bir GDS maske katmanı (<code>LayerStack</code> içinde olmayan) altındaki katkılama [cm⁻³], silisyum üst yüzeyinin altında düzgün veya Gauss dağılımlı.</li>
-<li><code>lumi.contact(layer, V)</code>: katman yığınındaki bir katman üzerinde omik kontak (silisyum üzerinde metal); bir kontak bir gerilim listesini tarayabilir.</li>
-<li>Sonuçlar <code>sol["charge"]</code>: <code>V</code>, kontak başına <code>I</code> [uzunluk birimi başına A], <code>C</code> [uzunluk birimi başına F] ve her öngerilim için hücre merkezlerinde net katkılama <code>N</code> ile birlikte <code>psi</code> [V], <code>n</code>, <code>p</code> [cm⁻³].</li>
-<li>Aynı eksene dik bir kapı üzerindeki sonraki bir <code>MODE</code> da her öngerilim için serbest taşıyıcı kaynaklı kırılma indisi ve soğurma değişimiyle çözülür: <code>sol["modes"][frame]["charge"]</code> içinde <code>V</code>, <code>neff</code>, <code>loss</code> bulunur.</li>
-<li>Yakınsamayı yarı iletkenlerdeki <code>dx</code> değerini yarıya indirerek kontrol edin.</li>
+<li><code>CHARGE(x=...)</code> (veya <code>y=</code>): kesit konumu; geometri normal doğrultusunda düzgün kabul edilir. <code>length_unit</code> gerekir. Yalnızca <code>CHARGE</code> ile <code>wl</code> atlanabilir.</li>
+<li><code>lumi.implant(layer, "n" or "p", N, depth, straggle, lateral)</code>: bir GDS maske katmanı (<code>LayerStack</code> içinde değil) altında katkılama [cm⁻³], silisyum üst yüzeyinin altında düzgün veya Gauss dağılımlı.</li>
+<li><code>lumi.contact(layer, V)</code>: bir katman yığını katmanı üzerinde omik kontak (silisyum üzerinde metal); bir kontak bir gerilim listesini tarayabilir.</li>
+<li>Sonuçlar <code>sol["charge"]</code>: kontak başına <code>V</code>, <code>I</code> [uzunluk birimi başına A], <code>C</code> [uzunluk birimi başına F] ve öngerilim başına hücre merkezlerinde net katkılama <code>N</code> ile birlikte <code>psi</code> [V], <code>n</code>, <code>p</code> [cm⁻³].</li>
+<li>Aynı eksene dik bir port üzerindeki sonraki bir <code>MODE</code>, serbest taşıyıcı kaynaklı kırılma indisi ve soğurma değişimiyle her öngerilim için de çözülür: <code>sol["modes"][frame]["charge"]</code> içinde <code>V</code>, <code>neff</code>, <code>loss</code> bulunur.</li>
+<li>Yakınsamayı yarı iletkenlerde <code>dx</code>'i yarıya indirerek kontrol edin.</li>
 </ul>
 <h3 id="calstrma-klasoru-ve-dosyalar">Çalıştırma klasörü ve dosyalar<a class="headerlink" href="#calstrma-klasoru-ve-dosyalar" title="Permanent link">&para;</a></h3>
-<p>Her simülasyon için bir klasör, örn. <code>runs/bend</code>:</p>
+<p>Her simülasyon için bir klasör, ör. <code>runs/bend</code>:</p>
 <ul>
 <li><code>geometry/</code>: <code>mesh</code> tarafından üretilen, katmana göre adlandırılmış <code>.obj</code> ağları</li>
-<li><code>geometry.csv</code>: her ağ için <code>file,material,layer</code>, ağ sırasıyla (ilk olan önceliklidir)</li>
+<li><code>geometry.csv</code>: ağ sırasına göre her ağ için <code>file,material,layer</code> (ilk gelen önceliklidir)</li>
 <li><code>problem.json</code>, <code>modes/</code>, <code>info.json</code>, <code>visualization.json</code>: <code>setup</code> tarafından üretilir</li>
 <li><code>solution.json</code>: <code>solve</code> sonuçları, <code>load</code> tarafından okunur</li>
-<li><code>fields/</code>, <code>*.gif</code>, <code>*.webp</code>: <code>views</code> ayarlanmışsa alan anlık görüntüleri ve animasyonları</li>
+<li><code>fields/</code>, <code>*.gif</code>, <code>*.webp</code>: <code>views</code> ayarlanmışsa alan anlık görüntüleri ve animasyonlar</li>
 </ul>
 
 

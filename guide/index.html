@@ -1582,6 +1582,7 @@
 <h3 id="grid-resolution">Grid &amp; resolution<a class="headerlink" href="#grid-resolution" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>nres</code>: grid points per wavelength in material. 6 is a good start for photonics. Convergence typically &lt;1% after nres=8. High-Q resonators (rings, cavities) need nres &gt;= 8 and dispersive materials (eg <code>Si_dispersive</code>, <code>SiO2_Malitson</code>, with <code>length_unit</code>) for accurate Q; otherwise resonances may split into doublets.</li>
+<li>Resonators (rings, cavities): <code>shutoff=0.01</code> and wavelength, Q from <code>harminv</code> of a time-domain <code>points_frame</code> monitor in the resonator; run to full decay (lower <code>shutoff</code>) only if spectra are needed.</li>
 <li>Keep <code>nres</code> low! Due to subpixel smoothing tensors Lumi can achieve comparable accuracy at lower nres. Runtime scales O(N^4) and domain size O(N^3). High nres is useless and will breach free tier cell limit. Free tier: nres ≤ 10.</li>
 <li>Grid adapts to each material's <code>n</code>; <code>subpixel_smoothing</code> averages material boundaries: 1 anisotropic (accurate), 0 scalar volume average (stable), in between a blend; PEC boundaries use conformal (Yu–Mittra) edge weighting.</li>
 <li>Check convergence by increasing <code>nres</code> until results stop changing.</li>
@@ -1610,7 +1611,7 @@
 <li><code>box_frame</code>: fields in a sampled volume.</li>
 <li><code>cage_frame</code>: closed box surface. Flux per face, power, far field.</li>
 <li><code>spherical_frame</code>: sphere of radius <code>r</code>. Flux, power, far field if closed.</li>
-<li>Results are frequency domain at <code>wls</code> or <code>fs</code> by default; <code>time_domain=True</code> records time signals instead.</li>
+<li>Results are frequency domain at <code>wls</code> or <code>fs</code> by default; <code>time_domain=True</code> records time signals instead; time-domain <code>points_frame</code> monitors also give <code>harminv</code>: resonances in band (wavelength, Q, ...) of each point's ringdown.</li>
 </ul>
 <h3 id="ports-s-parameters">Ports &amp; S-parameters<a class="headerlink" href="#ports-s-parameters" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1622,19 +1623,31 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">S21</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o2"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"+"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"-"</span><span class="p">]</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">S11</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"+"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"-"</span><span class="p">]</span>
 </code></pre></div></li>
-<li>Inverse design targets use <code>"port@mode±"</code>, eg <code>lumi.target("o1@0-", "o2@0+", 1)</code>.</li>
 </ul>
+<!-- - Inverse design targets use `"port@mode±"`, eg `lumi.target("o1@0-", "o2@0+", 1)`. -->
+
 <h3 id="inverse-design">Inverse design<a class="headerlink" href="#inverse-design" title="Permanent link">&para;</a></h3>
 <p>Optimizes the material layout in design regions to meet S-parameter targets. Max tier only. See <a href="../GC_invd/">GC_invd</a>.</p>
 <ol>
 <li>Draw the design region on its own layer in the component.</li>
-<li>Give that layer the material <code>lumi.placeholder_material()</code> (or any material name starting with "design") in the <code>LayerStack</code>, with the lowest <code>mesh_order</code> so it overrides other layers, and the vertical extent to be patterned.</li>
-<li><code>lumi.design(name, layer, lmin, fill_material, void_material, ...)</code>: region patterned with <code>fill_material</code> and <code>void_material</code> at minimum feature size <code>lmin</code>. <code>repdims=[3]</code> extrudes a planar pattern along z; <code>symdims</code> enforces symmetry.</li>
-<li><code>lumi.target(src, dst, target, wl=...)</code>: one per objective, eg <code>"o2@0-"</code> to <code>"o1@0+"</code> with <code>target=1</code> for full transmission. Loss is the weighted sum of target errors; use one target per wavelength for broadband.</li>
-<li><code>lumi.optimizer(iters, stoploss, ...)</code>: stops after <code>iters</code> or below <code>stoploss</code>. <code>contrast</code> below 1 allows topology change and rises linearly to 1 (binary) as loss approaches <code>lowloss</code>, or by iteration 25.</li>
-<li>Pass <code>designs</code>, <code>targets</code>, <code>optimizer</code> to <code>setup</code>, then <code>solve</code> runs the optimization.</li>
+<li>Give that layer the material <code>lumi.placeholder_material()</code> in the <code>LayerStack</code>.</li>
+<li><code>lumi.design(...)</code>: region patterned with a fill and a void material.</li>
+<li><code>lumi.target(...)</code>: one per objective. Loss is the weighted sum of target errors.</li>
+<li><code>lumi.optimizer(...)</code>: optimization settings.</li>
+<li>Pass them to <code>lumi.FDTD(...)</code> in <code>solvers</code>, then <code>solve</code> runs the optimization.</li>
 </ol>
 <p>Outputs in the run folder: <code>history.json</code> (loss per iteration) and <code>designs/&lt;name&gt;/mask.npy</code> (optimized boolean fill mask).</p>
+<!--
+1. Draw the design region on its own layer in the component.
+2. Give that layer the material `lumi.placeholder_material()` (or any material name starting with "design") in the `LayerStack`, with the lowest `mesh_order` so it overrides other layers, and the vertical extent to be patterned.
+3. `lumi.design(name, layer, lfeat, fill_material, void_material, ...)`: region patterned with `fill_material` and `void_material` at minimum feature size `lfeat`. `repdims=[3]` extrudes a planar pattern along z; `symdims` enforces symmetry.
+4. `lumi.target(src, dst, target, wl=...)`: one per objective, eg `"o2@0-"` to `"o1@0+"` with `target=1` for full transmission. Loss is the weighted sum of target errors; use one target per wavelength for broadband.
+5. `lumi.optimizer(iters, stoploss, ...)`: stops after `iters` or below `stoploss`. `contrast` below 1 allows topology change and rises linearly to 1 (binary) as loss approaches `lowloss`, or by iteration 25.
+6. Pass `designs`, `targets`, `optimizer` to `setup`, then `solve` runs the optimization.
+
+Outputs in the run folder: `history.json` (loss per iteration) and `designs/<name>/mask.npy` (optimized boolean fill mask).
+-->
+
 <h3 id="thermal">Thermal<a class="headerlink" href="#thermal" title="Permanent link">&para;</a></h3>
 <p><code>lumi.THERMAL</code> solves steady-state heat conduction in 3D, eg a metal heater over a waveguide, or in 2D on a cross section with <code>THERMAL(x=...)</code> (or <code>y=</code>) for heaters uniform along it. See <a href="../heater/">heater</a>.</p>
 <ul>
