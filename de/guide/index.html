@@ -15,7 +15,7 @@
       
       
       
-        <link rel="prev" href="../fdtd_setup/">
+        <link rel="prev" href="../install/">
       
       
         <link rel="next" href="../api/">
@@ -346,7 +346,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../fdtd_setup/" class="md-nav__link">
+      <a href="../install/" class="md-nav__link">
         
   
   
@@ -1561,33 +1561,33 @@
 <h1 id="benutzerhandbuch">Benutzerhandbuch<a class="headerlink" href="#benutzerhandbuch" title="Permanent link">&para;</a></h1>
 <h2 id="arbeitsablauf">Arbeitsablauf<a class="headerlink" href="#arbeitsablauf" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Zeichnen Sie das Bauelement als gdsfactory-Komponente (oder importieren Sie eine .gds) mit Ports sowie einem <code>LayerStack</code>, der jeder Schicht Dicke und Material zuweist.</li>
+<li>Zeichnen Sie das Bauelement als gdsfactory-Komponente (oder importieren Sie eine .gds-Datei) mit Ports sowie einen <code>LayerStack</code>, der jeder Schicht Dicke und Material zuweist.</li>
 <li>Definieren Sie <code>materials</code>, <code>frames</code>, <code>sources</code> und <code>monitors</code>.</li>
-<li><code>lumi.mesh(path, c, layer_stack, materials, zmin, zmax)</code> schreibt 3D-Meshes und das Layout (<code>layout.gds</code>) in den Simulationsordner <code>path</code>.</li>
-<li><code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code> schreibt das Simulationsproblem. <code>solvers</code> listet <code>lumi.THERMAL</code> (Wärmeleitung), <code>lumi.CHARGE</code> (Halbleiter-Drift-Diffusion), <code>lumi.MODE</code> (Modenlöser auf einem Frame: neff, Verlust, Gruppenindex, Biegemoden, Resonanzen) und <code>lumi.FDTD</code>, die in der Reihenfolge der Liste ausgeführt werden (<code>MODE</code> vor <code>FDTD</code>); ohne <code>FDTD</code> endet der Lauf nach den übrigen Solvern.</li>
-<li><code>lumi.solve(path)</code> führt die Simulation aus. Läuft auf dem Lumi-Colab-Server.</li>
+<li><code>lumi.mesh(path, c, layer_stack, materials, zmin, zmax)</code> schreibt 3D-Netze und das Layout (<code>layout.gds</code>) in den Simulationsordner <code>path</code>.</li>
+<li><code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code> schreibt das Simulationsproblem. <code>solvers</code> listet <code>lumi.THERMAL</code> (Wärmeleitung), <code>lumi.CHARGE</code> (Drift-Diffusion in Halbleitern), <code>lumi.MODE</code> (Modenlöser auf einem Frame: neff, Verluste, Gruppenindex, Biegemoden, Resonanzen) und <code>lumi.FDTD</code> auf, die in der Reihenfolge der Liste ausgeführt werden (<code>MODE</code> vor <code>FDTD</code>); ohne <code>FDTD</code> endet der Lauf nach den übrigen Solvern.</li>
+<li><code>lumi.solve(path)</code> führt die Simulation aus. Sie läuft auf unserem GPU-Server.</li>
 <li><code>lumi.app(path)</code> (nach <code>setup</code>) zeigt den Lauf in der GUI an, nach dem Lösen mit dem Feldfilm; <code>sol = lumi.load(path)</code> lädt die Ergebnisse.</li>
 </ol>
-<p>Ein minimales Beispiel finden Sie unter <a href="../bend/">Biegung</a>.</p>
+<p>Ein minimales Beispiel finden Sie unter <a href="../bend/">bend</a>.</p>
 <h2 id="konventionen">Konventionen<a class="headerlink" href="#konventionen" title="Permanent link">&para;</a></h2>
 <h3 id="einheiten-frequenz">Einheiten &amp; Frequenz<a class="headerlink" href="#einheiten-frequenz" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Längeneinheiten sind beliebig, müssen aber konsistent sein: z. B. µm für Photonik, mm für RF.</li>
-<li>Photonik: <code>wl</code> (Zentralwellenlänge) und <code>wls</code> (Ergebniswellenlängen) in Längeneinheiten.</li>
-<li>RF: <code>f</code> und <code>fs</code> mit <code>c0</code>, der Lichtgeschwindigkeit in Ihren Einheiten, z. B. <code>c0=300</code> für mm und GHz.</li>
+<li>Längeneinheiten sind beliebig, müssen aber konsistent sein: z. B. µm für Photonik, mm für HF.</li>
+<li>Photonik: <code>wl</code> (Mittenwellenlänge) und <code>wls</code> (Ergebniswellenlängen) in Längeneinheiten.</li>
+<li>HF: <code>f</code> und <code>fs</code> mit <code>c0</code>, der Lichtgeschwindigkeit in Ihren Einheiten, z. B. <code>c0=300</code> für mm und GHz.</li>
 <li>Ergebnisse sind Arrays über <code>wls</code> bzw. <code>fs</code>, in der angegebenen Reihenfolge.</li>
-<li>Zeiten (<code>tmax</code>, <code>shot_every</code>, <code>t0</code>) werden in Perioden der Zentralfrequenz angegeben.</li>
-<li>Ein Lauf berechnet das gesamte Spektrum; zusätzliche Wellenlängen erhöhen die Laufzeit kaum.</li>
+<li>Zeiten (<code>tmax</code>, <code>shot_every</code>, <code>t0</code>) werden in Perioden der Mittenfrequenz angegeben.</li>
+<li>Ein einziger Lauf berechnet das gesamte Spektrum; zusätzliche Wellenlängen erhöhen die Laufzeit kaum.</li>
 </ul>
 <h3 id="gitter-auflosung">Gitter &amp; Auflösung<a class="headerlink" href="#gitter-auflosung" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>nres</code>: Gitterpunkte pro Wellenlänge im Material. 6 ist ein guter Ausgangswert für Photonik. Konvergenz typischerweise &lt;1 % ab nres=8. Resonatoren mit hoher Güte (Ringe, Kavitäten) benötigen nres &gt;= 8 und dispersive Materialien (z. B. <code>Si_dispersive</code>, <code>SiO2_Malitson</code>, mit <code>length_unit</code>) für eine genaue Güte Q; andernfalls können Resonanzen in Dubletts aufspalten.</li>
-<li>Resonatoren (Ringe, Kavitäten): <code>shutoff=0.01</code> und Wellenlänge sowie Q aus <code>harminv</code> eines <code>points_frame</code>-Monitors im Zeitbereich innerhalb des Resonators; nur bis zum vollständigen Abklingen rechnen (niedrigeres <code>shutoff</code>), wenn Spektren benötigt werden.</li>
-<li>Halten Sie <code>nres</code> niedrig! Dank Subpixel-Glättungstensoren erreicht Lumi vergleichbare Genauigkeit bei niedrigerem nres. Die Laufzeit skaliert mit O(N^4), die Domänengröße mit O(N^3). Hohe nres-Werte bringen nichts und überschreiten das Zellenlimit der kostenlosen Stufe. Kostenlose Stufe: nres ≤ 10.</li>
-<li>Das Gitter passt sich dem <code>n</code> jedes Materials an; <code>subpixel_smoothing</code> mittelt Materialgrenzen: 1 anisotrop (genau), 0 skalarer Volumenmittelwert (stabil), dazwischen eine Mischung; PEC-Grenzen verwenden konforme (Yu–Mittra-)Kantengewichtung.</li>
+<li><code>nres</code>: Gitterpunkte pro Wellenlänge im Material. 6 ist ein guter Ausgangswert für Photonik. Die Konvergenz liegt ab nres=8 typischerweise unter 1 %. Resonatoren hoher Güte (Ringe, Kavitäten) benötigen nres &gt;= 8 und dispersive Materialien (z. B. <code>Si_dispersive</code>, <code>SiO2_Malitson</code>, mit <code>length_unit</code>) für einen genauen Q-Faktor; andernfalls können Resonanzen in Dubletts aufspalten.</li>
+<li>Resonatoren (Ringe, Kavitäten): <code>shutoff=0.01</code> sowie Wellenlänge und Q-Faktor aus <code>harminv</code> eines zeitaufgelösten <code>points_frame</code>-Monitors im Resonator; nur bis zum vollständigen Abklingen rechnen (niedrigeres <code>shutoff</code>), wenn Spektren benötigt werden.</li>
+<li>Halten Sie <code>nres</code> niedrig! Dank Subpixel-Glättungstensoren erreicht Lumi vergleichbare Genauigkeit bei niedrigerem nres. Die Laufzeit skaliert mit O(N^4) und die Domänengröße mit O(N^3). Ein hohes nres bringt nichts und überschreitet das Zellenlimit des Free-Tiers. Free-Tier: nres ≤ 10.</li>
+<li>Das Gitter passt sich dem <code>n</code> jedes Materials an; <code>subpixel_smoothing</code> mittelt Materialgrenzen: 1 anisotrop (genau), 0 skalare Volumenmittelung (stabil), Werte dazwischen eine Mischung; PEC-Grenzen verwenden konforme Kantengewichtung (Yu–Mittra).</li>
 <li>Prüfen Sie die Konvergenz, indem Sie <code>nres</code> erhöhen, bis sich die Ergebnisse nicht mehr ändern.</li>
 <li>Nutzen Sie Symmetrie, um die Domäne zu halbieren: PMC- oder PEC-Randbedingung auf einer Seite, z. B. <code>("PMC", "PML")</code>.</li>
-<li>Strukturen, die am Rand der <code>bbox</code> abgeschnitten werden, setzen sich unverändert darüber hinaus fort, z. B. läuft ein am Rand endender Wellenleiter wie ein unendlicher Wellenleiter in die PML. Ports dürfen auf dem Rand liegen.</li>
+<li>Strukturen, die am Rand der <code>bbox</code> abgeschnitten werden, setzen sich unverändert darüber hinaus fort; z. B. läuft ein am Rand endender Wellenleiter wie ein unendlicher Wellenleiter in die PML. Ports dürfen auf dem Rand liegen.</li>
 </ul>
 <h3 id="materialeigenschaften">Materialeigenschaften<a class="headerlink" href="#materialeigenschaften" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1716,7 +1716,7 @@ Outputs in the run folder: `history.json` (loss per iteration) and `designs/<nam
       <nav class="md-footer__inner md-grid" aria-label="Fußzeile" >
         
           
-          <a href="../fdtd_setup/" class="md-footer__link md-footer__link--prev" aria-label="Zurück: Installation">
+          <a href="../install/" class="md-footer__link md-footer__link--prev" aria-label="Zurück: Installation">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>

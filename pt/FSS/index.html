@@ -346,7 +346,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../fdtd_setup/" class="md-nav__link">
+      <a href="../install/" class="md-nav__link">
         
   
   
@@ -1528,7 +1528,7 @@
 <a id="__codelineno-0-161" name="__codelineno-0-161" href="#__codelineno-0-161"></a><span class="n">setup</span><span class="p">(</span><span class="n">rundir</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">,</span> <span class="n">P</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">h_sub</span><span class="p">,</span> <span class="n">h_metal</span><span class="p">,</span> <span class="n">theta</span><span class="p">)</span>
 <a id="__codelineno-0-162" name="__codelineno-0-162" href="#__codelineno-0-162"></a><span class="n">lumi</span><span class="o">.</span><span class="n">app</span><span class="p">(</span><span class="n">rundir</span><span class="p">)</span> <span class="c1"># browser GUI, optional</span>
 </code></pre></div>
-<p><img alt="leiaute" src="../img/FSS_layout.png" /></p>
+<p><img alt="layout" src="../img/FSS_layout.png" /></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">rundir</span><span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">sol</span> <span class="o">=</span> <span class="n">lumi</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">rundir</span><span class="p">)</span>
@@ -1539,8 +1539,8 @@
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">P</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">S11</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="nb">abs</span><span class="p">(</span><span class="n">S21</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>  <span class="c1"># lossless: should be 1</span>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"|S11|^2 + |S21|^2: </span><span class="si">{</span><span class="n">P</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">P</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>resonance: 11.88 GHz
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>|S11|^2 + |S21|^2: 0.972 to 1.026
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>resonance: 11.68 GHz
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>|S11|^2 + |S21|^2: 0.966 to 1.031
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="mi">20</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">S11</span><span class="p">)),</span> <span class="n">label</span><span class="o">=</span><span class="s2">"|S11|²"</span><span class="p">)</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="mi">20</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">S21</span><span class="p">)),</span> <span class="n">label</span><span class="o">=</span><span class="s2">"|S21|²"</span><span class="p">)</span>

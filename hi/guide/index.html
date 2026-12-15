@@ -15,7 +15,7 @@
       
       
       
-        <link rel="prev" href="../fdtd_setup/">
+        <link rel="prev" href="../install/">
       
       
         <link rel="next" href="../api/">
@@ -55,7 +55,7 @@
     
     
       
-        <title>उपयोग गाइड - Lumi FDTD</title>
+        <title>उपयोग मार्गदर्शिका - Lumi FDTD</title>
       
     
     
@@ -135,7 +135,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              उपयोग गाइड
+              उपयोग मार्गदर्शिका
             
           </span>
         </div>
@@ -346,7 +346,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../fdtd_setup/" class="md-nav__link">
+      <a href="../install/" class="md-nav__link">
         
   
   
@@ -388,7 +388,7 @@
   <span class="md-ellipsis">
     
   
-  उपयोग गाइड
+  उपयोग मार्गदर्शिका
 
     
   </span>
@@ -405,7 +405,7 @@
   <span class="md-ellipsis">
     
   
-  उपयोग गाइड
+  उपयोग मार्गदर्शिका
 
     
   </span>
@@ -434,7 +434,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        वर्कफ़्लो
+        कार्यप्रवाह
       </span>
     </span>
   </a>
@@ -1407,7 +1407,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        वर्कफ़्लो
+        कार्यप्रवाह
       </span>
     </span>
   </a>
@@ -1558,36 +1558,36 @@
   
 
 
-<h1 id="_1">उपयोग गाइड<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<h2 id="_2">वर्कफ़्लो<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h1 id="_1">उपयोग मार्गदर्शिका<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h2 id="_2">कार्यप्रवाह<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ol>
-<li>डिवाइस को पोर्ट्स सहित एक gdsfactory component के रूप में बनाएँ (या एक .gds इम्पोर्ट करें), साथ ही एक <code>LayerStack</code> परिभाषित करें जो प्रत्येक लेयर को मोटाई और मटीरियल असाइन करता है।</li>
+<li>डिवाइस को पोर्ट्स सहित एक gdsfactory component के रूप में बनाएँ (या एक .gds आयात करें), साथ ही एक <code>LayerStack</code> जो प्रत्येक लेयर को मोटाई और पदार्थ निर्दिष्ट करता है।</li>
 <li><code>materials</code>, <code>frames</code>, <code>sources</code> और <code>monitors</code> परिभाषित करें।</li>
-<li><code>lumi.mesh(path, c, layer_stack, materials, zmin, zmax)</code> 3D मेश और लेआउट (<code>layout.gds</code>) को सिमुलेशन फ़ोल्डर <code>path</code> में लिखता है।</li>
-<li><code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code> सिमुलेशन समस्या लिखता है। <code>solvers</code> में <code>lumi.THERMAL</code> (ऊष्मा चालन), <code>lumi.CHARGE</code> (अर्धचालक ड्रिफ्ट-डिफ्यूज़न), <code>lumi.MODE</code> (किसी frame पर मोड सॉल्वर: neff, हानि, समूह अपवर्तनांक, बेंड मोड, अनुनाद) और <code>lumi.FDTD</code> सूचीबद्ध होते हैं, जो सूची के क्रम में चलते हैं (<code>FDTD</code> से पहले <code>MODE</code>); <code>FDTD</code> के बिना रन अन्य सॉल्वरों के बाद रुक जाता है।</li>
-<li><code>lumi.solve(path)</code> इसे चलाता है। यह Lumi Colab सर्वर पर चलता है।</li>
-<li><code>lumi.app(path)</code> (<code>setup</code> के बाद) GUI में रन दिखाता है, और हल हो जाने पर फ़ील्ड मूवी भी; <code>sol = lumi.load(path)</code> परिणाम लोड करता है।</li>
+<li><code>lumi.mesh(path, c, layer_stack, materials, zmin, zmax)</code> सिमुलेशन फ़ोल्डर <code>path</code> में 3D मेश और लेआउट (<code>layout.gds</code>) लिखता है।</li>
+<li><code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code> सिमुलेशन समस्या लिखता है। <code>solvers</code> में <code>lumi.THERMAL</code> (ऊष्मा चालन), <code>lumi.CHARGE</code> (अर्धचालक ड्रिफ्ट-डिफ्यूज़न), <code>lumi.MODE</code> (एक frame पर मोड सॉल्वर: neff, हानि, समूह अपवर्तनांक, बेंड मोड, अनुनाद) और <code>lumi.FDTD</code> सूचीबद्ध होते हैं, जो सूची के क्रम में चलते हैं (<code>MODE</code>, <code>FDTD</code> से पहले); <code>FDTD</code> के बिना रन अन्य सॉल्वरों के बाद रुक जाता है।</li>
+<li><code>lumi.solve(path)</code> इसे चलाता है। यह हमारे GPU सर्वर पर चलता है।</li>
+<li><code>lumi.app(path)</code> (<code>setup</code> के बाद) रन को GUI में दिखाता है, और हल हो जाने पर फ़ील्ड मूवी भी; <code>sol = lumi.load(path)</code> परिणाम लोड करता है।</li>
 </ol>
-<p>न्यूनतम उदाहरण के लिए <a href="../bend/">bend</a> देखें।</p>
+<p>एक न्यूनतम उदाहरण के लिए <a href="../bend/">bend</a> देखें।</p>
 <h2 id="_3">परिपाटियाँ<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <h3 id="_4">इकाइयाँ और आवृत्ति<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <ul>
-<li>लंबाई की इकाइयाँ मनमानी हो सकती हैं, परंतु सुसंगत होनी चाहिए: जैसे फोटोनिक्स के लिए um, RF के लिए mm।</li>
-<li>फोटोनिक्स: <code>wl</code> (केंद्रीय) और <code>wls</code> (परिणाम तरंगदैर्ध्य) लंबाई इकाइयों में।</li>
-<li>RF: <code>f</code> और <code>fs</code> के साथ <code>c0</code>, यानी आपकी इकाइयों में प्रकाश की गति, जैसे mm और GHz के लिए <code>c0=300</code>।</li>
+<li>लंबाई की इकाइयाँ मनमानी हो सकती हैं पर सुसंगत होनी चाहिए: जैसे फ़ोटोनिक्स के लिए um, RF के लिए mm।</li>
+<li>फ़ोटोनिक्स: <code>wl</code> (केंद्रीय) और <code>wls</code> (परिणाम तरंगदैर्ध्य) लंबाई की इकाइयों में।</li>
+<li>RF: <code>f</code> और <code>fs</code>, साथ में <code>c0</code>, यानी आपकी इकाइयों में प्रकाश की गति, जैसे mm और GHz के लिए <code>c0=300</code>।</li>
 <li>परिणाम <code>wls</code> या <code>fs</code> पर ऐरे होते हैं, दिए गए क्रम में।</li>
 <li>समय (<code>tmax</code>, <code>shot_every</code>, <code>t0</code>) केंद्रीय आवृत्ति के आवर्तकालों में होते हैं।</li>
-<li>एक रन पूरे स्पेक्ट्रम की गणना करता है; अधिक तरंगदैर्ध्य जोड़ने से रनटाइम में बहुत कम वृद्धि होती है।</li>
+<li>एक रन पूरे स्पेक्ट्रम की गणना करता है; अधिक तरंगदैर्ध्य जोड़ने से रनटाइम बहुत कम बढ़ता है।</li>
 </ul>
 <h3 id="_5">ग्रिड और रिज़ॉल्यूशन<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>nres</code>: मटीरियल में प्रति तरंगदैर्ध्य ग्रिड बिंदु। फोटोनिक्स के लिए 6 एक अच्छी शुरुआत है। अभिसरण आमतौर पर nres=8 के बाद &lt;1% होता है। उच्च-Q अनुनादकों (रिंग, कैविटी) में सटीक Q के लिए nres &gt;= 8 और परिक्षेपी मटीरियल (जैसे <code>Si_dispersive</code>, <code>SiO2_Malitson</code>, <code>length_unit</code> के साथ) आवश्यक हैं; अन्यथा अनुनाद डबलेट में विभाजित हो सकते हैं।</li>
-<li>अनुनादक (रिंग, कैविटी): <code>shutoff=0.01</code> रखें और तरंगदैर्ध्य तथा Q को अनुनादक में स्थित एक टाइम-डोमेन <code>points_frame</code> मॉनिटर के <code>harminv</code> से प्राप्त करें; पूर्ण क्षय तक (कम <code>shutoff</code> के साथ) तभी चलाएँ जब स्पेक्ट्रा की आवश्यकता हो।</li>
-<li><code>nres</code> कम रखें! सबपिक्सेल स्मूदिंग टेंसरों के कारण Lumi कम nres पर भी तुलनीय सटीकता प्राप्त कर सकता है। रनटाइम O(N^4) और डोमेन आकार O(N^3) के अनुसार बढ़ता है। उच्च nres व्यर्थ है और फ्री टियर की सेल सीमा को पार कर जाएगा। फ्री टियर: nres ≤ 10।</li>
-<li>ग्रिड प्रत्येक मटीरियल के <code>n</code> के अनुसार अनुकूलित होता है; <code>subpixel_smoothing</code> मटीरियल सीमाओं का औसत करता है: 1 विषमदैशिक (सटीक), 0 अदिश आयतन औसत (स्थिर), बीच के मान दोनों का मिश्रण; PEC सीमाएँ कन्फ़ॉर्मल (Yu–Mittra) एज वेटिंग का उपयोग करती हैं।</li>
+<li><code>nres</code>: पदार्थ में प्रति तरंगदैर्ध्य ग्रिड बिंदु। फ़ोटोनिक्स के लिए 6 एक अच्छी शुरुआत है। nres=8 के बाद अभिसरण आमतौर पर &lt;1% होता है। उच्च-Q अनुनादकों (रिंग, कैविटी) को सटीक Q के लिए nres &gt;= 8 और परिक्षेपी पदार्थों (जैसे <code>Si_dispersive</code>, <code>SiO2_Malitson</code>, <code>length_unit</code> के साथ) की आवश्यकता होती है; अन्यथा अनुनाद डबलेट में विभाजित हो सकते हैं।</li>
+<li>अनुनादक (रिंग, कैविटी): <code>shutoff=0.01</code> रखें, और तरंगदैर्ध्य व Q अनुनादक में रखे एक time-domain <code>points_frame</code> मॉनिटर के <code>harminv</code> से प्राप्त करें; पूर्ण क्षय तक (कम <code>shutoff</code> के साथ) केवल तभी चलाएँ जब स्पेक्ट्रा की आवश्यकता हो।</li>
+<li><code>nres</code> कम रखें! सबपिक्सेल स्मूदिंग टेंसरों के कारण Lumi कम nres पर भी तुलनीय सटीकता प्राप्त कर सकता है। रनटाइम O(N^4) और डोमेन आकार O(N^3) के अनुसार बढ़ता है। उच्च nres व्यर्थ है और free tier की सेल सीमा पार कर देगा। Free tier: nres ≤ 10।</li>
+<li>ग्रिड प्रत्येक पदार्थ के <code>n</code> के अनुसार अनुकूलित होता है; <code>subpixel_smoothing</code> पदार्थ सीमाओं का औसत लेता है: 1 विषमदैशिक (सटीक), 0 अदिश आयतन औसत (स्थिर), बीच का मान दोनों का मिश्रण; PEC सीमाएँ conformal (Yu–Mittra) एज वेटिंग का उपयोग करती हैं।</li>
 <li>अभिसरण जाँचने के लिए <code>nres</code> तब तक बढ़ाएँ जब तक परिणाम बदलना बंद न कर दें।</li>
 <li>डोमेन को आधा करने के लिए सममिति का उपयोग करें: एक ओर PMC या PEC सीमा, जैसे <code>("PMC", "PML")</code>।</li>
-<li><code>bbox</code> के किनारे पर कटी हुई संरचनाएँ उसके आगे भी अपरिवर्तित रूप से जारी रहती हैं, जैसे किनारे पर समाप्त होने वाला वेवगाइड एक अनंत वेवगाइड की तरह PML में चला जाता है। पोर्ट किनारे पर स्थित हो सकते हैं।</li>
+<li><code>bbox</code> के किनारे पर कटी संरचनाएँ उसके पार अपरिवर्तित रूप से जारी रहती हैं, जैसे किनारे पर समाप्त होने वाला वेवगाइड एक अनंत वेवगाइड की तरह PML में चला जाता है। पोर्ट किनारे पर स्थित हो सकते हैं।</li>
 </ul>
 <h3 id="_6">पदार्थ गुणधर्म<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1716,7 +1716,7 @@ Outputs in the run folder: `history.json` (loss per iteration) and `designs/<nam
       <nav class="md-footer__inner md-grid" aria-label="फुटर" >
         
           
-          <a href="../fdtd_setup/" class="md-footer__link md-footer__link--prev" aria-label="पिछला: इंस्टॉल करें">
+          <a href="../install/" class="md-footer__link md-footer__link--prev" aria-label="पिछला: इंस्टॉल करें">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>

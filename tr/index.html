@@ -16,7 +16,7 @@
       
       
       
-        <link rel="next" href="./fdtd_setup/">
+        <link rel="next" href="./install/">
       
       
         
@@ -424,7 +424,7 @@
   
   
     <li class="md-nav__item">
-      <a href="./fdtd_setup/" class="md-nav__link">
+      <a href="./install/" class="md-nav__link">
         
   
   
@@ -483,7 +483,7 @@
   <span class="md-ellipsis">
     
   
-  API referansı
+  API başvurusu
 
     
   </span>
@@ -1370,59 +1370,59 @@
 
 <h1 id="ana-sayfa">Ana Sayfa<a class="headerlink" href="#ana-sayfa" title="Permanent link">&para;</a></h1>
 <h2 id="genel-baks">Genel Bakış<a class="headerlink" href="#genel-baks" title="Permanent link">&para;</a></h2>
-<p><strong>Ajan tabanlı yapay zekâ Maxwell denklemleriyle buluşuyor.</strong> Lumi FDTD, fotonik ve RF alanlarında yapay zekâ destekli elektromanyetik tasarım ve simülasyon için GPU hızlandırmalı, tamamen türevlenebilir bir FDTD (zaman domeninde sonlu farklar) çözücüsüdür. Silisyum fotoniğinde Lumerical ve Tidy3D ile karşılaştırmalı <a href="benchmark.pdf">benchmark</a> sonuçlarımıza göz atın.</p>
+<p><strong>Ajan tabanlı yapay zeka Maxwell denklemleriyle buluşuyor.</strong> Lumi FDTD, fotonik ve RF alanlarında yapay zeka destekli elektromanyetik tasarım ve simülasyon için GPU hızlandırmalı, tamamen türevlenebilir bir FDTD (zaman domeninde sonlu farklar) çözücüsüdür. Silisyum fotoniğinde Lumerical ve Tidy3D ile karşılaştırmalı <a href="benchmark.pdf">kıyaslamamıza</a> göz atın.</p>
 <div class="grid cards">
 <ul>
-<li><strong>Hızlı</strong>: 10.000 MCells/s/GPU</li>
+<li><strong>Hızlı</strong>: 10.000 MCell/s/GPU</li>
 <li><strong>Akıllı</strong>: ters tasarım ve topoloji optimizasyonu</li>
-<li><strong>Doğru</strong>: <a href="benchmark/">benchmark</a> testlerinde Tidy3D ve Lumerical'e kıyasla üstün ızgara yakınsaması</li>
-<li><strong>Eksiksiz</strong>: mod, ısıl ve yük taşınımı çözücüleriyle birlikte gelir</li>
+<li><strong>Doğru</strong>: <a href="benchmark/">kıyaslamalarda</a> Tidy3D ve Lumerical'a kıyasla üstün ızgara yakınsaması</li>
+<li><strong>Eksiksiz</strong>: mod, ısıl ve yük taşınımı çözücüleriyle birlikte sunulur</li>
 </ul>
 </div>
-<p>Temel özellikler ücretsizdir. Bulutta veya yerelde: <a href="https://colab.luminescentai.com">hemen deneyin</a>.</p>
+<p>Temel özellikler ücretsizdir. Bulutta veya yerel olarak: <a href="install/">hemen deneyin</a>.</p>
 <!-- <div class="live"><iframe src="https://luminescentai.com/demo/" title="Live GUI: inverse-designed grating coupler" loading="lazy"></iframe><a href="GC_invd/"><img src="https://luminescentai.com/demo/shot.png" alt="Live GUI: inverse-designed grating coupler"></a></div>
 
 ● Live GUI: [inverse-designed grating coupler](GC_invd.md) -->
 
-<div class="vid"><iframe src="https://www.youtube.com/embed/PtBEBvw1p24" title="Agentic photonic design in Claude + Luminescent AI" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<div class="vid"><iframe src="https://www.youtube.com/embed/Jo-mX3pguK4" title="Agentic photonic design in Claude + Luminescent AI" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
 
-<p>Yeni nesil fotonik çipler tasarlayan bir Stanford mezunu tarafından kurulan Luminescent AI tarafından geliştirilmektedir. Tasarım danışmanlığı hizmeti de sunulmaktadır.</p>
+<p>Yeni nesil fotonik çipler tasarlayan bir Stanford mezunu tarafından kurulan Luminescent AI tarafından geliştirilmektedir. Tasarım danışmanlığı da sunulmaktadır.</p>
 <h2 id="ozellikler">Özellikler<a class="headerlink" href="#ozellikler" title="Permanent link">&para;</a></h2>
 <p><strong>Yüksek Performans</strong></p>
 <ul>
-<li>GPU başına 10000 MCells/s'ye kadar GPU hızlandırma</li>
-<li>Milyar(lar)ca hücreye kadar hesaplama domenleri</li>
+<li>GPU başına 10000 MCell/s'ye kadar GPU hızlandırma</li>
+<li>Milyar(lar)ca hücreye kadar hesaplama alanları</li>
 <li>Doğruluk ve verimlilik için uyarlamalı ağ ve tensör alt piksel yumuşatma</li>
 </ul>
-<p><strong>Yapay Zekâ ile Tasarım</strong></p>
+<p><strong>Yapay Zeka ile Tasarım</strong></p>
 <ul>
 <li>Ters tasarım için tamamen türevlenebilir</li>
-<li>Birden fazla 2D veya 3D yapının topoloji optimizasyonu</li>
-<li>Üretim uyumluluğu için uzunluk ölçeği kısıtlamaları</li>
+<li>Birden çok 2B veya 3B yapının topoloji optimizasyonu</li>
+<li>Üretime uygunluk için uzunluk ölçeği kısıtlamaları</li>
 </ul>
 <p><strong>Kapsamlı</strong></p>
 <ul>
 <li>Anizotropik, doğrusal olmayan, dispersif ve metalik malzemeler</li>
-<li>PML, periyodik, PEC, PMC sınır koşulları</li>
+<li>PML, periyodik, PEC, PMC sınırları</li>
 <li>İnce veya keskin geometriler için uyarlamalı ağ</li>
-<li>Zaman veya frekans domeninde mod veya alan monitörleri</li>
-<li>Gömülü FDFD ve FEM mod çözücü</li>
+<li>Zaman veya frekans domeninde mod ya da alan monitörleri</li>
+<li>Gömülü FDFD ve FEM mod çözücüsü</li>
 </ul>
 <!-- - Near and far field radiation patterns -->
 
-<p><strong>Kolay</strong></p>
+<p><strong>Kolay Kullanım</strong></p>
 <ul>
-<li>Python arayüzünde ters tasarım ve simülasyon</li>
+<li>Python ön yüzünde ters tasarım ve simülasyon</li>
 <li>.gds KLayout ve <code>gdsfactory</code> entegrasyonu</li>
-<li>.stl / .step 3D geometri içe aktarma</li>
+<li>.stl / .step 3B geometri içe aktarma</li>
 </ul>
 <p><strong>Yakında</strong></p>
 <ul>
-<li>Bloch sınır koşulu</li>
-<li>RF ışıma örüntüleri ve uzak alan projeksiyonları</li>
+<li>Bloch sınırı</li>
+<li>RF ışıma örüntüleri ve uzak alan izdüşümleri</li>
 </ul>
 <h2 id="baglantlar">Bağlantılar<a class="headerlink" href="#baglantlar" title="Permanent link">&para;</a></h2>
-<p><a href="https://www.linkedin.com/company/luminescent-ai">LinkedIn</a>'de takip edin<br />
+<p><a href="https://www.linkedin.com/company/luminescent-ai">LinkedIn</a> üzerinden takip edin<br />
 Sorunları <a href="https://github.com/paulxshen/Luminescent.jl">GitHub</a> üzerinden bildirin<br />
 E-posta: paul@luminescentai.com<br />
 WhatsApp ve WeChat: +1 (650) 776-7724</p>
@@ -1464,7 +1464,7 @@ WhatsApp ve WeChat: +1 (650) 776-7724</p>
         
         
           
-          <a href="./fdtd_setup/" class="md-footer__link md-footer__link--next" aria-label="Sonraki: Kurulum">
+          <a href="./install/" class="md-footer__link md-footer__link--next" aria-label="Sonraki: Kurulum">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Sonraki

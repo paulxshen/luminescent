@@ -15,7 +15,7 @@
       
       
       
-        <link rel="prev" href="../fdtd_setup/">
+        <link rel="prev" href="../install/">
       
       
         <link rel="next" href="../api/">
@@ -55,7 +55,7 @@
     
     
       
-        <title>Руководство пользователя - Lumi FDTD</title>
+        <title>Руководство по использованию - Lumi FDTD</title>
       
     
     
@@ -135,7 +135,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Руководство пользователя
+              Руководство по использованию
             
           </span>
         </div>
@@ -346,7 +346,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../fdtd_setup/" class="md-nav__link">
+      <a href="../install/" class="md-nav__link">
         
   
   
@@ -388,7 +388,7 @@
   <span class="md-ellipsis">
     
   
-  Руководство пользователя
+  Руководство по использованию
 
     
   </span>
@@ -405,7 +405,7 @@
   <span class="md-ellipsis">
     
   
-  Руководство пользователя
+  Руководство по использованию
 
     
   </span>
@@ -434,7 +434,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Порядок работы
+        Рабочий процесс
       </span>
     </span>
   </a>
@@ -579,7 +579,7 @@
   <span class="md-ellipsis">
     
   
-  Справочник по API
+  Справочник API
 
     
   </span>
@@ -1407,7 +1407,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Порядок работы
+        Рабочий процесс
       </span>
     </span>
   </a>
@@ -1558,14 +1558,14 @@
   
 
 
-<h1 id="_1">Руководство пользователя<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<h2 id="_2">Порядок работы<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h1 id="_1">Руководство по использованию<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h2 id="_2">Рабочий процесс<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Нарисуйте устройство как компонент gdsfactory (или импортируйте .gds) с портами, а также задайте <code>LayerStack</code>, назначающий толщину и материал каждому слою.</li>
 <li>Определите <code>materials</code>, <code>frames</code>, <code>sources</code> и <code>monitors</code>.</li>
-<li><code>lumi.mesh(path, c, layer_stack, materials, zmin, zmax)</code> записывает трёхмерные сетки и топологию (<code>layout.gds</code>) в папку моделирования <code>path</code>.</li>
-<li><code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code> записывает постановку задачи моделирования. В <code>solvers</code> перечисляются <code>lumi.THERMAL</code> (теплопроводность), <code>lumi.CHARGE</code> (дрейфово-диффузионная модель полупроводника), <code>lumi.MODE</code> (модовый решатель на кадре: neff, потери, групповой показатель преломления, моды изгиба, резонансы) и <code>lumi.FDTD</code>; они запускаются в порядке списка (<code>MODE</code> перед <code>FDTD</code>); без <code>FDTD</code> расчёт завершается после остальных решателей.</li>
-<li><code>lumi.solve(path)</code> запускает расчёт. Расчёт выполняется на сервере Lumi Colab.</li>
+<li><code>lumi.mesh(path, c, layer_stack, materials, zmin, zmax)</code> записывает 3D-сетки и топологию (<code>layout.gds</code>) в папку моделирования <code>path</code>.</li>
+<li><code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code> записывает задачу моделирования. <code>solvers</code> перечисляет <code>lumi.THERMAL</code> (теплопроводность), <code>lumi.CHARGE</code> (дрейфово-диффузионная модель полупроводника), <code>lumi.MODE</code> (модовый решатель на фрейме: neff, потери, групповой показатель преломления, моды изгиба, резонансы) и <code>lumi.FDTD</code>; они запускаются в порядке списка (<code>MODE</code> перед <code>FDTD</code>); без <code>FDTD</code> расчёт останавливается после остальных.</li>
+<li><code>lumi.solve(path)</code> запускает расчёт. Выполняется на нашем GPU-сервере.</li>
 <li><code>lumi.app(path)</code> (после <code>setup</code>) показывает расчёт в GUI, а после решения — анимацию поля; <code>sol = lumi.load(path)</code> загружает результаты.</li>
 </ol>
 <p>Минимальный пример см. в <a href="../bend/">bend</a>.</p>
@@ -1574,20 +1574,20 @@
 <ul>
 <li>Единицы длины произвольны, но должны быть согласованы: например, мкм для фотоники, мм для RF.</li>
 <li>Фотоника: <code>wl</code> (центральная) и <code>wls</code> (длины волн для результатов) в единицах длины.</li>
-<li>RF: <code>f</code> и <code>fs</code> с <code>c0</code> — скоростью света в ваших единицах, например <code>c0=300</code> для мм и ГГц.</li>
+<li>RF: <code>f</code> и <code>fs</code> вместе с <code>c0</code> — скоростью света в ваших единицах, например <code>c0=300</code> для мм и ГГц.</li>
 <li>Результаты — массивы по <code>wls</code> или <code>fs</code> в заданном порядке.</li>
 <li>Времена (<code>tmax</code>, <code>shot_every</code>, <code>t0</code>) задаются в периодах центральной частоты.</li>
-<li>Один расчёт даёт весь спектр; дополнительные длины волн почти не увеличивают время расчёта.</li>
+<li>Один расчёт вычисляет весь спектр; дополнительные длины волн почти не увеличивают время расчёта.</li>
 </ul>
 <h3 id="_5">Сетка и разрешение<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>nres</code>: число узлов сетки на длину волны в материале. Для фотоники хорошее начальное значение — 6. Сходимость обычно лучше 1% после nres=8. Высокодобротным резонаторам (кольцам, резонаторным полостям) для точного расчёта добротности Q нужны nres &gt;= 8 и дисперсионные материалы (например, <code>Si_dispersive</code>, <code>SiO2_Malitson</code>, с <code>length_unit</code>); иначе резонансы могут расщепляться на дублеты.</li>
-<li>Резонаторы (кольца, резонаторные полости): <code>shutoff=0.01</code>, а длину волны и Q определяйте с помощью <code>harminv</code> по монитору <code>points_frame</code> во временной области, расположенному в резонаторе; доводите расчёт до полного затухания (меньший <code>shutoff</code>), только если нужны спектры.</li>
-<li>Держите <code>nres</code> низким! Благодаря тензорам субпиксельного сглаживания Lumi достигает сопоставимой точности при меньшем nres. Время расчёта масштабируется как O(N^4), а размер области — как O(N^3). Высокий nres бесполезен и приведёт к превышению лимита ячеек бесплатного тарифа. Бесплатный тариф: nres ≤ 10.</li>
-<li>Сетка подстраивается под <code>n</code> каждого материала; <code>subpixel_smoothing</code> усредняет границы материалов: 1 — анизотропное (точное), 0 — скалярное объёмное усреднение (устойчивое), промежуточные значения — их смесь; для границ PEC используется конформное взвешивание рёбер (Yu–Mittra).</li>
+<li><code>nres</code>: число узлов сетки на длину волны в материале. Для фотоники хорошее начальное значение — 6. Сходимость обычно &lt;1% после nres=8. Высокодобротные резонаторы (кольца, резонаторы) требуют nres &gt;= 8 и дисперсионных материалов (например, <code>Si_dispersive</code>, <code>SiO2_Malitson</code>, с <code>length_unit</code>) для точной добротности Q; иначе резонансы могут расщепляться на дублеты.</li>
+<li>Резонаторы (кольца, резонаторы): <code>shutoff=0.01</code>, а длину волны и Q определяйте с помощью <code>harminv</code> по монитору <code>points_frame</code> во временной области, размещённому в резонаторе; выполняйте расчёт до полного затухания (меньший <code>shutoff</code>) только если нужны спектры.</li>
+<li>Держите <code>nres</code> низким! Благодаря тензорам субпиксельного сглаживания Lumi достигает сопоставимой точности при меньшем nres. Время расчёта растёт как O(N^4), а размер области — как O(N^3). Высокий nres бесполезен и приведёт к превышению лимита ячеек бесплатного тарифа. Бесплатный тариф: nres ≤ 10.</li>
+<li>Сетка адаптируется к <code>n</code> каждого материала; <code>subpixel_smoothing</code> усредняет границы материалов: 1 — анизотропное (точное), 0 — скалярное объёмное усреднение (устойчивое), промежуточные значения — смешение; для границ PEC используется конформное взвешивание рёбер (Yu–Mittra).</li>
 <li>Проверяйте сходимость, увеличивая <code>nres</code>, пока результаты не перестанут меняться.</li>
 <li>Используйте симметрию, чтобы вдвое уменьшить область: граница PMC или PEC с одной стороны, например <code>("PMC", "PML")</code>.</li>
-<li>Структуры, обрезанные краем <code>bbox</code>, продолжаются за ним без изменений: например, волновод, заканчивающийся на краю, уходит в PML как бесконечный волновод. Порты могут располагаться на краю.</li>
+<li>Структуры, обрезанные на краю <code>bbox</code>, продолжаются за ним без изменений, например волновод, заканчивающийся на краю, уходит в PML как бесконечный волновод. Порты могут располагаться на краю.</li>
 </ul>
 <h3 id="_6">Свойства материалов<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1716,7 +1716,7 @@ Outputs in the run folder: `history.json` (loss per iteration) and `designs/<nam
       <nav class="md-footer__inner md-grid" aria-label="Нижний колонтитул" >
         
           
-          <a href="../fdtd_setup/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Установка">
+          <a href="../install/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Установка">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -1733,13 +1733,13 @@ Outputs in the run folder: `history.json` (loss per iteration) and `designs/<nam
         
         
           
-          <a href="../api/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Справочник по API">
+          <a href="../api/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Справочник API">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Вперед
               </span>
               <div class="md-ellipsis">
-                Справочник по API
+                Справочник API
               </div>
             </div>
             <div class="md-footer__button md-icon">

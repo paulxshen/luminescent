@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://docs.luminescentai.com/ar/fdtd_setup/">
+        <link rel="canonical" href="https://docs.luminescentai.com/ar/install/">
       
       
       
@@ -355,23 +355,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  التثبيت
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="././" class="md-nav__link md-nav__link--active">
         
   
@@ -387,59 +370,6 @@
   
 
       </a>
-      
-        
-
-
-<nav class="md-nav md-nav--secondary" aria-label="جدول المحتويات">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      جدول المحتويات
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        المتطلبات المسبقة
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#1-python-lumi-colab" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        الخيار 1: Python محلي + Lumi Colab عن بُعد
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        الخيار 2: محلي بالكامل
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -1286,11 +1216,6 @@
                       
                     
                     
-                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-                      <div class="md-sidebar-button__wrapper">
-                        <label class="md-sidebar-button" for="__toc"></label>
-                      </div>
-                    
                   
                   <div class="md-sidebar__inner">
                     
@@ -1302,47 +1227,6 @@
   
     
   
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      جدول المحتويات
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        المتطلبات المسبقة
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#1-python-lumi-colab" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        الخيار 1: Python محلي + Lumi Colab عن بُعد
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        الخيار 2: محلي بالكامل
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
   
 </nav>
                   </div>
@@ -1371,36 +1255,13 @@
 
 
 <h1 id="_1">التثبيت<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<table>
-<thead>
-<tr>
-<th>الفئة</th>
-<th>المحاكاة</th>
-<th>التصميم العكسي</th>
-<th>الحوسبة</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Free</td>
-<td>نعم</td>
-<td>لا</td>
-<td>GPU جزئي</td>
-</tr>
-<tr>
-<td>Pro</td>
-<td>نعم</td>
-<td>لا</td>
-<td>GPU كامل</td>
-</tr>
-<tr>
-<td>Max</td>
-<td>نعم</td>
-<td>نعم</td>
-<td>GPU متعدد</td>
-</tr>
-</tbody>
-</table>
+<p><code>pip install -U luminescent</code> هو عميل الواجهة الأمامية الذي يشغّل المهام مجانًا على خادم GPU المجتمعي الخاص بنا. تُطبَّق قيود على الحجم ومدة التشغيل. راسل paul@luminescentai.com للحصول على حدود أعلى دون أي تكلفة. تتوفر المحاكاة غير المقيدة، والتصميم العكسي، وأمان السحابة على مستوى المؤسسات، وتثبيت الواجهة الخلفية على الأجهزة المحلية مقابل رسوم. استفسر للحصول على التفاصيل.</p>
+<!-- | Tier | Simulation | Inverse design | Compute |
+|---|---|---|---|
+| Free | yes | no | fractional GPU |
+| Pro | yes | no | full GPU |
+| Max | yes | yes | multi-GPU | -->
+
 <!--
 | Tier | Simulation | Inverse design | Compute | Incognito mode option |
 |---|---|---|---|---|
@@ -1411,21 +1272,19 @@
 Incognito mode is zero data retention: server deletes the run as soon as the client has received it.
 -->
 
-<p>للترقية إلى Pro أو Max: paul@luminescentai.com</p>
-<h2 id="_2">المتطلبات المسبقة<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<ul>
-<li>بيئة تطوير متكاملة (IDE) مثل VS Code أو Cursor  </li>
-<li>وكيل برمجة بالذكاء الاصطناعي مثل Claude Code أو Codex أو Copilot</li>
-</ul>
-<p>في عصر الوكلاء الذكية أنت مدير هندسي. لا حاجة لتعلّم كل تفاصيل الأداة، بل تعلّم سير العمل العام وفوّض الباقي إلى الذكاء الاصطناعي. على سبيل المثال، اطلب من Claude أو Codex: "انقل نص Tidy3D/Lumerical/Meep/Matlab البرمجي الخاص بي في المشروع X إلى Luminescent وقارن النتائج..." أو "صمّم مقرنًا اتجاهيًا على منصة SOI220 عند X نانومتر، وعرض نطاق Y، ومساحة Z...". لم يكن تجربة أداة جديدة مثل Luminescent، بدقتها وسرعتها الفائقتين وقدراتها في التصميم العكسي، أسهل من أي وقت مضى :)  </p>
-<h2 id="1-python-lumi-colab">الخيار 1: Python محلي + Lumi Colab عن بُعد<a class="headerlink" href="#1-python-lumi-colab" title="Permanent link">&para;</a></h2>
-<p>شغّل Python محليًا. تقوم <code>lumi.solve</code> برفع ملفات المسألة إلى خادم Lumi Colab وتنزيل ملفات الحل. </p>
-<ul>
-<li><code>pip install -U luminescent</code> </li>
-<li>احصل على <a href="https://colab.luminescentai.com/hub/token">رمز Lumi Colab الخاص بك</a>، ثم احفظه مرة واحدة: <code>python -c "import luminescent as lumi; lumi.config('token', '&lt;token&gt;')"</code></li>
-</ul>
-<h2 id="2">الخيار 2: محلي بالكامل<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
-<p>Python محلي وملف FDTD تنفيذي محلي. متاح للعملاء المدفوعين الذين يتجاوز إنفاقهم حدًا معينًا. </p>
+<!-- Upgrade to Pro or Max: paul@luminescentai.com
+## Prerequisites
+- IDE eg VS Code, Cursor  
+- AI coding agent eg Claude Code, Codex, Copilot
+
+In the agentic era you're  an engineering manager. No need to learn every tool detail. Instead, learn the general workflow and delegate the rest to AI. For example, tell Claude or Codex to "Port my Tidy3D/Lumerical/Meep/Matlab script in X project to Luminescent and compare results..." or "Design a SOI220 direct coupler at X nm , Y bandwidth, Z footprint...". It's easier than ever to try a new tool like Luminescent with superior accuracy, speed and inverse design capabilities :)  
+## Option 1: Local Python + Remote Lumi Colab 
+Run Python locally. `lumi.solve` uploads problem files to Lumi Colab server and downloads solution files. 
+
+- `pip install -U luminescent` 
+- Get your [Lumi Colab token](https://colab.luminescentai.com/hub/token), then save it once: `python -c "import luminescent as lumi; lumi.config('token', '<token>')"`
+## Option 2: fully local  
+Local Python and FDTD executable. Available to paid customers above certain spend threshold.  -->
 <!-- Only relevant for customers who  -->
 <!-- Buy once run forever no license server.  -->
 

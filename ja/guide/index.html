@@ -15,7 +15,7 @@
       
       
       
-        <link rel="prev" href="../fdtd_setup/">
+        <link rel="prev" href="../install/">
       
       
         <link rel="next" href="../api/">
@@ -346,7 +346,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../fdtd_setup/" class="md-nav__link">
+      <a href="../install/" class="md-nav__link">
         
   
   
@@ -1561,33 +1561,33 @@
 <h1 id="_1">使用ガイド<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <h2 id="_2">ワークフロー<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ol>
-<li>デバイスをポート付きの gdsfactory コンポーネントとして描画し（または .gds をインポートし）、各レイヤーの厚さと材料を割り当てる <code>LayerStack</code> を用意します。</li>
+<li>デバイスをポート付きの gdsfactory コンポーネントとして描画し（または .gds をインポートし）、各レイヤーに厚さと材料を割り当てる <code>LayerStack</code> を用意します。</li>
 <li><code>materials</code>、<code>frames</code>、<code>sources</code>、<code>monitors</code> を定義します。</li>
 <li><code>lumi.mesh(path, c, layer_stack, materials, zmin, zmax)</code> は、3D メッシュとレイアウト（<code>layout.gds</code>）をシミュレーションフォルダ <code>path</code> に書き出します。</li>
-<li><code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code> はシミュレーション問題を書き出します。<code>solvers</code> には <code>lumi.THERMAL</code>（熱伝導）、<code>lumi.CHARGE</code>（半導体ドリフト拡散）、<code>lumi.MODE</code>（フレーム上のモードソルバー：neff、損失、群屈折率、曲げモード、共振）、<code>lumi.FDTD</code> を指定し、リストの順序で実行されます（<code>MODE</code> は <code>FDTD</code> の前）。<code>FDTD</code> を含めない場合は、他のソルバーの実行後に終了します。</li>
-<li><code>lumi.solve(path)</code> で実行します。実行は Lumi Colab サーバー上で行われます。</li>
-<li><code>lumi.app(path)</code>（<code>setup</code> の後）で実行内容を GUI に表示し、求解後は電磁界のムービーも表示されます。<code>sol = lumi.load(path)</code> で結果を読み込みます。</li>
+<li><code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code> はシミュレーション問題を書き出します。<code>solvers</code> には <code>lumi.THERMAL</code>（熱伝導）、<code>lumi.CHARGE</code>（半導体ドリフト拡散）、<code>lumi.MODE</code>（フレーム上のモードソルバー：neff、損失、群屈折率、曲げモード、共振）、<code>lumi.FDTD</code> を列挙し、リストの順序で実行されます（<code>MODE</code> は <code>FDTD</code> より前）。<code>FDTD</code> がない場合は、他のソルバーの実行後に終了します。</li>
+<li><code>lumi.solve(path)</code> で実行します。当社の GPU サーバー上で実行されます。</li>
+<li><code>lumi.app(path)</code>（<code>setup</code> の後）は実行内容を GUI に表示し、求解後はフィールドの動画も表示します。<code>sol = lumi.load(path)</code> で結果を読み込みます。</li>
 </ol>
-<p>最小限の例については <a href="../bend/">bend</a> を参照してください。</p>
+<p>最小限の例は <a href="../bend/">bend</a> を参照してください。</p>
 <h2 id="_3">規約<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <h3 id="_4">単位と周波数<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li>長さの単位は任意ですが、一貫している必要があります。例：フォトニクスでは um、RF では mm。</li>
 <li>フォトニクス：<code>wl</code>（中心波長）と <code>wls</code>（結果を求める波長）は長さの単位で指定します。</li>
-<li>RF：<code>f</code> と <code>fs</code> を、使用する単位系での光速 <code>c0</code> とともに指定します。例：mm と GHz の場合は <code>c0=300</code>。</li>
-<li>結果は <code>wls</code> または <code>fs</code> に対する配列として、指定した順序で返されます。</li>
-<li>時間（<code>tmax</code>、<code>shot_every</code>、<code>t0</code>）は中心周波数の周期単位で指定します。</li>
+<li>RF：<code>f</code> と <code>fs</code> を <code>c0</code>（使用する単位系での光速）とともに指定します。例：mm と GHz の場合は <code>c0=300</code>。</li>
+<li>結果は <code>wls</code> または <code>fs</code> に対する配列で、指定した順序で返されます。</li>
+<li>時間（<code>tmax</code>、<code>shot_every</code>、<code>t0</code>）は中心周波数の周期単位です。</li>
 <li>1 回の実行でスペクトル全体を計算します。波長を増やしても実行時間はほとんど増えません。</li>
 </ul>
 <h3 id="_5">グリッドと分解能<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>nres</code>：材料中の 1 波長あたりのグリッド点数。フォトニクスでは 6 から始めるのが適切です。通常、nres=8 以降で収束誤差は 1% 未満になります。高 Q 共振器（リング、キャビティ）で正確な Q を得るには、nres &gt;= 8 と分散性材料（例：<code>Si_dispersive</code>、<code>SiO2_Malitson</code>、<code>length_unit</code> を指定）が必要です。そうしないと、共振がダブレットに分裂することがあります。</li>
-<li>共振器（リング、キャビティ）：<code>shutoff=0.01</code> とし、共振器内に配置した時間領域 <code>points_frame</code> モニターの <code>harminv</code> から波長と Q を求めます。スペクトルが必要な場合にのみ、完全に減衰するまで（<code>shutoff</code> を下げて）実行してください。</li>
-<li><code>nres</code> は低く保ってください！サブピクセルスムージングテンソルにより、Lumi はより低い nres で同等の精度を達成できます。実行時間は O(N^4)、ドメインサイズは O(N^3) でスケールします。高い nres は無意味であり、無料枠のセル数上限を超えてしまいます。無料枠：nres ≤ 10。</li>
-<li>グリッドは各材料の <code>n</code> に適応します。<code>subpixel_smoothing</code> は材料境界を平均化します：1 は異方性（高精度）、0 はスカラー体積平均（安定）、その中間はブレンドです。PEC 境界にはコンフォーマル（Yu–Mittra）エッジ重み付けが用いられます。</li>
+<li><code>nres</code>：材料中の 1 波長あたりのグリッド点数。フォトニクスでは 6 から始めるのが適切です。通常、nres=8 以上で収束誤差は 1% 未満になります。高 Q 共振器（リング、キャビティ）で正確な Q を得るには、nres &gt;= 8 と分散性材料（例：<code>Si_dispersive</code>、<code>SiO2_Malitson</code>、<code>length_unit</code> を指定）が必要です。そうしないと共振がダブレットに分裂することがあります。</li>
+<li>共振器（リング、キャビティ）：<code>shutoff=0.01</code> とし、共振器内に置いた時間領域の <code>points_frame</code> モニターの <code>harminv</code> から波長と Q を求めます。スペクトルが必要な場合にのみ、完全に減衰するまで（より低い <code>shutoff</code> で）実行してください。</li>
+<li><code>nres</code> は低く保ってください！サブピクセルスムージングテンソルにより、Lumi はより低い nres で同等の精度を実現できます。実行時間は O(N^4)、ドメインサイズは O(N^3) でスケールします。高い nres は無意味であり、無料枠のセル数上限を超えてしまいます。無料枠：nres ≤ 10。</li>
+<li>グリッドは各材料の <code>n</code> に適応します。<code>subpixel_smoothing</code> は材料境界を平均化します：1 は異方性（高精度）、0 はスカラー体積平均（安定）、その間はブレンドです。PEC 境界にはコンフォーマル（Yu–Mittra）エッジ重み付けが用いられます。</li>
 <li>結果が変化しなくなるまで <code>nres</code> を増やして収束を確認してください。</li>
-<li>対称性を利用してドメインを半分にできます。片側に PMC または PEC 境界を設定します。例：<code>("PMC", "PML")</code>。</li>
-<li><code>bbox</code> の端で切れている構造は、その先も変化せずに続くものとして扱われます。例：端で終わる導波路は、無限長導波路のように PML 内へ延びます。ポートは端に配置しても構いません。</li>
+<li>対称性を利用してドメインを半分にできます：片側に PMC または PEC 境界を設定します。例：<code>("PMC", "PML")</code>。</li>
+<li><code>bbox</code> の端で切れた構造は、その先もそのまま続くものとして扱われます。例：端で終わる導波路は、無限導波路のように PML 内へ延びます。ポートは端に配置しても構いません。</li>
 </ul>
 <h3 id="_6">材料特性<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1716,7 +1716,7 @@ Outputs in the run folder: `history.json` (loss per iteration) and `designs/<nam
       <nav class="md-footer__inner md-grid" aria-label="フッター" >
         
           
-          <a href="../fdtd_setup/" class="md-footer__link md-footer__link--prev" aria-label="前: インストール">
+          <a href="../install/" class="md-footer__link md-footer__link--prev" aria-label="前: インストール">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>

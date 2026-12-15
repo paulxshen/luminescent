@@ -16,7 +16,7 @@
       
       
       
-        <link rel="next" href="./fdtd_setup/">
+        <link rel="next" href="./install/">
       
       
         
@@ -424,7 +424,7 @@
   
   
     <li class="md-nav__item">
-      <a href="./fdtd_setup/" class="md-nav__link">
+      <a href="./install/" class="md-nav__link">
         
   
   
@@ -1370,23 +1370,23 @@
 
 <h1 id="_1">홈<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <h2 id="_2">개요<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<p><strong>에이전틱 AI와 맥스웰 방정식의 만남.</strong> Lumi FDTD는 포토닉스 및 RF 분야의 AI 기반 전자기 설계와 시뮬레이션을 위한 GPU 가속, 완전 미분 가능한 FDTD(유한 차분 시간 영역법)입니다. 실리콘 포토닉스에서 Lumerical 및 Tidy3D와 비교한 <a href="benchmark.pdf">벤치마크</a>를 확인해 보세요.</p>
+<p><strong>에이전틱 AI와 맥스웰 방정식의 만남.</strong> Lumi FDTD는 포토닉스 및 RF 분야의 AI 기반 전자기 설계와 시뮬레이션을 위한 GPU 가속, 완전 미분 가능한 FDTD(유한 차분 시간 영역)입니다. 실리콘 포토닉스에서 Lumerical 및 Tidy3D와 비교한 <a href="benchmark.pdf">벤치마크</a>를 확인하세요.</p>
 <div class="grid cards">
 <ul>
 <li><strong>빠름</strong>: 10,000 MCells/s/GPU</li>
 <li><strong>스마트</strong>: 역설계 및 위상 최적화</li>
 <li><strong>정확함</strong>: <a href="benchmark/">벤치마크</a>에서 Tidy3D 및 Lumerical 대비 우수한 격자 수렴성</li>
-<li><strong>완비됨</strong>: 모드, 열 및 전하 수송 솔버 기본 제공</li>
+<li><strong>완전함</strong>: 모드, 열 및 전하 수송 솔버 포함</li>
 </ul>
 </div>
-<p>기본 기능은 무료입니다. 클라우드 또는 로컬: <a href="https://colab.luminescentai.com">지금 사용해 보기</a>.</p>
+<p>기본 기능은 무료입니다. 클라우드 또는 로컬: <a href="install/">지금 사용해 보기</a>.</p>
 <!-- <div class="live"><iframe src="https://luminescentai.com/demo/" title="Live GUI: inverse-designed grating coupler" loading="lazy"></iframe><a href="GC_invd/"><img src="https://luminescentai.com/demo/shot.png" alt="Live GUI: inverse-designed grating coupler"></a></div>
 
 ● Live GUI: [inverse-designed grating coupler](GC_invd.md) -->
 
-<div class="vid"><iframe src="https://www.youtube.com/embed/PtBEBvw1p24" title="Agentic photonic design in Claude + Luminescent AI" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<div class="vid"><iframe src="https://www.youtube.com/embed/Jo-mX3pguK4" title="Agentic photonic design in Claude + Luminescent AI" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
 
-<p>차세대 포토닉 칩을 설계하는 스탠퍼드 졸업생이 설립한 Luminescent AI가 유지·관리합니다. 설계 컨설팅도 제공합니다.</p>
+<p>차세대 포토닉 칩을 설계하는 스탠퍼드 동문이 설립한 Luminescent AI가 관리합니다. 설계 컨설팅도 제공합니다.</p>
 <h2 id="_3">기능<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p><strong>고성능</strong></p>
 <ul>
@@ -1396,8 +1396,8 @@
 </ul>
 <p><strong>AI 설계</strong></p>
 <ul>
-<li>역설계를 위한 완전 미분 가능 구조</li>
-<li>여러 2D 또는 3D 구조의 위상 최적화</li>
+<li>역설계를 위한 완전 미분 가능성</li>
+<li>다수의 2D 또는 3D 구조에 대한 위상 최적화</li>
 <li>제조 적합성을 위한 길이 스케일 제약</li>
 </ul>
 <p><strong>포괄적 기능</strong></p>
@@ -1405,7 +1405,7 @@
 <li>이방성, 비선형, 분산성, 금속 재료</li>
 <li>PML, 주기, PEC, PMC 경계 조건</li>
 <li>얇거나 날카로운 형상을 위한 적응형 메시</li>
-<li>시간 또는 주파수 영역의 모드 또는 필드 모니터</li>
+<li>시간 영역 또는 주파수 영역의 모드 또는 필드 모니터</li>
 <li>내장 FDFD 및 FEM 모드 솔버</li>
 </ul>
 <!-- - Near and far field radiation patterns -->
@@ -1413,12 +1413,12 @@
 <p><strong>간편함</strong></p>
 <ul>
 <li>Python 프런트엔드에서 역설계 및 시뮬레이션</li>
-<li>.gds KLayout 및 <code>gdsfactory</code> 연동</li>
+<li>.gds KLayout 및 <code>gdsfactory</code> 통합</li>
 <li>.stl / .step 3D 형상 가져오기</li>
 </ul>
 <p><strong>출시 예정</strong></p>
 <ul>
-<li>블로흐(Bloch) 경계 조건</li>
+<li>Bloch 경계 조건</li>
 <li>RF 방사 패턴 및 원거리장 투영</li>
 </ul>
 <h2 id="_4">링크<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
@@ -1464,7 +1464,7 @@ WhatsApp 및 WeChat: +1 (650) 776-7724</p>
         
         
           
-          <a href="./fdtd_setup/" class="md-footer__link md-footer__link--next" aria-label="다음: 설치">
+          <a href="./install/" class="md-footer__link md-footer__link--next" aria-label="다음: 설치">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 다음

@@ -16,7 +16,7 @@
       
       
       
-        <link rel="next" href="./fdtd_setup/">
+        <link rel="next" href="./install/">
       
       
         
@@ -424,7 +424,7 @@
   
   
     <li class="md-nav__item">
-      <a href="./fdtd_setup/" class="md-nav__link">
+      <a href="./install/" class="md-nav__link">
         
   
   
@@ -457,7 +457,7 @@
   <span class="md-ellipsis">
     
   
-  Руководство пользователя
+  Руководство по использованию
 
     
   </span>
@@ -483,7 +483,7 @@
   <span class="md-ellipsis">
     
   
-  Справочник по API
+  Справочник API
 
     
   </span>
@@ -1370,43 +1370,43 @@
 
 <h1 id="_1">Главная<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <h2 id="_2">Обзор<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<p><strong>Агентный ИИ встречается с уравнениями Максвелла.</strong> Lumi FDTD — это ускоренный на GPU, полностью дифференцируемый метод FDTD (конечных разностей во временной области) для проектирования и моделирования электромагнитных систем с помощью ИИ в фотонике и радиочастотной технике. См. наш <a href="benchmark.pdf">бенчмарк</a> в сравнении с Lumerical и Tidy3D в кремниевой фотонике.</p>
+<p><strong>Агентный ИИ встречает уравнения Максвелла.</strong> Lumi FDTD — это ускоренный на GPU, полностью дифференцируемый метод FDTD (конечных разностей во временной области) для проектирования и моделирования электромагнитных устройств с помощью ИИ в фотонике и RF. Смотрите наш <a href="benchmark.pdf">бенчмарк</a> в сравнении с Lumerical и Tidy3D в кремниевой фотонике.</p>
 <div class="grid cards">
 <ul>
-<li><strong>Быстро</strong>: 10 000 MCells/s на GPU</li>
-<li><strong>Умно</strong>: обратное проектирование и топологическая оптимизация</li>
-<li><strong>Точно</strong>: лучшая сходимость по сетке по сравнению с Tidy3D и Lumerical на <a href="benchmark/">бенчмарках</a></li>
-<li><strong>Полно</strong>: в комплекте модовый, тепловой решатели и решатель переноса заряда</li>
+<li><strong>Быстрый</strong>: 10 000 MCells/s на GPU</li>
+<li><strong>Умный</strong>: обратное проектирование и топологическая оптимизация</li>
+<li><strong>Точный</strong>: лучшая сходимость по сетке по сравнению с Tidy3D и Lumerical на <a href="benchmark/">бенчмарках</a></li>
+<li><strong>Полный</strong>: в комплекте модовый, тепловой солверы и солвер переноса заряда</li>
 </ul>
 </div>
-<p>Базовые функции бесплатны. В облаке или локально: <a href="https://colab.luminescentai.com">попробовать сейчас</a>.</p>
+<p>Базовые функции бесплатны. В облаке или локально: <a href="install/">попробуйте сейчас</a>.</p>
 <!-- <div class="live"><iframe src="https://luminescentai.com/demo/" title="Live GUI: inverse-designed grating coupler" loading="lazy"></iframe><a href="GC_invd/"><img src="https://luminescentai.com/demo/shot.png" alt="Live GUI: inverse-designed grating coupler"></a></div>
 
 ● Live GUI: [inverse-designed grating coupler](GC_invd.md) -->
 
-<div class="vid"><iframe src="https://www.youtube.com/embed/PtBEBvw1p24" title="Agentic photonic design in Claude + Luminescent AI" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<div class="vid"><iframe src="https://www.youtube.com/embed/Jo-mX3pguK4" title="Agentic photonic design in Claude + Luminescent AI" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
 
 <p>Поддерживается компанией Luminescent AI, основанной выпускником Стэнфорда, разрабатывающим фотонные чипы нового поколения. Также доступны консультации по проектированию.</p>
 <h2 id="_3">Возможности<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p><strong>Производительность</strong></p>
 <ul>
-<li>Ускорение на GPU до 10000 MCells/s на GPU</li>
+<li>Ускорение на GPU до 10 000 MCells/s на GPU</li>
 <li>Расчётные области до миллиарда(ов) ячеек</li>
 <li>Адаптивная сетка и тензорное субпиксельное сглаживание для точности и эффективности</li>
 </ul>
-<p><strong>Проектирование с помощью ИИ</strong></p>
+<p><strong>Проектирование с ИИ</strong></p>
 <ul>
 <li>Полная дифференцируемость для обратного проектирования</li>
 <li>Топологическая оптимизация нескольких 2D- или 3D-структур</li>
 <li>Ограничения на минимальный размер элементов для соответствия технологическим нормам изготовления</li>
 </ul>
-<p><strong>Универсальность</strong></p>
+<p><strong>Всесторонность</strong></p>
 <ul>
 <li>Анизотропные, нелинейные, дисперсионные, металлические материалы</li>
 <li>Граничные условия PML, периодические, PEC, PMC</li>
 <li>Адаптивная сетка для тонких или острых геометрий</li>
-<li>Модовые мониторы и мониторы поля во временной или частотной области</li>
-<li>Встроенный модовый решатель на основе FDFD и FEM</li>
+<li>Модовые и полевые мониторы во временной или частотной области</li>
+<li>Встроенный модовый солвер на основе FDFD и FEM</li>
 </ul>
 <!-- - Near and far field radiation patterns -->
 
@@ -1414,12 +1414,12 @@
 <ul>
 <li>Обратное проектирование и моделирование через фронтенд на Python</li>
 <li>Интеграция с .gds KLayout и <code>gdsfactory</code></li>
-<li>Импорт 3D-геометрии из .stl / .step</li>
+<li>Импорт 3D-геометрии .stl / .step</li>
 </ul>
 <p><strong>Скоро</strong></p>
 <ul>
 <li>Граничные условия Блоха</li>
-<li>Диаграммы направленности излучения в РЧ-диапазоне и проекции в дальнюю зону</li>
+<li>Диаграммы направленности RF и проекции в дальнюю зону</li>
 </ul>
 <h2 id="_4">Ссылки<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>Следите за нами в <a href="https://www.linkedin.com/company/luminescent-ai">LinkedIn</a><br />
@@ -1464,7 +1464,7 @@ WhatsApp и WeChat: +1 (650) 776-7724</p>
         
         
           
-          <a href="./fdtd_setup/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Установка">
+          <a href="./install/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Установка">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Вперед

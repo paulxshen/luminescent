@@ -346,7 +346,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../fdtd_setup/" class="md-nav__link">
+      <a href="../install/" class="md-nav__link">
         
   
   
@@ -1106,10 +1106,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#seccion-transversal-2d-y-desplazamiento-de-fase" class="md-nav__link">
+  <a href="#seccion-transversal-2d-y-desfase" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Sección transversal 2D y desplazamiento de fase
+        Sección transversal 2D y desfase
       </span>
     </span>
   </a>
@@ -1290,10 +1290,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#seccion-transversal-2d-y-desplazamiento-de-fase" class="md-nav__link">
+  <a href="#seccion-transversal-2d-y-desfase" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Sección transversal 2D y desplazamiento de fase
+        Sección transversal 2D y desfase
       </span>
     </span>
   </a>
@@ -1513,9 +1513,9 @@ con MODE: desfase en función de la potencia del calentador debido al efecto ter
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>waveguide core: mean temperature rise 96 K
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>phase shift ~ 0.461 pi at 1.55 um (core index change only)
 </code></pre></div>
-<h2 id="seccion-transversal-2d-y-desplazamiento-de-fase">Sección transversal 2D y desplazamiento de fase<a class="headerlink" href="#seccion-transversal-2d-y-desplazamiento-de-fase" title="Permanent link">&para;</a></h2>
-<p>El calentador es uniforme a lo largo de x, por lo que la sección transversal a media longitud da la misma temperatura, mucho más rápido.
-La potencia y la resistencia térmica se expresan por unidad de longitud. A continuación, MODE resuelve el modo de la guía de onda para cada potencia.</p>
+<h2 id="seccion-transversal-2d-y-desfase">Sección transversal 2D y desfase<a class="headerlink" href="#seccion-transversal-2d-y-desfase" title="Permanent link">&para;</a></h2>
+<p>El calentador es uniforme a lo largo de x, por lo que la sección transversal a mitad de longitud da la misma temperatura, mucho más rápido.
+La potencia y la resistencia térmica son por unidad de longitud. A continuación, MODE calcula el modo de la guía de onda para cada potencia.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">path2</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">here</span><span class="p">,</span> <span class="s2">"runs"</span><span class="p">,</span> <span class="s2">"heater_2D"</span><span class="p">)</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">setup</span><span class="p">(</span><span class="n">path2</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">length</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">lumi</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">path2</span><span class="p">)</span>
@@ -1538,10 +1538,10 @@ La potencia y la resistencia térmica se expresan por unidad de longitud. A cont
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>2D at 10 mW: thermal resistance 27.9 K/mW over 20 um
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>waveguide core: mean temperature rise 96 K (3D: 96 K)
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>  0.0 mW: phase shift 0 pi
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>  5.0 mW: phase shift 0.251 pi
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a> 10.0 mW: phase shift 0.503 pi
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a> 20.0 mW: phase shift 1.01 pi
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>P_pi 19.9 mW
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>  5.0 mW: phase shift 0.247 pi
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a> 10.0 mW: phase shift 0.495 pi
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a> 20.0 mW: phase shift 0.99 pi
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>P_pi 20.2 mW
 </code></pre></div>
 
 

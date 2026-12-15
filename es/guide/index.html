@@ -15,7 +15,7 @@
       
       
       
-        <link rel="prev" href="../fdtd_setup/">
+        <link rel="prev" href="../install/">
       
       
         <link rel="next" href="../api/">
@@ -346,7 +346,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../fdtd_setup/" class="md-nav__link">
+      <a href="../install/" class="md-nav__link">
         
   
   
@@ -1564,9 +1564,9 @@
 <li>Dibuje el dispositivo como un componente de gdsfactory (o importe un .gds) con puertos, junto con un <code>LayerStack</code> que asigne espesor y material a cada capa.</li>
 <li>Defina <code>materials</code>, <code>frames</code>, <code>sources</code> y <code>monitors</code>.</li>
 <li><code>lumi.mesh(path, c, layer_stack, materials, zmin, zmax)</code> escribe las mallas 3D y el layout (<code>layout.gds</code>) en la carpeta de simulación <code>path</code>.</li>
-<li><code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code> escribe el problema de simulación. <code>solvers</code> enumera <code>lumi.THERMAL</code> (conducción de calor), <code>lumi.CHARGE</code> (deriva-difusión en semiconductores), <code>lumi.MODE</code> (solucionador de modos sobre un frame: neff, pérdidas, índice de grupo, modos en curvaturas, resonancias) y <code>lumi.FDTD</code>, que se ejecutan en el orden de la lista (<code>MODE</code> antes de <code>FDTD</code>); sin <code>FDTD</code>, la ejecución se detiene tras los demás.</li>
-<li><code>lumi.solve(path)</code> la ejecuta. Se ejecuta en el servidor Colab de Lumi.</li>
-<li><code>lumi.app(path)</code> (después de <code>setup</code>) muestra la ejecución en la GUI, con la animación del campo una vez resuelta; <code>sol = lumi.load(path)</code> carga los resultados.</li>
+<li><code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code> escribe el problema de simulación. <code>solvers</code> enumera <code>lumi.THERMAL</code> (conducción de calor), <code>lumi.CHARGE</code> (deriva-difusión en semiconductores), <code>lumi.MODE</code> (solucionador de modos sobre un frame: neff, pérdidas, índice de grupo, modos en curvaturas, resonancias) y <code>lumi.FDTD</code>, que se ejecutan en el orden de la lista (<code>MODE</code> antes que <code>FDTD</code>); sin <code>FDTD</code>, la ejecución se detiene tras los demás.</li>
+<li><code>lumi.solve(path)</code> lo ejecuta. Se ejecuta en nuestro servidor GPU.</li>
+<li><code>lumi.app(path)</code> (después de <code>setup</code>) muestra la ejecución en la GUI, con la película del campo una vez resuelta; <code>sol = lumi.load(path)</code> carga los resultados.</li>
 </ol>
 <p>Consulte <a href="../bend/">bend</a> para ver un ejemplo mínimo.</p>
 <h2 id="convenciones">Convenciones<a class="headerlink" href="#convenciones" title="Permanent link">&para;</a></h2>
@@ -1581,13 +1581,13 @@
 </ul>
 <h3 id="malla-y-resolucion">Malla y resolución<a class="headerlink" href="#malla-y-resolucion" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>nres</code>: puntos de malla por longitud de onda en el material. 6 es un buen punto de partida para fotónica. La convergencia suele ser &lt;1% a partir de nres=8. Los resonadores de alto Q (anillos, cavidades) requieren nres &gt;= 8 y materiales dispersivos (p. ej., <code>Si_dispersive</code>, <code>SiO2_Malitson</code>, con <code>length_unit</code>) para obtener un Q preciso; de lo contrario, las resonancias pueden desdoblarse en dobletes.</li>
+<li><code>nres</code>: puntos de malla por longitud de onda en el material. 6 es un buen punto de partida para fotónica. La convergencia suele ser &lt;1% a partir de nres=8. Los resonadores de alto Q (anillos, cavidades) necesitan nres &gt;= 8 y materiales dispersivos (p. ej., <code>Si_dispersive</code>, <code>SiO2_Malitson</code>, con <code>length_unit</code>) para obtener un Q preciso; de lo contrario, las resonancias pueden desdoblarse en dobletes.</li>
 <li>Resonadores (anillos, cavidades): <code>shutoff=0.01</code>, y la longitud de onda y el Q se obtienen con <code>harminv</code> a partir de un monitor <code>points_frame</code> en el dominio del tiempo situado en el resonador; ejecute hasta el decaimiento completo (<code>shutoff</code> más bajo) solo si se necesitan espectros.</li>
 <li>¡Mantenga <code>nres</code> bajo! Gracias a los tensores de suavizado subpíxel, Lumi puede lograr una precisión comparable con un nres menor. El tiempo de ejecución escala como O(N^4) y el tamaño del dominio como O(N^3). Un nres alto es inútil y superará el límite de celdas del nivel gratuito. Nivel gratuito: nres ≤ 10.</li>
-<li>La malla se adapta al <code>n</code> de cada material; <code>subpixel_smoothing</code> promedia las interfaces entre materiales: 1 anisótropo (preciso), 0 promedio volumétrico escalar (estable), y valores intermedios dan una mezcla; las fronteras PEC usan ponderación conforme de aristas (Yu–Mittra).</li>
+<li>La malla se adapta al <code>n</code> de cada material; <code>subpixel_smoothing</code> promedia las fronteras entre materiales: 1 anisótropo (preciso), 0 promedio volumétrico escalar (estable), y los valores intermedios, una mezcla; las fronteras PEC usan ponderación conforme de aristas (Yu–Mittra).</li>
 <li>Compruebe la convergencia aumentando <code>nres</code> hasta que los resultados dejen de cambiar.</li>
-<li>Use la simetría para reducir el dominio a la mitad: frontera PMC o PEC en un lado, p. ej., <code>("PMC", "PML")</code>.</li>
-<li>Las estructuras cortadas en el borde de <code>bbox</code> continúan sin cambios más allá de él; p. ej., una guía de onda que termina en el borde se adentra en la PML como una guía de onda infinita. Los puertos pueden situarse en el borde.</li>
+<li>Use la simetría para reducir el dominio a la mitad: condición de contorno PMC o PEC en un lado, p. ej., <code>("PMC", "PML")</code>.</li>
+<li>Las estructuras cortadas en el borde de <code>bbox</code> continúan sin cambios más allá de él; p. ej., una guía de onda que termina en el borde penetra en la PML como una guía de onda infinita. Los puertos pueden situarse en el borde.</li>
 </ul>
 <h3 id="propiedades-de-los-materiales">Propiedades de los materiales<a class="headerlink" href="#propiedades-de-los-materiales" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1716,7 +1716,7 @@ Outputs in the run folder: `history.json` (loss per iteration) and `designs/<nam
       <nav class="md-footer__inner md-grid" aria-label="Pie" >
         
           
-          <a href="../fdtd_setup/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Instalación">
+          <a href="../install/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Instalación">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>

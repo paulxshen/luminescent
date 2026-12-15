@@ -346,7 +346,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../fdtd_setup/" class="md-nav__link">
+      <a href="../install/" class="md-nav__link">
         
   
   
@@ -1416,7 +1416,7 @@
 <a id="__codelineno-0-107" name="__codelineno-0-107" href="#__codelineno-0-107"></a><span class="n">setup</span><span class="p">(</span><span class="n">rundir</span><span class="p">)</span>
 <a id="__codelineno-0-108" name="__codelineno-0-108" href="#__codelineno-0-108"></a><span class="n">lumi</span><span class="o">.</span><span class="n">app</span><span class="p">(</span><span class="n">rundir</span><span class="p">)</span> <span class="c1"># browser GUI, optional</span>
 </code></pre></div>
-<p><img alt="المخطط" src="../img/pn_phase_shifter_layout.png" /></p>
+<p><img alt="التخطيط" src="../img/pn_phase_shifter_layout.png" /></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">lumi</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">rundir</span><span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">sol</span> <span class="o">=</span> <span class="n">lumi</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">rundir</span><span class="p">)</span>
@@ -1441,7 +1441,7 @@
 <a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 <a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">plots</span><span class="p">,</span> <span class="s2">"carriers.png"</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>n contact current at 4.0 V: -1.73e-16 A/um
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>n contact current at 4.0 V: -2.44e-16 A/um
 </code></pre></div>
 <p><img alt="حاملات الشحنة" src="../img/pn_phase_shifter_carriers.png" /></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># phase shift, loss and VpiL from the per-bias modes; capacitance from CHARGE</span>
@@ -1467,11 +1467,9 @@
 <a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 <a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">plots</span><span class="p">,</span> <span class="s2">"modulation.png"</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>0.0 V: phase  0.000 rad/cm, loss 12.02 dB/cm, C 3.366 pF/cm, VpiL   nan V cm
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a> 1.0 V: phase  2.783 rad/cm, loss 10.48 dB/cm, C 3.053 pF/cm, VpiL  1.13 V cm
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a> 2.0 V: phase  6.939 rad/cm, loss  8.58 dB/cm, C 2.574 pF/cm, VpiL  0.91 V cm
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a> 3.0 V: phase  8.138 rad/cm, loss  8.20 dB/cm, C 2.296 pF/cm, VpiL  1.16 V cm
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a> 4.0 V: phase  8.437 rad/cm, loss  8.05 dB/cm, C 2.185 pF/cm, VpiL  1.49 V cm
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>0.0 V: phase  0.000 rad/cm, loss 11.85 dB/cm, C 3.051 pF/cm, VpiL   nan V cm
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a> 2.0 V: phase  4.919 rad/cm, loss  9.23 dB/cm, C 2.676 pF/cm, VpiL  1.28 V cm
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a> 4.0 V: phase  8.089 rad/cm, loss  8.02 dB/cm, C 2.302 pF/cm, VpiL  1.55 V cm
 </code></pre></div>
 <p><img alt="التضمين" src="../img/pn_phase_shifter_modulation.png" /></p>
 

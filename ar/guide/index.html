@@ -15,7 +15,7 @@
       
       
       
-        <link rel="prev" href="../fdtd_setup/">
+        <link rel="prev" href="../install/">
       
       
         <link rel="next" href="../api/">
@@ -346,7 +346,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../fdtd_setup/" class="md-nav__link">
+      <a href="../install/" class="md-nav__link">
         
   
   
@@ -1561,33 +1561,33 @@
 <h1 id="_1">دليل الاستخدام<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <h2 id="_2">سير العمل<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ol>
-<li>ارسم الجهاز كمكوّن gdsfactory (أو استورد ملف �.gds) مع المنافذ، بالإضافة إلى <code>LayerStack</code> يحدد السُّمك والمادة لكل طبقة.</li>
+<li>ارسم الجهاز كمكوّن gdsfactory (أو استورد ملف .gds) مع المنافذ، بالإضافة إلى <code>LayerStack</code> يحدد السُّمك والمادة لكل طبقة.</li>
 <li>عرّف <code>materials</code> و<code>frames</code> و<code>sources</code> و<code>monitors</code>.</li>
-<li>يكتب <code>lumi.mesh(path, c, layer_stack, materials, zmin, zmax)</code> الشبكات ثلاثية الأبعاد والتخطيط (<code>layout.gds</code>) في مجلد المحاكاة <code>path</code>.</li>
-<li>يكتب <code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code> مسألة المحاكاة. تسرد <code>solvers</code> كلًّا من <code>lumi.THERMAL</code> (التوصيل الحراري)، و<code>lumi.CHARGE</code> (الانجراف والانتشار في أشباه الموصلات)، و<code>lumi.MODE</code> (حلّال الأنماط على إطار: معامل الانكسار الفعّال neff، والفقد، ومعامل انكسار المجموعة، وأنماط الانحناء، والرنينات) و<code>lumi.FDTD</code>، وتُنفَّذ بترتيب القائمة (<code>MODE</code> قبل <code>FDTD</code>)؛ وبدون <code>FDTD</code> يتوقف التشغيل بعد الحلّالات الأخرى.</li>
-<li>يُشغّلها <code>lumi.solve(path)</code>. يعمل على خادم Lumi Colab.</li>
-<li>يعرض <code>lumi.app(path)</code> (بعد <code>setup</code>) التشغيل في الواجهة الرسومية، مع فيلم المجال بعد الحل؛ ويحمّل <code>sol = lumi.load(path)</code> النتائج.</li>
+<li>تكتب الدالة <code>lumi.mesh(path, c, layer_stack, materials, zmin, zmax)</code> الشبكات ثلاثية الأبعاد والتخطيط (<code>layout.gds</code>) في مجلد المحاكاة <code>path</code>.</li>
+<li>تكتب الدالة <code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code> مسألة المحاكاة. تتضمن <code>solvers</code> كلاً من <code>lumi.THERMAL</code> (التوصيل الحراري) و<code>lumi.CHARGE</code> (الانجراف والانتشار في أشباه الموصلات) و<code>lumi.MODE</code> (حلّال الأنماط على إطار: معامل الانكسار الفعّال neff، والفقد، ومعامل الانكسار الجماعي، وأنماط الانحناء، والرنينات) و<code>lumi.FDTD</code>، وتُنفَّذ بترتيب القائمة (<code>MODE</code> قبل <code>FDTD</code>)؛ وبدون <code>FDTD</code> يتوقف التشغيل بعد الحلّالات الأخرى.</li>
+<li>تُشغّل الدالة <code>lumi.solve(path)</code> المحاكاة. يجري التشغيل على خادم GPU الخاص بنا.</li>
+<li>تعرض الدالة <code>lumi.app(path)</code> (بعد <code>setup</code>) التشغيل في الواجهة الرسومية، مع فيلم المجال بعد اكتمال الحل؛ وتُحمّل <code>sol = lumi.load(path)</code> النتائج.</li>
 </ol>
-<p>راجع <a href="../bend/">bend</a> للاطلاع على مثال مبسّط.</p>
+<p>انظر <a href="../bend/">bend</a> للاطلاع على مثال مبسّط.</p>
 <h2 id="_3">الاصطلاحات<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <h3 id="_4">الوحدات والتردد<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <ul>
-<li>وحدات الطول اختيارية لكن يجب أن تكون متسقة: مثلًا um للفوتونيات، وmm للترددات الراديوية RF.</li>
-<li>الفوتونيات: <code>wl</code> (الطول الموجي المركزي) و<code>wls</code> (الأطوال الموجية للنتائج) بوحدات الطول.</li>
-<li>الترددات الراديوية RF: <code>f</code> و<code>fs</code> مع <code>c0</code>، وهي سرعة الضوء بوحداتك، مثلًا <code>c0=300</code> لـ mm وGHz.</li>
+<li>وحدات الطول اختيارية لكن يجب أن تكون متسقة: مثلاً um للضوئيات، وmm للترددات الراديوية RF.</li>
+<li>الضوئيات: <code>wl</code> (الطول الموجي المركزي) و<code>wls</code> (الأطوال الموجية للنتائج) بوحدات الطول.</li>
+<li>الترددات الراديوية RF: <code>f</code> و<code>fs</code> مع <code>c0</code>، وهي سرعة الضوء بوحداتك، مثلاً <code>c0=300</code> لـ mm وGHz.</li>
 <li>النتائج مصفوفات على <code>wls</code> أو <code>fs</code>، بالترتيب المُعطى.</li>
-<li>الأزمنة (<code>tmax</code> و<code>shot_every</code> و<code>t0</code>) بوحدات دورات التردد المركزي.</li>
-<li>تشغيل واحد يحسب الطيف كاملًا؛ وإضافة أطوال موجية أكثر لا تزيد زمن التشغيل إلا قليلًا.</li>
+<li>الأزمنة (<code>tmax</code> و<code>shot_every</code> و<code>t0</code>) مُقاسة بعدد دورات التردد المركزي.</li>
+<li>يحسب تشغيل واحد الطيف بأكمله؛ وإضافة أطوال موجية أكثر لا تزيد زمن التشغيل إلا قليلاً.</li>
 </ul>
 <h3 id="_5">الشبكة والدقة<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>nres</code>: عدد نقاط الشبكة لكل طول موجي داخل المادة. القيمة 6 بداية جيدة للفوتونيات. يكون التقارب عادةً أقل من 1% بعد nres=8. تحتاج المرنانات عالية عامل الجودة Q (الحلقات، والتجاويف) إلى nres &gt;= 8 ومواد مُشتِّتة (مثل <code>Si_dispersive</code> و<code>SiO2_Malitson</code>، مع <code>length_unit</code>) للحصول على Q دقيق؛ وإلا فقد تنقسم الرنينات إلى أزواج.</li>
-<li>المرنانات (الحلقات، والتجاويف): استخدم <code>shutoff=0.01</code>، ويُستخرج الطول الموجي وQ عبر <code>harminv</code> من مراقِب <code>points_frame</code> في المجال الزمني داخل المرنان؛ ولا تُشغّل حتى الاضمحلال الكامل (قيمة <code>shutoff</code> أقل) إلا إذا احتجت إلى الأطياف.</li>
-<li>أبقِ <code>nres</code> منخفضًا! بفضل موترات التنعيم دون البكسلي يحقق Lumi دقة مماثلة عند قيم nres أقل. يتناسب زمن التشغيل مع O(N^4) وحجم المجال مع O(N^3). القيم العالية لـ nres عديمة الفائدة وستتجاوز حد الخلايا في الفئة المجانية. الفئة المجانية: nres ≤ 10.</li>
-<li>تتكيّف الشبكة مع <code>n</code> لكل مادة؛ ويقوم <code>subpixel_smoothing</code> بمتوسط حدود المواد: 1 تنعيم متباين الخواص (دقيق)، و0 متوسط حجمي قياسي (مستقر)، وما بينهما مزيج؛ وتستخدم حدود PEC ترجيحًا امتثاليًا للحواف (Yu–Mittra).</li>
+<li><code>nres</code>: عدد نقاط الشبكة لكل طول موجي داخل المادة. القيمة 6 بداية جيدة للضوئيات. يكون التقارب عادةً أقل من 1% بعد nres=8. تحتاج الرنانات عالية معامل الجودة Q (الحلقات والتجاويف) إلى nres &gt;= 8 ومواد مُشتِّتة (مثل <code>Si_dispersive</code> و<code>SiO2_Malitson</code>، مع <code>length_unit</code>) للحصول على Q دقيق؛ وإلا فقد تنقسم الرنينات إلى أزواج.</li>
+<li>الرنانات (الحلقات والتجاويف): استخدم <code>shutoff=0.01</code> واستخرج الطول الموجي وQ باستخدام <code>harminv</code> من مراقب <code>points_frame</code> في المجال الزمني داخل الرنان؛ ولا تُشغّل حتى الاضمحلال الكامل (قيمة <code>shutoff</code> أقل) إلا إذا كانت الأطياف مطلوبة.</li>
+<li>أبقِ <code>nres</code> منخفضاً! بفضل موترات التنعيم دون البكسلي يستطيع Lumi تحقيق دقة مماثلة عند قيم nres أقل. يتناسب زمن التشغيل مع O(N^4) وحجم النطاق مع O(N^3). القيم العالية لـ nres عديمة الفائدة وستتجاوز حد الخلايا في الفئة المجانية. الفئة المجانية: nres ≤ 10.</li>
+<li>تتكيّف الشبكة مع معامل الانكسار <code>n</code> لكل مادة؛ ويقوم <code>subpixel_smoothing</code> بمتوسطة حدود المواد: القيمة 1 تعني تنعيماً متبايناً الخواص (دقيق)، و0 تعني متوسطاً حجمياً عددياً قياسياً (مستقر)، وما بينهما مزيج؛ وتستخدم حدود الموصل الكهربائي المثالي PEC ترجيحاً متوافقاً للحواف (Yu–Mittra).</li>
 <li>تحقّق من التقارب بزيادة <code>nres</code> حتى تتوقف النتائج عن التغيّر.</li>
-<li>استخدم التناظر لتنصيف المجال: حد PMC أو PEC على أحد الجانبين، مثلًا <code>("PMC", "PML")</code>.</li>
-<li>الهياكل المقطوعة عند حافة <code>bbox</code> تستمر دون تغيير بعدها، فمثلًا الدليل الموجي المنتهي عند الحافة يمتد داخل PML كدليل موجي لا نهائي. يمكن أن تقع المنافذ على الحافة.</li>
+<li>استخدم التناظر لتنصيف النطاق: حد PMC أو PEC على أحد الجانبين، مثلاً <code>("PMC", "PML")</code>.</li>
+<li>تستمر الهياكل المقطوعة عند حافة <code>bbox</code> دون تغيير بعدها، فمثلاً الدليل الموجي المنتهي عند الحافة يمتد داخل PML كدليل موجي لانهائي. يمكن أن تقع المنافذ على الحافة.</li>
 </ul>
 <h3 id="_6">خصائص المواد<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1716,7 +1716,7 @@ Outputs in the run folder: `history.json` (loss per iteration) and `designs/<nam
       <nav class="md-footer__inner md-grid" aria-label="هامش سفلي" >
         
           
-          <a href="../fdtd_setup/" class="md-footer__link md-footer__link--prev" aria-label="السابقة: التثبيت">
+          <a href="../install/" class="md-footer__link md-footer__link--prev" aria-label="السابقة: التثبيت">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>

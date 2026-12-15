@@ -16,7 +16,7 @@
       
       
       
-        <link rel="next" href="./fdtd_setup/">
+        <link rel="next" href="./install/">
       
       
         
@@ -424,7 +424,7 @@
   
   
     <li class="md-nav__item">
-      <a href="./fdtd_setup/" class="md-nav__link">
+      <a href="./install/" class="md-nav__link">
         
   
   
@@ -1370,51 +1370,51 @@
 
 <h1 id="_1">ホーム<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <h2 id="_2">概要<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<p><strong>エージェント型AIとマクスウェル方程式の融合。</strong> Lumi FDTD は、フォトニクスおよびRF分野におけるAI電磁界設計・シミュレーションのための、GPU高速化された完全微分可能なFDTD（時間領域差分法）です。シリコンフォトニクスにおける Lumerical および Tidy3D との<a href="benchmark.pdf">ベンチマーク</a>をご覧ください。</p>
+<p><strong>エージェント型AIがマクスウェル方程式に出会う。</strong> Lumi FDTD は、フォトニクスおよびRFにおけるAI電磁界設計・シミュレーションのための、GPU高速化された完全微分可能なFDTD（時間領域差分法）です。シリコンフォトニクスにおける Lumerical および Tidy3D との<a href="benchmark.pdf">ベンチマーク</a>をご覧ください。</p>
 <div class="grid cards">
 <ul>
 <li><strong>高速</strong>：10,000 MCells/s/GPU</li>
 <li><strong>スマート</strong>：逆設計とトポロジー最適化</li>
 <li><strong>高精度</strong>：<a href="benchmark/">ベンチマーク</a>において Tidy3D や Lumerical を上回るグリッド収束性</li>
-<li><strong>充実</strong>：モード、熱、電荷輸送ソルバーを同梱</li>
+<li><strong>オールインワン</strong>：モード、熱、電荷輸送ソルバーを同梱</li>
 </ul>
 </div>
-<p>基本機能は無料。クラウドでもローカルでも：<a href="https://colab.luminescentai.com">今すぐ試す</a>。</p>
+<p>基本機能は無料。クラウドでもローカルでも：<a href="install/">今すぐ試す</a>。</p>
 <!-- <div class="live"><iframe src="https://luminescentai.com/demo/" title="Live GUI: inverse-designed grating coupler" loading="lazy"></iframe><a href="GC_invd/"><img src="https://luminescentai.com/demo/shot.png" alt="Live GUI: inverse-designed grating coupler"></a></div>
 
 ● Live GUI: [inverse-designed grating coupler](GC_invd.md) -->
 
-<div class="vid"><iframe src="https://www.youtube.com/embed/PtBEBvw1p24" title="Agentic photonic design in Claude + Luminescent AI" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<div class="vid"><iframe src="https://www.youtube.com/embed/Jo-mX3pguK4" title="Agentic photonic design in Claude + Luminescent AI" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
 
-<p>次世代フォトニックチップを設計するスタンフォード大学卒業生が創業した Luminescent AI が開発・保守しています。設計コンサルティングも承っています。</p>
+<p>次世代フォトニックチップを設計するスタンフォード大学出身者が創業した Luminescent AI が開発・保守しています。設計コンサルティングも承ります。</p>
 <h2 id="_3">機能<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p><strong>高性能</strong></p>
 <ul>
 <li>最大 10000 MCells/s/GPU のGPU高速化</li>
 <li>最大数十億セル規模の計算領域</li>
-<li>精度と効率を両立するアダプティブメッシュとテンソルサブピクセルスムージング</li>
+<li>精度と効率を両立するアダプティブメッシュとテンソルサブピクセル平滑化</li>
 </ul>
 <p><strong>AI設計</strong></p>
 <ul>
 <li>逆設計のための完全微分可能性</li>
 <li>複数の2Dまたは3D構造のトポロジー最適化</li>
-<li>製造要件に適合する最小寸法制約</li>
+<li>製造適合性のための最小寸法（長さスケール）制約</li>
 </ul>
-<p><strong>多機能</strong></p>
+<p><strong>包括的</strong></p>
 <ul>
 <li>異方性、非線形、分散性、金属材料</li>
 <li>PML、周期、PEC、PMC境界</li>
 <li>薄い形状や鋭い形状に対応するアダプティブメッシュ</li>
-<li>時間領域または周波数領域のモードモニターおよびフィールドモニター</li>
+<li>時間領域または周波数領域でのモードモニターおよびフィールドモニター</li>
 <li>FDFDおよびFEMモードソルバーを内蔵</li>
 </ul>
 <!-- - Near and far field radiation patterns -->
 
-<p><strong>簡単</strong></p>
+<p><strong>使いやすさ</strong></p>
 <ul>
 <li>Pythonフロントエンドによる逆設計とシミュレーション</li>
 <li>.gds KLayout および <code>gdsfactory</code> との統合</li>
-<li>.stl / .step 3Dジオメトリのインポート</li>
+<li>.stl / .step 3D形状のインポート</li>
 </ul>
 <p><strong>近日公開</strong></p>
 <ul>
@@ -1464,7 +1464,7 @@ WhatsApp および WeChat：+1 (650) 776-7724</p>
         
         
           
-          <a href="./fdtd_setup/" class="md-footer__link md-footer__link--next" aria-label="次: インストール">
+          <a href="./install/" class="md-footer__link md-footer__link--next" aria-label="次: インストール">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 次

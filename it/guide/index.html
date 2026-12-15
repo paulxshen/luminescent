@@ -15,7 +15,7 @@
       
       
       
-        <link rel="prev" href="../fdtd_setup/">
+        <link rel="prev" href="../install/">
       
       
         <link rel="next" href="../api/">
@@ -346,7 +346,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../fdtd_setup/" class="md-nav__link">
+      <a href="../install/" class="md-nav__link">
         
   
   
@@ -1561,33 +1561,33 @@
 <h1 id="guida-alluso">Guida all'uso<a class="headerlink" href="#guida-alluso" title="Permanent link">&para;</a></h1>
 <h2 id="flusso-di-lavoro">Flusso di lavoro<a class="headerlink" href="#flusso-di-lavoro" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Disegnare il dispositivo come componente gdsfactory (oppure importare un file .gds) con le porte, più un <code>LayerStack</code> che assegna spessore e materiale a ciascun layer.</li>
-<li>Definire <code>materials</code>, <code>frames</code>, <code>sources</code> e <code>monitors</code>.</li>
+<li>Disegna il dispositivo come componente gdsfactory (oppure importa un file .gds) con le porte, più uno <code>LayerStack</code> che assegna spessore e materiale a ciascuno strato.</li>
+<li>Definisci <code>materials</code>, <code>frames</code>, <code>sources</code> e <code>monitors</code>.</li>
 <li><code>lumi.mesh(path, c, layer_stack, materials, zmin, zmax)</code> scrive le mesh 3D e il layout (<code>layout.gds</code>) nella cartella di simulazione <code>path</code>.</li>
-<li><code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code> scrive il problema di simulazione. <code>solvers</code> elenca <code>lumi.THERMAL</code> (conduzione del calore), <code>lumi.CHARGE</code> (deriva-diffusione nei semiconduttori), <code>lumi.MODE</code> (risolutore modale su un frame: neff, perdite, indice di gruppo, modi in curva, risonanze) e <code>lumi.FDTD</code>, eseguiti nell'ordine della lista (<code>MODE</code> prima di <code>FDTD</code>); senza <code>FDTD</code> l'esecuzione si arresta dopo gli altri.</li>
-<li><code>lumi.solve(path)</code> la esegue. L'esecuzione avviene sul server Colab di Lumi.</li>
-<li><code>lumi.app(path)</code> (dopo <code>setup</code>) mostra l'esecuzione nella GUI, con il filmato dei campi una volta risolta; <code>sol = lumi.load(path)</code> carica i risultati.</li>
+<li><code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code> scrive il problema di simulazione. <code>solvers</code> elenca <code>lumi.THERMAL</code> (conduzione del calore), <code>lumi.CHARGE</code> (deriva-diffusione nei semiconduttori), <code>lumi.MODE</code> (risolutore modale su un frame: neff, perdite, indice di gruppo, modi in curva, risonanze) e <code>lumi.FDTD</code>, eseguiti nell'ordine della lista (<code>MODE</code> prima di <code>FDTD</code>); senza <code>FDTD</code> l'esecuzione si ferma dopo gli altri.</li>
+<li><code>lumi.solve(path)</code> la esegue. L'esecuzione avviene sul nostro server GPU.</li>
+<li><code>lumi.app(path)</code> (dopo <code>setup</code>) mostra la simulazione nella GUI, con il filmato del campo una volta risolta; <code>sol = lumi.load(path)</code> carica i risultati.</li>
 </ol>
-<p>Vedere <a href="../bend/">bend</a> per un esempio minimo.</p>
+<p>Vedi <a href="../bend/">bend</a> per un esempio minimo.</p>
 <h2 id="convenzioni">Convenzioni<a class="headerlink" href="#convenzioni" title="Permanent link">&para;</a></h2>
 <h3 id="unita-e-frequenza">Unità e frequenza<a class="headerlink" href="#unita-e-frequenza" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Le unità di lunghezza sono arbitrarie ma devono essere coerenti: ad es. um per la fotonica, mm per l'RF.</li>
 <li>Fotonica: <code>wl</code> (centrale) e <code>wls</code> (lunghezze d'onda dei risultati) in unità di lunghezza.</li>
-<li>RF: <code>f</code> e <code>fs</code> con <code>c0</code>, velocità della luce nelle unità scelte, ad es. <code>c0=300</code> per mm e GHz.</li>
+<li>RF: <code>f</code> e <code>fs</code> con <code>c0</code>, velocità della luce nelle tue unità, ad es. <code>c0=300</code> per mm e GHz.</li>
 <li>I risultati sono array su <code>wls</code> o <code>fs</code>, nell'ordine indicato.</li>
 <li>I tempi (<code>tmax</code>, <code>shot_every</code>, <code>t0</code>) sono espressi in periodi della frequenza centrale.</li>
-<li>Una singola esecuzione calcola l'intero spettro; aggiungere lunghezze d'onda incide poco sul tempo di esecuzione.</li>
+<li>Una singola simulazione calcola l'intero spettro; aggiungere lunghezze d'onda aumenta di poco il tempo di esecuzione.</li>
 </ul>
 <h3 id="griglia-e-risoluzione">Griglia e risoluzione<a class="headerlink" href="#griglia-e-risoluzione" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>nres</code>: punti di griglia per lunghezza d'onda nel materiale. 6 è un buon punto di partenza per la fotonica. La convergenza è tipicamente &lt;1% oltre nres=8. I risonatori ad alto Q (anelli, cavità) richiedono nres &gt;= 8 e materiali dispersivi (ad es. <code>Si_dispersive</code>, <code>SiO2_Malitson</code>, con <code>length_unit</code>) per un Q accurato; altrimenti le risonanze possono sdoppiarsi in doppietti.</li>
-<li>Risonatori (anelli, cavità): <code>shutoff=0.01</code> e lunghezza d'onda e Q da <code>harminv</code> di un monitor <code>points_frame</code> nel dominio del tempo posto nel risonatore; proseguire fino al decadimento completo (<code>shutoff</code> più basso) solo se servono gli spettri.</li>
-<li>Mantenere <code>nres</code> basso! Grazie ai tensori di smoothing subpixel, Lumi può raggiungere un'accuratezza comparabile con nres più bassi. Il tempo di esecuzione scala come O(N^4) e la dimensione del dominio come O(N^3). Un nres elevato è inutile e supererà il limite di celle del piano gratuito. Piano gratuito: nres ≤ 10.</li>
-<li>La griglia si adatta all'<code>n</code> di ciascun materiale; <code>subpixel_smoothing</code> media le interfacce tra materiali: 1 anisotropo (accurato), 0 media scalare di volume (stabile), valori intermedi una combinazione; i contorni PEC usano una pesatura conforme dei bordi (Yu–Mittra).</li>
-<li>Verificare la convergenza aumentando <code>nres</code> finché i risultati non smettono di cambiare.</li>
-<li>Sfruttare la simmetria per dimezzare il dominio: contorno PMC o PEC su un lato, ad es. <code>("PMC", "PML")</code>.</li>
-<li>Le strutture tagliate al bordo del <code>bbox</code> proseguono invariate oltre di esso, ad es. una guida d'onda che termina sul bordo entra nel PML come una guida d'onda infinita. Le porte possono trovarsi sul bordo.</li>
+<li><code>nres</code>: punti di griglia per lunghezza d'onda nel materiale. 6 è un buon punto di partenza per la fotonica. La convergenza è tipicamente &lt;1% oltre nres=8. I risonatori ad alto Q (anelli, cavità) richiedono nres &gt;= 8 e materiali dispersivi (ad es. <code>Si_dispersive</code>, <code>SiO2_Malitson</code>, con <code>length_unit</code>) per un Q accurato; altrimenti le risonanze possono separarsi in doppietti.</li>
+<li>Risonatori (anelli, cavità): <code>shutoff=0.01</code> e lunghezza d'onda e Q ricavati da <code>harminv</code> di un monitor <code>points_frame</code> nel dominio del tempo posto nel risonatore; esegui fino al decadimento completo (<code>shutoff</code> più basso) solo se servono gli spettri.</li>
+<li>Mantieni <code>nres</code> basso! Grazie ai tensori di smoothing subpixel, Lumi può ottenere un'accuratezza comparabile con nres più bassi. Il tempo di esecuzione scala come O(N^4) e la dimensione del dominio come O(N^3). Un nres elevato è inutile e supererà il limite di celle del piano gratuito. Piano gratuito: nres ≤ 10.</li>
+<li>La griglia si adatta all'<code>n</code> di ciascun materiale; <code>subpixel_smoothing</code> media le interfacce tra materiali: 1 anisotropo (accurato), 0 media volumetrica scalare (stabile), valori intermedi una combinazione; le interfacce PEC usano una pesatura conforme dei bordi (Yu–Mittra).</li>
+<li>Verifica la convergenza aumentando <code>nres</code> finché i risultati non smettono di cambiare.</li>
+<li>Sfrutta la simmetria per dimezzare il dominio: condizione al contorno PMC o PEC su un lato, ad es. <code>("PMC", "PML")</code>.</li>
+<li>Le strutture troncate al bordo del <code>bbox</code> proseguono invariate oltre di esso, ad es. una guida d'onda che termina sul bordo entra nella PML come una guida d'onda infinita. Le porte possono trovarsi sul bordo.</li>
 </ul>
 <h3 id="proprieta-dei-materiali">Proprietà dei materiali<a class="headerlink" href="#proprieta-dei-materiali" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1716,7 +1716,7 @@ Outputs in the run folder: `history.json` (loss per iteration) and `designs/<nam
       <nav class="md-footer__inner md-grid" aria-label="Piede" >
         
           
-          <a href="../fdtd_setup/" class="md-footer__link md-footer__link--prev" aria-label="Precedente: Installazione">
+          <a href="../install/" class="md-footer__link md-footer__link--prev" aria-label="Precedente: Installazione">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
