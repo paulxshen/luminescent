@@ -1,0 +1,1959 @@
+
+
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.luminescentai.com/fr/guide/">
+      
+      
+      
+      
+        <link rel="prev" href="../install/">
+      
+      
+        <link rel="next" href="../materials/">
+      
+      
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/?hl=en" hreflang="en">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/de/?hl=de" hreflang="de">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/es/?hl=es" hreflang="es">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/fr/?hl=fr" hreflang="fr">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/it/?hl=it" hreflang="it">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/pt/?hl=pt" hreflang="pt">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/tr/?hl=tr" hreflang="tr">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ru/?hl=ru" hreflang="ru">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ar/?hl=ar" hreflang="ar">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/hi/?hl=hi" hreflang="hi">
+        
+          <link rel="alternate" href="https://zh.luminescentai.com/docs/?hl=zh" hreflang="zh">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ja/?hl=ja" hreflang="ja">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ko/?hl=ko" hreflang="ko">
+        
+      
+      
+      <link rel="icon" href="../logo.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>Guide d'utilisation - Lumi FDTD</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Aller au contenu
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="./.." title="Lumi FDTD" class="md-header__button md-logo" aria-label="Lumi FDTD" data-md-component="logo">
+      
+  <img src="../logo.png" alt="Lumi FDTD">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Lumi FDTD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Guide d'utilisation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/?hl=en" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/de/?hl=de" hreflang="de" class="md-select__link">
+              Deutsch
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/es/?hl=es" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/fr/?hl=fr" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/it/?hl=it" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/pt/?hl=pt" hreflang="pt" class="md-select__link">
+              Português
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/tr/?hl=tr" hreflang="tr" class="md-select__link">
+              Türkçe
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ru/?hl=ru" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ar/?hl=ar" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/hi/?hl=hi" hreflang="hi" class="md-select__link">
+              हिन्दी
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://zh.luminescentai.com/docs/?hl=zh" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ja/?hl=ja" hreflang="ja" class="md-select__link">
+              日本語
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ko/?hl=ko" hreflang="ko" class="md-select__link">
+              한국어
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Recherche</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Recherche">
+  <button type="button" class="md-search__button">
+    Recherche
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/paulxshen/luminescent" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Lumi FDTD" class="md-nav__button md-logo" aria-label="Lumi FDTD" data-md-component="logo">
+      
+  <img src="../logo.png" alt="Lumi FDTD">
+
+    </a>
+    Lumi FDTD
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/paulxshen/luminescent" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Accueil
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guide d'utilisation
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guide d'utilisation
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#flux-de-travail" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Flux de travail
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conventions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Conventions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unites-et-frequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Unités et fréquence
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grille-et-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Grille et résolution
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proprietes-des-materiaux" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Propriétés des matériaux
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reperes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Repères
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ports-s-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ports &amp; S-parameters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conception-inverse" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conception inverse
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thermique" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Thermique
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#charge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Charge
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dossier-de-simulation-et-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dossier de simulation et fichiers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../materials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Matériaux
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Référence de l'API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Simulation FDTD
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Simulation FDTD
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Photonique sur silicium
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Photonique sur silicium
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Coude de guide d'onde
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Coupleur à réseau uniforme
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Résonateur en anneau
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../directional_coupler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Coupleur directionnel
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  MMI 2×2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mode_converter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Convertisseur de mode
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Métasurfaces
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Métasurfaces
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FSS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Métasurface : surface sélective en fréquence (FSS) micro-onde
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metalens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Métasurface : bibliothèque de cellules unitaires pour métalentille
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Circuits RF
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Circuits RF
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../WR90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guide d'ondes RF : guide d'ondes rectangulaire WR-90
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stub_filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Microruban RF : filtre à stub quart d'onde
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quarter_wave_transformer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Microruban RF : transformateur quart d'onde
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../branch_line_coupler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Microruban RF : coupleur à lignes branchées
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wilkinson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Microruban RF : diviseur de puissance de Wilkinson
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conception inverse FDTD
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Conception inverse FDTD
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GC_invd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Coupleur à réseau conçu par conception inverse : région de conception carrée
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Thermique
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Thermique
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../heater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Déphaseur thermique : température de l'élément chauffant
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Transport de charge
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Transport de charge
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pn_phase_shifter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Déphaseur à déplétion de porteurs : CHARGE + MODE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rapport de benchmark
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#flux-de-travail" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Flux de travail
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conventions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Conventions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unites-et-frequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Unités et fréquence
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grille-et-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Grille et résolution
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proprietes-des-materiaux" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Propriétés des matériaux
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reperes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Repères
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ports-s-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ports &amp; S-parameters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conception-inverse" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conception inverse
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thermique" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Thermique
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#charge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Charge
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dossier-de-simulation-et-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dossier de simulation et fichiers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="guide-dutilisation">Guide d'utilisation<a class="headerlink" href="#guide-dutilisation" title="Permanent link">&para;</a></h1>
+<h2 id="flux-de-travail">Flux de travail<a class="headerlink" href="#flux-de-travail" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Dessinez le dispositif sous forme de composant gdsfactory (ou importez un .gds) avec des ports, ainsi qu'un <code>LayerStack</code> attribuant une épaisseur et un matériau à chaque couche.</li>
+<li>Définissez <code>materials</code>, <code>frames</code>, <code>sources</code> et <code>monitors</code>.</li>
+<li><code>lumi.gf_mesh(path, c, layer_stack, materials, zmin, zmax)</code> écrit les maillages 3D et le layout (<code>layout.gds</code>) dans le dossier de simulation <code>path</code>. Pour les formes véritablement 3D (par ex. des sphères), <code>lumi.mesh(path, {name: (trimesh_mesh, material)}, materials)</code> écrit directement les maillages à la place.</li>
+<li><code>lumi.setup(path, ..., solvers=[lumi.FDTD(tmax=...)])</code> écrit le problème de simulation. <code>solvers</code> énumère <code>lumi.THERMAL</code> (conduction thermique), <code>lumi.CHARGE</code> (dérive-diffusion dans les semi-conducteurs), <code>lumi.MODE</code> (solveur de modes sur un frame : neff, pertes, indice de groupe, modes de courbure, résonances) et <code>lumi.FDTD</code>, exécutés dans l'ordre de la liste (<code>MODE</code> avant <code>FDTD</code>) ; sans <code>FDTD</code>, l'exécution s'arrête après les autres.</li>
+<li><code>lumi.solve(path)</code> l'exécute sur notre serveur GPU.</li>
+<li><code>lumi.app(path)</code> (après <code>setup</code>) affiche l'exécution dans l'interface graphique, avec l'animation du champ une fois la résolution terminée ; <code>sol = lumi.load(path)</code> charge les résultats.</li>
+</ol>
+<p>Exemples minimaux : <a href="../bend/">guide courbé</a> pour la photonique, <a href="../WR90/">WR90</a> pour la RF. Circuits microruban : <a href="../quarter_wave_transformer/">transformateur quart d'onde</a>, <a href="../branch_line_coupler/">coupleur à lignes branchées</a>, <a href="../wilkinson/">diviseur de Wilkinson</a>.</p>
+<h2 id="conventions">Conventions<a class="headerlink" href="#conventions" title="Permanent link">&para;</a></h2>
+<h3 id="unites-et-frequence">Unités et fréquence<a class="headerlink" href="#unites-et-frequence" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Les unités de longueur sont arbitraires mais doivent être cohérentes : par ex. µm pour la photonique, mm pour la RF.</li>
+<li>Photonique : <code>wl</code> (centrale) et <code>wls</code> (longueurs d'onde des résultats) en unités de longueur.</li>
+<li>RF : <code>f</code> et <code>fs</code> avec <code>c0</code>, la vitesse de la lumière dans vos unités, par ex. <code>c0=300</code> pour mm et GHz.</li>
+<li>Les chaînes d'unités (pint) fonctionnent pour toute entrée de <code>setup</code>, et y sont converties : par ex. <code>wl="1.55um"</code>, <code>wl="10GHz"</code> (interprété comme <code>f</code>, sans <code>c0</code>), <code>sigma="1S/m"</code>, <code>tmax="2ps"</code>, <code>T="300K"</code>, <code>N="1e18cm^-3"</code>, <code>chi2="30pm/V"</code> (sources à 1 W), dispersion <code>f="200THz"</code>. <code>length_unit</code> est déduit de la première chaîne de longueur s'il n'est pas défini (<code>wl</code>, <code>wls</code> en premier). La géométrie, <code>gf_mesh</code> et <code>mesh</code> restent des nombres simples en unités de longueur.</li>
+<li>Les résultats sont des tableaux sur <code>wls</code> ou <code>fs</code>, dans l'ordre donné.</li>
+<li>Les temps (<code>tmax</code>, <code>shot_every</code>, <code>t0</code>) sont exprimés en périodes de la fréquence centrale.</li>
+<li>Une seule exécution calcule tout le spectre ; ajouter des longueurs d'onde n'allonge guère le temps de calcul.</li>
+</ul>
+<h3 id="grille-et-resolution">Grille et résolution<a class="headerlink" href="#grille-et-resolution" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>nres</code> : nombre de points de grille par plus courte longueur d'onde dans le matériau. Commencez à 6 ; les résultats sont généralement précis à 1 % près dès 8. Augmentez-le pour vérifier la convergence, sinon gardez-le bas : le lissage sous-pixel rend déjà les grilles grossières précises, alors que le nombre de cellules croît en N^3 et le temps de calcul en N^4.</li>
+<li>Résonateurs (anneaux, cavités) : utilisez <code>nres</code> &gt;= 8 pour un facteur Q précis (une valeur plus faible peut scinder les résonances en doublets), et des matériaux dispersifs (par ex. <code>Si_Li</code>, <code>SiO2_Malitson</code>) avec <code>length_unit</code> pour obtenir l'indice de groupe et l'ISL corrects. Réglez <code>shutoff=0.01</code> et lisez la longueur d'onde et le facteur Q à partir de <code>harminv</code> d'un moniteur temporel <code>points_frame</code> placé dans le résonateur ; ne poursuivez jusqu'à la décroissance complète (<code>shutoff</code> plus faible) que si des spectres sont nécessaires.</li>
+<li>La grille s'adapte à l'indice <code>n</code> de chaque matériau ; <code>subpixel_smoothing</code> moyenne les interfaces entre matériaux : 1 anisotrope (précis), 0 moyenne volumique scalaire (stable), entre les deux un mélange ; PEC : <code>curved_PEC=True</code> conforme (Dey–Mittra) pour le métal courbe ou incliné, <code>False</code> en marches d'escalier avec des lignes de grille sur les faces du métal pour le métal aligné sur les axes ; activé par défaut uniquement avec une source <code>tfsf_frame</code> ; les fils fins ronds en <code>wire_frame</code> (toujours fil fin ; ne pas définir <code>curved_PEC</code> avec).</li>
+<li>Utilisez la symétrie pour diviser le domaine par deux : condition aux limites PMC ou PEC d'un côté, par ex. <code>("PMC", "PML")</code>. Les sources et moniteurs peuvent se trouver sur les limites de symétrie (par ex. un frame de port coupé en deux, une face de cage ; le champ lointain est déplié).</li>
+<li>Les structures coupées au bord de la <code>bbox</code> se prolongent inchangées au-delà, par ex. un guide d'onde se terminant sur le bord pénètre dans la PML comme un guide d'onde infini. Les ports peuvent se trouver sur le bord.</li>
+</ul>
+<h3 id="proprietes-des-materiaux">Propriétés des matériaux<a class="headerlink" href="#proprietes-des-materiaux" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>lumi.material(n)</code> ou <code>lumi.material(epsilon=...)</code> : permittivité relative, scalaire ou tenseur 3x3 pour les matériaux anisotropes.</li>
+<li>Également <code>mu</code>, <code>sigma</code> (unités relatives : multiplier les S/m par <code>377 * (characteristic wavelength in m)</code>), <code>chi2</code>, <code>chi3</code>, <code>dispersion</code> : liste de termes <code>lumi.lorentzian</code>, <code>lumi.drude</code> ou <code>lumi.gain</code> (convention Meep).</li>
+<li><code>n</code> fixe aussi la densité du maillage par rapport au vide, par défaut <code>sqrt(epsilon * mu)</code>. Augmentez-le, ou définissez <code>setup(material_nres={name: nres})</code> ou <code>setup(material_dx={name: dx})</code> (pas de grille en unités de la géométrie), pour imposer la grille dans un matériau, par exemple pour raffiner des métaux minces.</li>
+<li><code>k</code> : conductivité thermique [W/m/K], pour <code>THERMAL</code>. <code>MATERIALS</code> la fournit pour les matériaux courants.</li>
+<li><code>charge</code> : modèle <code>lumi.semiconductor(...)</code> ou <code>lumi.insulator(epsilon)</code>, pour <code>CHARGE</code>. <code>MATERIALS</code> contient Si (semi-conducteur), SiO2, SiN, Al2O3, AlN et HfO2 (isolants).</li>
+<li><code>lumi.PEC(n)</code> : conducteur parfait pour les métaux.</li>
+<li><code>lumi.metal(sigma)</code> : métal à pertes (effet de peau, impédance de surface sur un corps PEC), <code>sigma</code> en unités relatives comme pour <code>material(sigma)</code>. Un métal mince est une feuille à deux faces de l'épaisseur du corps. FDTD 3D, simulations directes uniquement ; les modes des ports voient un PEC.</li>
+<li><code>lumi.placeholder_material()</code> : maillé (aussi finement que les matériaux de remplissage et de vide des designs) mais sans propriétés physiques, par exemple pour les régions de conception. Les noms de matériaux commençant par « design » l'utilisent par défaut.</li>
+<li><code>lumi.MATERIALS</code> : bibliothèque, par exemple <code>MATERIALS["Si"]</code> (n constant à <code>wl</code> avec <code>length_unit</code>, sinon n autour de 1550 nm), <code>"LN_y"</code> (anisotrope), <code>"Si_Li"</code>, <code>"SiO2_Malitson"</code>, <code>"Au_Rakic"</code> (ajustements dispersifs), <code>"Cu_RF"</code> (métal RF à pertes) ; les deux derniers types nécessitent <code>length_unit</code> dans <code>setup</code>, par exemple 1e-6 pour les µm. Liste complète : <a href="../materials/">matériaux</a>.</li>
+<li><code>materials</code> est un dict associant des noms à des matériaux ; les couches de <code>LayerStack</code> et <code>background</code> font référence à ces noms.</li>
+</ul>
+<h3 id="reperes">Repères<a class="headerlink" href="#reperes" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Repère de coordonnées avec des régions ou des points d'échantillonnage, réutilisable par un nombre quelconque de sources et de moniteurs à différentes positions via <code>frame="name"</code>. Passez tous les repères à <code>setup(frames=...)</code>.</li>
+<li>Coordonnées locales : origine à l'<code>origin</code> de la source ou du moniteur, axes donnés par sa base. <code>mirror="x"</code> (ou <code>"y"</code>) effectue une réflexion par rapport à x=0 local (ou y=0), p. ex. pour un port situé du côté opposé d'un dispositif symétrique.</li>
+<li>Types et résultats :</li>
+<li><code>plane_frame</code> : section transverse d'un port avec modes calculés. Résultats <code>modal</code>, <code>flux</code>, <code>power</code>. Les sources en nécessitent un (ou un <code>lumped_frame</code> ou <code>tfsf_frame</code>).
+    Le ou les noms de repères boîte passés à <code>project=</code> d'un moniteur plan propagent ses champs (spectre angulaire, milieu ambiant) jusqu'à cette boîte dans la base du moniteur (z selon la normale), p. ex. le foyer d'une lentille sans simuler l'air jusqu'à celui-ci ; dépliés à travers les parois PEC/PMC que touche le plan. Résultats <code>projected[frame][component]</code> [x, y, z, longueur d'onde].</li>
+<li><code>points_frame</code> : champs en des points, ou intégrales <code>sensor="voltage"</code> / <code>"current"</code> pour la RF.</li>
+<li><code>box_frame</code> : champs dans un volume échantillonné.</li>
+<li><code>cage_frame</code> : surface de boîte fermée. Flux par face, puissance, champ lointain.</li>
+<li><code>spherical_frame</code> : sphère de rayon <code>r</code>. Flux, puissance, champ lointain si fermée.</li>
+<li>Champ lointain uniquement à <code>ff_fs</code> (ou <code>ff_wls</code>), par défaut la fréquence centrale : n'indiquez que celles nécessaires (chacune coûte du temps).</li>
+<li><code>lumped_frame</code> : port localisé à travers un intervalle (p. ex. alimentation d'un dipôle), source en série avec <code>R</code>, ou charge <code>R</code> (p. ex. la résistance dans <a href="../wilkinson/">wilkinson</a>). Tension, courant, impédance, ondes de puissance <code>modal</code> (S-parameters comme pour les ports modaux).</li>
+<li><code>wire_frame</code> : fil fin de section circulaire (polyligne, rayon) non maillé, de sorte que la grille reste grossière à son voisinage (rayon inférieur à une demi-cellule, idéalement un cinquième) ; <code>dx</code> fixe le pas de grille autour de lui ; extrémités sur PEC (corps ou conditions aux limites PEC) mises à la masse. Une source ou un moniteur placé dessus constitue un port sur le segment le plus proche, résultats comme pour <code>lumped_frame</code>.</li>
+<li><code>tfsf_frame</code> : boîte champ total/champ diffusé pour la diffusion (p. ex. surface équivalente radar). Sa source (<code>dim</code> alignée sur les axes) émet une onde plane selon -normale : champ total à l'intérieur, champ diffusé seul à l'extérieur, de sorte qu'un <code>cage_frame</code> à l'extérieur voit le champ diffusé. Spectre incident dans <code>sol["sources"][name]["spectrum"]</code> (S = n|E|²/2).</li>
+<li>Les résultats sont par défaut dans le domaine fréquentiel aux <code>wls</code> ou <code>fs</code> ; <code>time_domain=True</code> enregistre plutôt des signaux temporels ; les moniteurs <code>points_frame</code> en domaine temporel fournissent aussi <code>harminv</code> : résonances dans la bande (longueur d'onde, Q, ...) de la décroissance libre en chaque point.</li>
+</ul>
+<h3 id="ports-s-parameters">Ports &amp; S-parameters<a class="headerlink" href="#ports-s-parameters" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Les noms des sources et des moniteurs correspondent aux noms de ports gdsfactory, p. ex. <code>"o1"</code>. <code>gf_source</code> et <code>gf_monitor</code> les placent sur les ports.</li>
+<li>Constructeurs généraux <code>source</code> <code>monitor</code></li>
+<li>Lignes de la base du port : x local, y local, normale sortante. Les sources injectent de manière bidirectionnelle.</li>
+<li>Résultats des moniteurs : <code>sol["monitors"][name]["modal"][mode number]["+" or "-"]</code>, où <code>"+"</code> est sortant (selon la normale), <code>"-"</code> entrant.</li>
+<li>Les S-parameters sont des rapports d'amplitudes modales, p. ex.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">S21</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o2"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"+"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"-"</span><span class="p">]</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">S11</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"+"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sol</span><span class="p">[</span><span class="s2">"monitors"</span><span class="p">][</span><span class="s2">"o1"</span><span class="p">][</span><span class="s2">"modal"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"-"</span><span class="p">]</span>
+</code></pre></div></li>
+<li><code>sol["S"]["o2,o1"]</code> (sortie,entrée ; <code>"o2@1,o1@0"</code> pour les modes d'ordre supérieur) les donne directement lorsqu'une source excite un seul mode et qu'un moniteur porte le même nom. Tableaux indexés sur <code>sol["wavelengths"]</code>, <code>sol["frequencies"]</code>.</li>
+<li>Convention de phase : ingénierie, phaseurs e^{+jωt}, ondes e^{j(ωt−kx)}. Conforme aux outils RF, à Touchstone et à certains outils de photonique ; opposée (conjuguée complexe) à celle de Meep, Lumerical et SAX (e^{-iωt}).</li>
+<li>Export : <code>export_sax</code> (.npz, conjugué), <code>export_lumerical</code> (INTERCONNECT .dat, conjugué), <code>export_touchstone</code> (.sNp). Passez une liste de solutions, p. ex. une par port source, pour remplir la matrice.</li>
+</ul>
+<h3 id="conception-inverse">Conception inverse<a class="headerlink" href="#conception-inverse" title="Permanent link">&para;</a></h3>
+<p>Optimise la répartition des matériaux dans les régions de conception pour atteindre des objectifs de S-parameters. Formule Max uniquement. Voir <a href="../GC_invd/">GC_invd</a>.</p>
+<ol>
+<li>Dessinez la région de conception sur sa propre couche dans le composant.</li>
+<li>Attribuez à cette couche le matériau <code>lumi.placeholder_material()</code> dans le <code>LayerStack</code>.</li>
+<li><code>lumi.design(...)</code> : région structurée avec un matériau de remplissage et un matériau de vide.</li>
+<li><code>lumi.target(...)</code> : une par objectif. La fonction de coût est la somme pondérée des erreurs des cibles.</li>
+<li><code>lumi.optimizer(...)</code> : paramètres d'optimisation.</li>
+<li>Passez-les à <code>lumi.FDTD(...)</code> dans <code>solvers</code>, puis <code>solve</code> lance l'optimisation.</li>
+</ol>
+<p>Sorties dans le dossier de simulation : <code>history.json</code> (coût par itération) et <code>designs/&lt;name&gt;/mask.npy</code> (masque de remplissage booléen optimisé).</p>
+<h3 id="thermique">Thermique<a class="headerlink" href="#thermique" title="Permanent link">&para;</a></h3>
+<p><code>lumi.THERMAL</code> résout la conduction thermique en régime stationnaire en 3D, par exemple un élément chauffant métallique au-dessus d'un guide d'onde, ou en 2D sur une section transversale avec <code>THERMAL(x=...)</code> (ou <code>y=</code>) pour les éléments chauffants uniformes le long de cet axe. Voir <a href="../heater/">heater</a>.</p>
+<ul>
+<li>Nécessite <code>length_unit</code> dans <code>setup</code> et <code>k</code> dans chaque matériau utilisé. Avec seulement <code>THERMAL</code>, <code>wl</code> peut être omis et <code>sources</code>, <code>monitors</code> laissés vides.</li>
+<li><code>lumi.heater(layer, power)</code> : <code>power</code> [W] répartie uniformément sur le volume de la couche, ou une liste de puissances à balayer (un seul élément chauffant) ; les résultats sont alors des listes par puissance.</li>
+<li><code>boundaries</code> : par axe (côté min, côté max), chacun <code>None</code> (adiabatique), <code>lumi.isothermal(T)</code> ou <code>lumi.convection(h, T)</code>. Par défaut : isotherme <code>T0</code> (300 K) sur zmin, adiabatique ailleurs.</li>
+<li><code>bbox</code> : domaine thermique, par défaut celui de <code>setup</code> ; s'étend généralement dans le substrat. <code>dx</code> : pas de maillage maximal, nombre ou par matériau, par défaut le plus petit côté de la bbox / 50 ; chaque corps comporte au moins 3 cellules dans son épaisseur.</li>
+<li>Résultats <code>sol["thermal"]</code> : <code>T</code> [K] aux centres des cellules <code>x</code>, <code>y</code>, <code>z</code>, <code>power</code>, <code>Tmax</code>, <code>Tmin</code>, <code>thermal_resistance</code> = (Tmax - T0) / power [K/W], et par couche <code>Tmax</code>, <code>Tmean</code>.</li>
+<li>2D : <code>bbox</code> et <code>boundaries</code> sur les axes du plan uniquement ; <code>power</code> de l'élément chauffant [W par unité de longueur] ; résultats <code>T</code> sur <code>y</code> (ou <code>x</code>) et <code>z</code>, avec <code>axis</code>, <code>position</code> et <code>thermal_resistance</code> [K·unité de longueur/W].</li>
+<li>Thermo-optique : un <code>MODE</code> plan ultérieur est également résolu à chaque puissance avec la variation d'indice <code>dndT</code> (T - T0) (<code>material(dndT=...)</code> ; <code>MATERIALS</code> contient Si, SiO2, SiN et quelques autres). Résultats <code>sol["modes"][frame]["thermal"]</code> : <code>power</code>, <code>neff</code>, <code>loss</code> par puissance. 2D : port normal au même axe.</li>
+<li>Vérifiez la convergence en divisant <code>dx</code> par deux.</li>
+</ul>
+<h3 id="charge">Charge<a class="headerlink" href="#charge" title="Permanent link">&para;</a></h3>
+<p><code>lumi.CHARGE</code> résout le modèle de dérive-diffusion en régime stationnaire (Poisson, continuité des électrons et des trous) sur une section transversale, par exemple un déphaseur à jonction PN. Voir <a href="../pn_phase_shifter/">pn_phase_shifter</a>.</p>
+<ul>
+<li><code>CHARGE(x=...)</code> (ou <code>y=</code>) : position de la section transversale ; la géométrie est supposée uniforme selon la normale. Nécessite <code>length_unit</code>. Avec seulement <code>CHARGE</code>, <code>wl</code> peut être omis.</li>
+<li><code>lumi.implant(layer, "n" or "p", N, depth, straggle, lateral)</code> : dopage [cm⁻³] sous une couche de masque GDS (absente du <code>LayerStack</code>), uniforme ou gaussien sous la surface supérieure du silicium.</li>
+<li><code>lumi.contact(layer, V)</code> : contact ohmique sur une couche du layer stack (métal sur silicium) ; un contact peut balayer une liste de tensions.</li>
+<li>Résultats <code>sol["charge"]</code> : <code>V</code>, <code>I</code> par contact [A par unité de longueur], <code>C</code> [F par unité de longueur], et par polarisation <code>psi</code> [V], <code>n</code>, <code>p</code> [cm⁻³] avec le dopage net <code>N</code> aux centres des cellules.</li>
+<li>Un <code>MODE</code> ultérieur sur un port normal au même axe est également résolu pour chaque polarisation avec la variation d'indice et d'absorption due aux porteurs libres : <code>sol["modes"][frame]["charge"]</code> contient <code>V</code>, <code>neff</code>, <code>loss</code>.</li>
+<li>Vérifiez la convergence en divisant <code>dx</code> par deux dans les semi-conducteurs.</li>
+</ul>
+<h3 id="dossier-de-simulation-et-fichiers">Dossier de simulation et fichiers<a class="headerlink" href="#dossier-de-simulation-et-fichiers" title="Permanent link">&para;</a></h3>
+<p>Un dossier par simulation, par exemple <code>runs/bend</code> :</p>
+<ul>
+<li><code>geometry/</code> : maillages <code>.obj</code> issus de <code>gf_mesh</code> ou <code>mesh</code>, nommés d'après la couche</li>
+<li><code>geometry.csv</code> : <code>file,material,layer</code> par maillage, dans l'ordre des maillages (le premier a priorité)</li>
+<li><code>problem.json</code>, <code>modes/</code>, <code>info.json</code>, <code>visualization.json</code> : générés par <code>setup</code></li>
+<li><code>solution.json</code> : résultats de <code>solve</code>, lus par <code>load</code></li>
+<li><code>fields/</code>, <code>*.gif</code>, <code>*.webp</code> : instantanés de champ et animations, si <code>views</code> est défini</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pied de page" >
+        
+          
+          <a href="../install/" class="md-footer__link md-footer__link--prev" aria-label="Précédent: Installation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Précédent
+              </span>
+              <div class="md-ellipsis">
+                Installation
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../materials/" class="md-footer__link md-footer__link--next" aria-label="Suivant: Matériaux">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Suivant
+              </span>
+              <div class="md-ellipsis">
+                Matériaux
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+        <script src="../javascripts/lang.js"></script>
+      
+    
+  </body>
+</html>

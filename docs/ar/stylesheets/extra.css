@@ -1,0 +1,7 @@
+/* docs home live GUI (luminescentai.com/demo/): iframe on wide screens, screenshot on tablets and phones */
+.live{border:1px solid var(--md-default-fg-color--lightest);border-radius:8px;overflow:hidden;background:#fff}
+.live iframe{display:block;width:100%;height:min(80vh,760px);border:0}
+.live img{display:none;width:100%}
+@media (max-width:900px){.live iframe{display:none}.live img{display:block}}
+.md-typeset img{max-width:100%;height:auto}
+

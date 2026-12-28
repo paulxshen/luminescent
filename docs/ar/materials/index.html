@@ -1,0 +1,2494 @@
+
+
+
+<!doctype html>
+<html lang="ar" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.luminescentai.com/ar/materials/">
+      
+      
+      
+      
+        <link rel="prev" href="../guide/">
+      
+      
+        <link rel="next" href="../api/">
+      
+      
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/?hl=en" hreflang="en">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/de/?hl=de" hreflang="de">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/es/?hl=es" hreflang="es">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/fr/?hl=fr" hreflang="fr">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/it/?hl=it" hreflang="it">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/pt/?hl=pt" hreflang="pt">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/tr/?hl=tr" hreflang="tr">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ru/?hl=ru" hreflang="ru">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ar/?hl=ar" hreflang="ar">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/hi/?hl=hi" hreflang="hi">
+        
+          <link rel="alternate" href="https://zh.luminescentai.com/docs/?hl=zh" hreflang="zh">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ja/?hl=ja" hreflang="ja">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ko/?hl=ko" hreflang="ko">
+        
+      
+      
+      <link rel="icon" href="../logo.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>المواد - Lumi FDTD</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="rtl">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        انتقل إلى المحتوى
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="عنوان العارضة">
+    <a href="./.." title="Lumi FDTD" class="md-header__button md-logo" aria-label="Lumi FDTD" data-md-component="logo">
+      
+  <img src="../logo.png" alt="Lumi FDTD">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">تصفح</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Lumi FDTD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              المواد
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="إختر اللغة">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/?hl=en" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/de/?hl=de" hreflang="de" class="md-select__link">
+              Deutsch
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/es/?hl=es" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/fr/?hl=fr" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/it/?hl=it" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/pt/?hl=pt" hreflang="pt" class="md-select__link">
+              Português
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/tr/?hl=tr" hreflang="tr" class="md-select__link">
+              Türkçe
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ru/?hl=ru" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ar/?hl=ar" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/hi/?hl=hi" hreflang="hi" class="md-select__link">
+              हिन्दी
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://zh.luminescentai.com/docs/?hl=zh" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ja/?hl=ja" hreflang="ja" class="md-select__link">
+              日本語
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ko/?hl=ko" hreflang="ko" class="md-select__link">
+              한국어
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">إبحث</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="إبحث">
+  <button type="button" class="md-search__button">
+    إبحث
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/paulxshen/luminescent" title="اذهب إلى المصدر" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="تصفح" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Lumi FDTD" class="md-nav__button md-logo" aria-label="Lumi FDTD" data-md-component="logo">
+      
+  <img src="../logo.png" alt="Lumi FDTD">
+
+    </a>
+    Lumi FDTD
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/paulxshen/luminescent" title="اذهب إلى المصدر" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  الصفحة الرئيسية
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  التثبيت
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  دليل الاستخدام
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  المواد
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  المواد
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="جدول المحتويات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      جدول المحتويات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        أيُّها تستخدم
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        معامل الانكسار الثابت
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        نيوبات الليثيوم وتنتالات الليثيوم
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        العوازل المُشتِّتة
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        المعادن البصرية
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ركائز الترددات الراديوية (RF)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rf_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        معادن الترددات الراديوية (RF)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        البيانات الحرارية وبيانات الشحنة
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        المصادر
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  مرجع API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  محاكاة FDTD
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  محاكاة FDTD
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  الضوئيات السيليكونية
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  الضوئيات السيليكونية
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  انحناء الدليل الموجي
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  مقرن محزوز منتظم
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  مرنان حلقي
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../directional_coupler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  المقرن الاتجاهي
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  مقسِّم MMI ‏2×2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mode_converter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  محوّل الأنماط
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  الأسطح الفوقية
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  الأسطح الفوقية
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FSS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  سطح ميتا: سطح انتقائي للترددات (FSS) في نطاق الموجات الميكروية
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metalens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  السطح الفوقي: مكتبة خلايا الوحدة للعدسة الفوقية
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  دوائر الترددات الراديوية
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  دوائر الترددات الراديوية
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../WR90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  دليل موجي للترددات الراديوية: دليل موجي مستطيل WR-90
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stub_filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  الشريط الدقيق (microstrip) للترددات الراديوية RF: مرشح بجذع ربع موجي
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quarter_wave_transformer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  خط شريطي دقيق للترددات الراديوية (RF): محوِّل ربع الموجة
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../branch_line_coupler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RF microstrip: مقرن الخط الفرعي (branch line coupler)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wilkinson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RF microstrip: مقسّم القدرة Wilkinson
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  التصميم العكسي FDTD
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  التصميم العكسي FDTD
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GC_invd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  مقرن محزوز مصمَّم بالتصميم العكسي: منطقة تصميم مربعة
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  الحراري
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  الحراري
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../heater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  مُزيح الطور الحراري: درجة حرارة السخّان
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  نقل الشحنة
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  نقل الشحنة
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pn_phase_shifter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  مُزيح الطور بإفراغ حاملات الشحنة: CHARGE + MODE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  تقرير المقارنة المرجعية
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="جدول المحتويات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      جدول المحتويات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        أيُّها تستخدم
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        معامل الانكسار الثابت
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        نيوبات الليثيوم وتنتالات الليثيوم
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        العوازل المُشتِّتة
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        المعادن البصرية
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ركائز الترددات الراديوية (RF)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rf_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        معادن الترددات الراديوية (RF)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        البيانات الحرارية وبيانات الشحنة
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        المصادر
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="_1">المواد<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p><code>lumi.MATERIALS</code> قاموس (dict) يضم موادَّ جاهزة. مرِّره إلى <code>gf_mesh</code> و<code>setup</code>، ثم أشِر إلى المواد بأسمائها في <code>LayerStack</code> وفي <code>background</code>. يمكنك إضافة مدخلات خاصة بك أو تجاوز المدخلات الموجودة:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">materials</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">lumi</span><span class="o">.</span><span class="n">MATERIALS</span><span class="p">,</span> <span class="s2">"core"</span><span class="p">:</span> <span class="n">lumi</span><span class="o">.</span><span class="n">material</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mf">2.1</span><span class="p">)}</span>
+</code></pre></div>
+<p>لتعريف موادك الخاصة (الفقد، وتباين الخواص، والتشتت، واللاخطية، والنماذج الحرارية ونماذج الشحنة)، راجع <a href="../guide/#material-properties">خصائص المواد</a> و<a href="../api/#material"><code>material</code></a>.</p>
+<h2 id="_2">أيُّها تستخدم<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>معظم تطبيقات الفوتونيات:</strong> الأسماء البسيطة، مثل <code>Si</code> و<code>SiO2</code>. معامل انكسار ثابت، سريعة وبسيطة. عند تحديد <code>length_unit</code> في <code>setup</code> يكون المعامل هو قيمته عند الطول الموجي المركزي <code>wl</code>، وإلا فقيمته قرب 1550 nm.</li>
+<li><strong>النطاقات العريضة، والحلقات الرنينية، ومعامل الانكسار الجماعي، والمدى الطيفي الحر (FSR):</strong> نماذج التشتت المُسمّاة، مثل <code>Si_Li</code> و<code>SiO2_Malitson</code>.</li>
+<li><strong>المعادن في البصريات:</strong> نماذج Lorentz-Drude، مثل <code>Au_Rakic</code>.</li>
+<li><strong>المعادن في الترددات الراديوية (RF):</strong> <code>lumi.PEC()</code> إذا لم يكن الفقد مهمًّا، وإلا <code>Cu_RF</code> وما شابه.</li>
+</ul>
+<p>تتطلب نماذج التشتت ومعادن RF تحديد <code>length_unit</code> في <code>setup</code>، مثل 1e-6 للميكرومتر.</p>
+<p>تخضع العوازل المشتتة الشفافة للتنعيم دون البكسلي (subpixel smoothing) مثل العوازل ذات المعامل الثابت، وذلك بدقة عند الطول الموجي المركزي على الجدران المستقيمة. أما الرنينات الواقعة بعيدًا فوق النطاق والتي قد تُبطئ الخطو الزمني بأكثر من 15%، فتُدمَج في معامل انكسار ثابت مُطابَق عند الطول الموجي المركزي، ويُظهر السجل <code>folded</code>. وعندئذٍ يغيب إسهامها في معامل الانكسار الجماعي، مثل 5% في حالة السيليكون. يحتفظ <code>Si_dispersive</code> بتشتته من <code>nres</code> 6 عند 1310 و1550 nm. وفي التصميم العكسي و<code>MODE</code> الصندوقي تُدمَج هذه الرنينات دائمًا.</p>
+<h2 id="_3">معامل الانكسار الثابت<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>القيم قرب 1550 nm، وتُستخدم دون <code>length_unit</code> أو خارج نطاق نموذج التشتت. وإلا فإن <code>setup</code> يأخذ معامل الانكسار عند <code>wl</code> من النموذج المُدرَج؛ وإن لم يُدرَج نموذج: تُستخدم هذه القيمة دائمًا. κ: الموصلية الحرارية، لـ <code>THERMAL</code>. dn/dT: لـ <code>MODE</code> بعد <code>THERMAL</code>. الخانة الفارغة: غير موجودة في المكتبة.</p>
+<table>
+<thead>
+<tr>
+<th>الاسم</th>
+<th>n</th>
+<th>κ [W/m/K]</th>
+<th>dn/dT [10⁻⁵/K]</th>
+<th>النموذج</th>
+<th>المادة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>air</code></td>
+<td>1</td>
+<td>0.026</td>
+<td></td>
+<td></td>
+<td>أيضًا <code>vacuum</code> و<code>background</code></td>
+</tr>
+<tr>
+<td><code>Si</code></td>
+<td>3.476</td>
+<td>148</td>
+<td>18.6</td>
+<td><code>Si_Li</code></td>
+<td>السيليكون</td>
+</tr>
+<tr>
+<td><code>cSi</code></td>
+<td>3.476</td>
+<td>148</td>
+<td>18.6</td>
+<td><code>Si_Li</code></td>
+<td>السيليكون البلوري، مماثل لـ <code>Si</code></td>
+</tr>
+<tr>
+<td><code>SiO2</code></td>
+<td>1.444</td>
+<td>1.4</td>
+<td>0.95</td>
+<td><code>SiO2_Malitson</code></td>
+<td>السيليكا</td>
+</tr>
+<tr>
+<td><code>SiN</code></td>
+<td>2</td>
+<td>30</td>
+<td>2.45</td>
+<td><code>Si3N4_Luke</code></td>
+<td>نيتريد السيليكون</td>
+</tr>
+<tr>
+<td><code>Ge</code></td>
+<td>4</td>
+<td>60</td>
+<td></td>
+<td><code>Ge_Burnett</code></td>
+<td>الجرمانيوم</td>
+</tr>
+<tr>
+<td><code>aSi</code></td>
+<td>3.48</td>
+<td>1.8</td>
+<td>23</td>
+<td></td>
+<td>السيليكون غير المتبلور</td>
+</tr>
+<tr>
+<td><code>GaAs</code></td>
+<td>3.37</td>
+<td>46</td>
+<td>23.5</td>
+<td><code>GaAs_Skauli</code></td>
+<td>زرنيخيد الغاليوم</td>
+</tr>
+<tr>
+<td><code>InP</code></td>
+<td>3.165</td>
+<td>68</td>
+<td>20</td>
+<td><code>InP_Pettit</code></td>
+<td>فوسفيد الإنديوم</td>
+</tr>
+<tr>
+<td><code>GaP</code></td>
+<td>3.054</td>
+<td>110</td>
+<td></td>
+<td></td>
+<td>فوسفيد الغاليوم</td>
+</tr>
+<tr>
+<td><code>GaN</code></td>
+<td>2.317</td>
+<td>130</td>
+<td></td>
+<td><code>GaN_Barker_o</code></td>
+<td>نيتريد الغاليوم، المعامل العادي</td>
+</tr>
+<tr>
+<td><code>AlN</code></td>
+<td>2.12</td>
+<td>285</td>
+<td>2.32</td>
+<td><code>AlN_Pastrnak_o</code></td>
+<td>نيتريد الألومنيوم، المعامل العادي</td>
+</tr>
+<tr>
+<td><code>SiC</code></td>
+<td>2.564</td>
+<td>370</td>
+<td>4.2</td>
+<td><code>SiC_Wang_o</code></td>
+<td>كربيد السيليكون 4H، المعامل العادي</td>
+</tr>
+<tr>
+<td><code>Al2O3</code></td>
+<td>1.746</td>
+<td>35</td>
+<td></td>
+<td><code>Al2O3_Malitson_o</code></td>
+<td>الياقوت (السافير)، المعامل العادي؛ ألومينا الترسيب بالطبقات الذرية (ALD) أقل، نحو 1.63</td>
+</tr>
+<tr>
+<td><code>TiO2</code></td>
+<td>2.28</td>
+<td>8.4</td>
+<td></td>
+<td><code>TiO2_Siefke</code></td>
+<td>التيتانيا، غشاء غير متبلور</td>
+</tr>
+<tr>
+<td><code>Ta2O5</code></td>
+<td>2.06</td>
+<td></td>
+<td></td>
+<td><code>Ta2O5_Bright</code></td>
+<td>غشاء أكسيد التنتالوم</td>
+</tr>
+<tr>
+<td><code>HfO2</code></td>
+<td>1.88</td>
+<td>1.1</td>
+<td></td>
+<td><code>HfO2_AlKuhaili</code></td>
+<td>غشاء أكسيد الهافنيوم</td>
+</tr>
+<tr>
+<td><code>diamond</code></td>
+<td>2.39</td>
+<td>2200</td>
+<td></td>
+<td><code>diamond_Peter</code></td>
+<td>الألماس</td>
+</tr>
+<tr>
+<td><code>As2S3</code></td>
+<td>2.437</td>
+<td>0.17</td>
+<td></td>
+<td><code>As2S3_Rodney</code></td>
+<td>زجاج كالكوجينيدي</td>
+</tr>
+<tr>
+<td><code>BK7</code></td>
+<td>1.501</td>
+<td>1.1</td>
+<td></td>
+<td></td>
+<td>زجاج البوروسيليكات</td>
+</tr>
+<tr>
+<td><code>SU8</code></td>
+<td>1.57</td>
+<td>0.3</td>
+<td></td>
+<td><code>SU8_Microchem</code></td>
+<td>مقاوم ضوئي إيبوكسي</td>
+</tr>
+<tr>
+<td><code>PMMA</code></td>
+<td>1.481</td>
+<td>0.19</td>
+<td>-11</td>
+<td><code>PMMA_Beadie</code></td>
+<td>الأكريليك، مقاوم للحزمة الإلكترونية</td>
+</tr>
+<tr>
+<td><code>BCB</code></td>
+<td>1.54</td>
+<td>0.29</td>
+<td></td>
+<td></td>
+<td>بنزوسيكلوبيوتين، بوليمر ربط</td>
+</tr>
+<tr>
+<td><code>PDMS</code></td>
+<td>1.38</td>
+<td>0.15</td>
+<td></td>
+<td></td>
+<td>السيليكون المطاطي (السيليكون)</td>
+</tr>
+<tr>
+<td><code>H2O</code></td>
+<td>1.315</td>
+<td>0.6</td>
+<td></td>
+<td><code>H2O_Kedenburg</code></td>
+<td>الماء</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">نيوبات الليثيوم وتنتالات الليثيوم<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>متباينة الخواص، بمعامل انكسار ثابت قرب 1550 nm. يدل الحرف على اتجاه المحور البصري للبلورة في إحداثيات المحاكاة.</p>
+<table>
+<thead>
+<tr>
+<th>الأسماء</th>
+<th>n العادي</th>
+<th>n غير العادي</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LN_x</code>, <code>LN_y</code>, <code>LN_z</code></td>
+<td>2.211</td>
+<td>2.138</td>
+</tr>
+<tr>
+<td><code>LT_x</code>, <code>LT_y</code>, <code>LT_z</code></td>
+<td>2.119</td>
+<td>2.123</td>
+</tr>
+</tbody>
+</table>
+<p>عند تحديد <code>length_unit</code>، يُؤخذ كلا المعاملين عند <code>wl</code> من <code>LN_Zelmon</code> و<code>LT_Bond</code>.</p>
+<p>مثلًا، لغشاء مقطوع على المحور X (X-cut) يسري فيه الضوء على امتداد x ويقع المحور البصري في المستوي عرضيًّا على الدليل الموجي، استخدم <code>LN_y</code>. وللقطع على المحور Z (Z-cut): <code>LN_z</code>.</p>
+<h2 id="_5">العوازل المُشتِّتة<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>تُسمّى بالصيغة <code>&lt;material&gt;_&lt;author&gt;</code>. قيمة n عند 1550 nm، وتُترك فارغة خارج نطاق المطابقة؛ ويُصدر <code>setup</code> تحذيرًا إذا وقعت <code>wl</code> خارجه. للبلورات مُدخلات منفصلة للمحور العادي (<code>_o</code>) والمحور غير العادي (<code>_e</code>)، وكلٌّ منها مادة متماثلة الخواص: اختر المُدخل الموافق لاتجاه المجال الكهربائي الرئيسي.</p>
+<table>
+<thead>
+<tr>
+<th>الاسم</th>
+<th>نطاق المطابقة [µm]</th>
+<th>n عند 1550 nm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Si_Li</code></td>
+<td>1.2 إلى 2.5</td>
+<td>3.4752</td>
+</tr>
+<tr>
+<td><code>Si_Salzberg1</code></td>
+<td>1.36 إلى 2.5</td>
+<td>3.4777</td>
+</tr>
+<tr>
+<td><code>Si_Salzberg</code></td>
+<td>1.36 إلى 11</td>
+<td>3.4777</td>
+</tr>
+<tr>
+<td><code>SiO2_Malitson</code></td>
+<td>0.21 إلى 6.7</td>
+<td>1.4440</td>
+</tr>
+<tr>
+<td><code>Si3N4_Luke</code></td>
+<td>0.31 إلى 5.5</td>
+<td>1.9963</td>
+</tr>
+<tr>
+<td><code>Si3N4_Philipp</code></td>
+<td>0.207 إلى 1.24</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ge_Barnes</code></td>
+<td>2.5 إلى 12</td>
+<td></td>
+</tr>
+<tr>
+<td><code>GaAs_Skauli</code></td>
+<td>0.97 إلى 17</td>
+<td>3.3702</td>
+</tr>
+<tr>
+<td><code>InP_Pettit</code></td>
+<td>0.95 إلى 10</td>
+<td>3.1649</td>
+</tr>
+<tr>
+<td><code>AlAs_Fern</code></td>
+<td>0.56 إلى 2.2</td>
+<td>2.8924</td>
+</tr>
+<tr>
+<td><code>TiO2_Sarkar</code></td>
+<td>0.4 إلى 0.7</td>
+<td></td>
+</tr>
+<tr>
+<td><code>SiO2_Horiba</code></td>
+<td>0.25 إلى 1.77</td>
+<td>1.4577 + 0.00022i</td>
+</tr>
+<tr>
+<td><code>SiN_Horiba</code></td>
+<td>0.21 إلى 2.07</td>
+<td>1.8985 + 0.0026i</td>
+</tr>
+<tr>
+<td><code>Si3N4_Horiba</code></td>
+<td>0.23 إلى 0.83</td>
+<td></td>
+</tr>
+<tr>
+<td><code>aSi_Horiba</code></td>
+<td>0.21 إلى 0.83</td>
+<td></td>
+</tr>
+<tr>
+<td><code>aSiH_Horiba</code></td>
+<td>0.21 إلى 0.83</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ITO_Horiba</code></td>
+<td>0.21 إلى 0.83</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Al2O3_Horiba</code></td>
+<td>0.21 إلى 2.07</td>
+<td>1.5895</td>
+</tr>
+<tr>
+<td><code>AlN_Horiba</code></td>
+<td>0.26 إلى 1.65</td>
+<td>2.0815</td>
+</tr>
+<tr>
+<td><code>LN_Zelmon_o</code></td>
+<td>0.4 إلى 5</td>
+<td>2.2111</td>
+</tr>
+<tr>
+<td><code>LN_Zelmon_e</code></td>
+<td>0.4 إلى 5</td>
+<td>2.1376</td>
+</tr>
+<tr>
+<td><code>LT_Bond_o</code></td>
+<td>0.45 إلى 4</td>
+<td>2.1190</td>
+</tr>
+<tr>
+<td><code>LT_Bond_e</code></td>
+<td>0.45 إلى 4</td>
+<td>2.1231</td>
+</tr>
+<tr>
+<td><code>AlN_Pastrnak_o</code></td>
+<td>0.22 إلى 5</td>
+<td>2.1199</td>
+</tr>
+<tr>
+<td><code>AlN_Pastrnak_e</code></td>
+<td>0.22 إلى 5</td>
+<td>2.1602</td>
+</tr>
+<tr>
+<td><code>Al2O3_Malitson_o</code></td>
+<td>0.2 إلى 5</td>
+<td>1.7462</td>
+</tr>
+<tr>
+<td><code>Al2O3_Malitson_e</code></td>
+<td>0.2 إلى 5</td>
+<td>1.7384</td>
+</tr>
+<tr>
+<td><code>GaN_Barker_o</code></td>
+<td>0.35 إلى 10</td>
+<td>2.3169</td>
+</tr>
+<tr>
+<td><code>GaN_Barker_e</code></td>
+<td>0.35 إلى 10</td>
+<td>2.3054</td>
+</tr>
+<tr>
+<td><code>SiC_Wang_o</code></td>
+<td>0.405 إلى 2.33</td>
+<td>2.5643</td>
+</tr>
+<tr>
+<td><code>SiC_Wang_e</code></td>
+<td>0.405 إلى 2.33</td>
+<td>2.6087</td>
+</tr>
+<tr>
+<td><code>TiO2_Devore_o</code></td>
+<td>0.43 إلى 1.53</td>
+<td></td>
+</tr>
+<tr>
+<td><code>TiO2_Devore_e</code></td>
+<td>0.43 إلى 1.53</td>
+<td></td>
+</tr>
+<tr>
+<td><code>MgF2_Dodge_o</code></td>
+<td>0.2 إلى 7</td>
+<td>1.3705</td>
+</tr>
+<tr>
+<td><code>MgF2_Dodge_e</code></td>
+<td>0.2 إلى 7</td>
+<td>1.3819</td>
+</tr>
+<tr>
+<td><code>Ge_Burnett</code></td>
+<td>2 إلى 14</td>
+<td></td>
+</tr>
+<tr>
+<td><code>CaF2_Malitson</code></td>
+<td>0.23 إلى 9.7</td>
+<td>1.4260</td>
+</tr>
+<tr>
+<td><code>diamond_Peter</code></td>
+<td>0.226 إلى 0.76</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ZnSe_Connolly</code></td>
+<td>0.54 إلى 18.2</td>
+<td>2.4556</td>
+</tr>
+<tr>
+<td><code>As2S3_Rodney</code></td>
+<td>0.57 إلى 11.8</td>
+<td>2.4373</td>
+</tr>
+<tr>
+<td><code>TiO2_Siefke</code></td>
+<td>0.45 إلى 2</td>
+<td>2.2820</td>
+</tr>
+<tr>
+<td><code>Ta2O5_Bright</code></td>
+<td>0.5 إلى 2</td>
+<td>2.0597</td>
+</tr>
+<tr>
+<td><code>HfO2_AlKuhaili</code></td>
+<td>0.25 إلى 2</td>
+<td>1.8770</td>
+</tr>
+<tr>
+<td><code>SU8_Microchem</code></td>
+<td>0.32 إلى 0.8</td>
+<td></td>
+</tr>
+<tr>
+<td><code>PMMA_Beadie</code></td>
+<td>0.42 إلى 1.62</td>
+<td>1.4814</td>
+</tr>
+<tr>
+<td><code>PS_Sultanova</code></td>
+<td>0.437 إلى 1.05</td>
+<td></td>
+</tr>
+<tr>
+<td><code>PC_Sultanova</code></td>
+<td>0.437 إلى 1.05</td>
+<td></td>
+</tr>
+<tr>
+<td><code>H2O_Kedenburg</code></td>
+<td>0.5 إلى 1.6</td>
+<td>1.3154</td>
+</tr>
+<tr>
+<td><code>Si_dispersive</code></td>
+<td>1.2 إلى 2.5</td>
+<td>3.4752</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>Si_dispersive</code> هو نفسه <code>Si_Li</code>، وهو مطابقة أحادية القطب لجدول Li عند 293 K، بدقة 0.001 في n. ويغطي النطاقات من O إلى C.</li>
+<li><code>Si_Salzberg1</code> نسخة أحادية القطب من <code>Si_Salzberg</code> أسرع في التنفيذ.</li>
+<li>تعتمد معاملات انكسار الأغشية الرقيقة على طريقة الترسيب. استخدم معامل الانكسار الخاص بمصنع الرقائق لديك أو المُقاس فعليًا إن توفّر.</li>
+<li>تُهمل <code>TiO2_Siefke</code> و<code>Ta2O5_Bright</code> و<code>H2O_Kedenburg</code> الامتصاص الضئيل الوارد في المصدر.</li>
+<li>هذه مطابقات لجداول المصادر أو صيغها وليست نسخًا مطابقة لها: أكاسيد الأغشية الرقيقة ضمن نحو 0.01 في n، و<code>LT_Bond</code> و<code>SiC_Wang</code> و<code>SU8_Microchem</code> و<code>PMMA_Beadie</code> ضمن 0.001.</li>
+</ul>
+<h2 id="_6">المعادن البصرية<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>مطابقات Lorentz-Drude، بقيمة n + ik عند 1550 nm. تتطلب شبكة دقيقة بالقرب من السطح: اضبط <code>material_dx</code> في <code>setup</code>.</p>
+<table>
+<thead>
+<tr>
+<th>الاسم</th>
+<th>نطاق المطابقة [µm]</th>
+<th>n</th>
+<th>k</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ag_Rakic</code></td>
+<td>0.248 إلى 12.4</td>
+<td>0.40</td>
+<td>10.17</td>
+</tr>
+<tr>
+<td><code>Au_Rakic</code></td>
+<td>0.248 إلى 6.2</td>
+<td>0.57</td>
+<td>9.66</td>
+</tr>
+<tr>
+<td><code>Cu_Rakic</code></td>
+<td>0.207 إلى 12.4</td>
+<td>0.47</td>
+<td>10.45</td>
+</tr>
+<tr>
+<td><code>Al_Rakic</code></td>
+<td>0.207 إلى 12.4</td>
+<td>1.54</td>
+<td>15.33</td>
+</tr>
+<tr>
+<td><code>Cr_Rakic</code></td>
+<td>0.207 إلى 12.4</td>
+<td>4.27</td>
+<td>4.93</td>
+</tr>
+<tr>
+<td><code>Ni_Rakic</code></td>
+<td>0.207 إلى 12.4</td>
+<td>3.44</td>
+<td>6.75</td>
+</tr>
+<tr>
+<td><code>Pd_Rakic</code></td>
+<td>0.207 إلى 12.4</td>
+<td>3.17</td>
+<td>8.23</td>
+</tr>
+<tr>
+<td><code>Pt_Rakic</code></td>
+<td>0.207 إلى 12.4</td>
+<td>5.35</td>
+<td>7.05</td>
+</tr>
+<tr>
+<td><code>Ti_Rakic</code></td>
+<td>0.207 إلى 12.4</td>
+<td>3.82</td>
+<td>4.42</td>
+</tr>
+<tr>
+<td><code>W_Rakic</code></td>
+<td>0.207 إلى 12.4</td>
+<td>2.37</td>
+<td>4.82</td>
+</tr>
+<tr>
+<td><code>Be_Rakic</code></td>
+<td>0.207 إلى 12.4</td>
+<td>2.79</td>
+<td>5.76</td>
+</tr>
+<tr>
+<td><code>TiN_Beliaev</code></td>
+<td>0.4 إلى 2.5</td>
+<td>2.27</td>
+<td>8.05</td>
+</tr>
+</tbody>
+</table>
+<p><code>TiN_Beliaev</code> غشاء مُرسَّب بالرشّ المهبطي، شائع الاستخدام في السخانات.</p>
+<h2 id="rf">ركائز الترددات الراديوية (RF)<a class="headerlink" href="#rf" title="Permanent link">&para;</a></h2>
+<p>عديمة الفقد، عند نحو 10 GHz. لإدخال الفقد، عرّف مادتك الخاصة باستخدام <code>sigma</code>: ‏2π ε tanδ بوحدات نسبية.</p>
+<table>
+<thead>
+<tr>
+<th>الاسم</th>
+<th>ε</th>
+<th>κ [W/m/K]</th>
+<th>المادة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FR4</code></td>
+<td>4.3</td>
+<td>0.3</td>
+<td>إيبوكسي زجاجي</td>
+</tr>
+<tr>
+<td><code>RO4003C</code></td>
+<td>3.55</td>
+<td>0.71</td>
+<td>رقائق Rogers</td>
+</tr>
+<tr>
+<td><code>RO4350B</code></td>
+<td>3.66</td>
+<td>0.69</td>
+<td>رقائق Rogers</td>
+</tr>
+<tr>
+<td><code>RT5880</code></td>
+<td>2.2</td>
+<td>0.2</td>
+<td>رقائق Rogers Duroid</td>
+</tr>
+<tr>
+<td><code>PTFE</code></td>
+<td>2.1</td>
+<td>0.25</td>
+<td>تفلون</td>
+</tr>
+<tr>
+<td><code>alumina</code></td>
+<td>9.8</td>
+<td>30</td>
+<td>سيراميك</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rf_1">معادن الترددات الراديوية (RF)<a class="headerlink" href="#rf_1" title="Permanent link">&para;</a></h2>
+<p>معادن ذات فقد مع تأثير القشرة، مثل <a href="../guide/#material-properties"><code>lumi.metal</code></a>. تُستخدم في FDTD ثلاثي الأبعاد، وفي عمليات التشغيل الأمامية فقط؛ أما أنماط المنافذ فتراها موصلًا مثاليًا.</p>
+<table>
+<thead>
+<tr>
+<th>الاسم</th>
+<th>الموصلية [S/m]</th>
+<th>κ [W/m/K]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ag_RF</code></td>
+<td>6.3e+07</td>
+<td>429</td>
+</tr>
+<tr>
+<td><code>Cu_RF</code></td>
+<td>5.8e+07</td>
+<td>401</td>
+</tr>
+<tr>
+<td><code>Au_RF</code></td>
+<td>4.1e+07</td>
+<td>317</td>
+</tr>
+<tr>
+<td><code>Al_RF</code></td>
+<td>3.77e+07</td>
+<td>237</td>
+</tr>
+<tr>
+<td><code>W_RF</code></td>
+<td>1.79e+07</td>
+<td>173</td>
+</tr>
+</tbody>
+</table>
+<p><code>PEC</code> هو الموصل المثالي.</p>
+<h2 id="_7">البيانات الحرارية وبيانات الشحنة<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<ul>
+<li>تنطبق قيم κ وdn/dT أيضًا على المدخلات المشتتة للمادة نفسها. قيم κ هي قيم المادة الكتلية؛ وقد تكون أقل بكثير في الأغشية الرقيقة، لا سيما <code>AlN</code> و<code>Al2O3</code>.</li>
+<li>بالنسبة إلى <a href="../pn_phase_shifter/"><code>CHARGE</code></a>: يُعامل <code>Si</code> كشبه موصل (حركية معتمدة على التطعيم، وإعادة اتحاد، وتغير معامل الانكسار والفقد بفعل الحاملات الحرة عند 1550 nm). السماحيات الساكنة: <code>SiO2</code> ‏3.9، و<code>SiN</code> ‏7.5، و<code>Al2O3</code> ‏9.3، و<code>AlN</code> ‏8.5، و<code>HfO2</code> ‏20. أما المواد الأخرى فتُستخدم سماحيتها الضوئية.</li>
+</ul>
+<h2 id="_8">المصادر<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ملاءمات <code>Si</code> و<code>GaAs</code> و<code>InP</code> و<code>AlAs</code> و<code>Ge_Barnes</code> و<code>Si3N4</code> و<code>SiO2</code> و<code>TiO2_Sarkar</code> و<code>Horiba</code> و<code>Rakic</code>: <a href="https://github.com/NanoComp/meep/blob/master/python/materials.py">مكتبة مواد Meep</a>.</li>
+<li>الملاءمات الأخرى: <a href="https://refractiveindex.info">refractiveindex.info</a>، حسب اسم المؤلف.</li>
+<li>القيم الحرارية والساكنة وقيم الترددات الراديوية: أرقام نموذجية من الكتيبات المرجعية. تحقق منها مقابل ورقة البيانات الخاصة بك عند إعداد التصاميم النهائية.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  عد إلى الأعلى
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="هامش سفلي" >
+        
+          
+          <a href="../guide/" class="md-footer__link md-footer__link--prev" aria-label="السابقة: دليل الاستخدام">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                السابقة
+              </span>
+              <div class="md-ellipsis">
+                دليل الاستخدام
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../api/" class="md-footer__link md-footer__link--next" aria-label="التالية: مرجع API">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                التالية
+              </span>
+              <div class="md-ellipsis">
+                مرجع API
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"تم النسخ الى الحافظة","clipboard.copy":"نسخ إلى الحافظة","clipboard.error":"Could not copy to clipboard","search.result.more.one":"أكثر من 1 في هذه الصفحة","search.result.more.other":"أكثر من # في هذه الصفحة","search.result.none":"لا توجد نتائج","search.result.one":"نتائج البحث مستند واحد","search.result.other":"نتائج البحث # مستندات","search.result.placeholder":"اكتب لبدء البحث","search.result.term.missing":"مفقود","select.version":"إختر الإصدار"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+        <script src="../javascripts/lang.js"></script>
+      
+    
+  </body>
+</html>

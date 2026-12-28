@@ -1,0 +1,2494 @@
+
+
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.luminescentai.com/ja/materials/">
+      
+      
+      
+      
+        <link rel="prev" href="../guide/">
+      
+      
+        <link rel="next" href="../api/">
+      
+      
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/?hl=en" hreflang="en">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/de/?hl=de" hreflang="de">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/es/?hl=es" hreflang="es">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/fr/?hl=fr" hreflang="fr">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/it/?hl=it" hreflang="it">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/pt/?hl=pt" hreflang="pt">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/tr/?hl=tr" hreflang="tr">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ru/?hl=ru" hreflang="ru">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ar/?hl=ar" hreflang="ar">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/hi/?hl=hi" hreflang="hi">
+        
+          <link rel="alternate" href="https://zh.luminescentai.com/docs/?hl=zh" hreflang="zh">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ja/?hl=ja" hreflang="ja">
+        
+          <link rel="alternate" href="https://docs.luminescentai.com/ko/?hl=ko" hreflang="ko">
+        
+      
+      
+      <link rel="icon" href="../logo.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>材料 - Lumi FDTD</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        コンテンツにスキップ
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="./.." title="Lumi FDTD" class="md-header__button md-logo" aria-label="Lumi FDTD" data-md-component="logo">
+      
+  <img src="../logo.png" alt="Lumi FDTD">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">ナビゲーション</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Lumi FDTD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              材料
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="言語切り替え">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/?hl=en" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/de/?hl=de" hreflang="de" class="md-select__link">
+              Deutsch
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/es/?hl=es" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/fr/?hl=fr" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/it/?hl=it" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/pt/?hl=pt" hreflang="pt" class="md-select__link">
+              Português
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/tr/?hl=tr" hreflang="tr" class="md-select__link">
+              Türkçe
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ru/?hl=ru" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ar/?hl=ar" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/hi/?hl=hi" hreflang="hi" class="md-select__link">
+              हिन्दी
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://zh.luminescentai.com/docs/?hl=zh" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ja/?hl=ja" hreflang="ja" class="md-select__link">
+              日本語
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://docs.luminescentai.com/ko/?hl=ko" hreflang="ko" class="md-select__link">
+              한국어
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">検索</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="検索">
+  <button type="button" class="md-search__button">
+    検索
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/paulxshen/luminescent" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Lumi FDTD" class="md-nav__button md-logo" aria-label="Lumi FDTD" data-md-component="logo">
+      
+  <img src="../logo.png" alt="Lumi FDTD">
+
+    </a>
+    Lumi FDTD
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/paulxshen/luminescent" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ホーム
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  インストール
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  使用ガイド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  材料
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  材料
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        どれを使うべきか
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        定屈折率
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ニオブ酸リチウムとタンタル酸リチウム
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        分散性誘電体
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        光学金属
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RF 基板
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rf_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RF 金属
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        熱および電荷データ
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        出典
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API リファレンス
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FDTDシミュレーション
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  FDTDシミュレーション
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  シリコンフォトニクス
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  シリコンフォトニクス
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  導波路曲げ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  均一グレーティングカプラ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  リング共振器
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../directional_coupler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  方向性結合器
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2×2 MMI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mode_converter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  モード変換器
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  メタサーフェス
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  メタサーフェス
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FSS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  メタサーフェス：マイクロ波周波数選択表面（FSS）
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metalens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  メタサーフェス：メタレンズ単位セルライブラリ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RF回路
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  RF回路
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../WR90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RF導波管：WR-90方形導波管
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stub_filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RFマイクロストリップ：1/4波長スタブフィルタ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quarter_wave_transformer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RFマイクロストリップ：1/4波長変成器
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../branch_line_coupler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RF マイクロストリップ：ブランチライン結合器
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wilkinson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RFマイクロストリップ：ウィルキンソン電力分配器
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FDTD逆設計
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  FDTD逆設計
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GC_invd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  逆設計グレーティングカプラ：正方形設計領域
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  熱解析
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  熱解析
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../heater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  熱光学位相シフタ：ヒーター温度
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  電荷輸送
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  電荷輸送
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pn_phase_shifter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  キャリア空乏型位相シフタ：CHARGE + MODE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ベンチマークレポート
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        どれを使うべきか
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        定屈折率
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ニオブ酸リチウムとタンタル酸リチウム
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        分散性誘電体
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        光学金属
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RF 基板
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rf_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RF 金属
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        熱および電荷データ
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        出典
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="_1">材料<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p><code>lumi.MATERIALS</code> は既製の材料をまとめた dict です。これを <code>gf_mesh</code> と <code>setup</code> に渡し、<code>LayerStack</code> 内や <code>background</code> として材料を名前で参照します。独自のエントリを追加したり、既存のエントリを上書きしたりできます：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">materials</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">lumi</span><span class="o">.</span><span class="n">MATERIALS</span><span class="p">,</span> <span class="s2">"core"</span><span class="p">:</span> <span class="n">lumi</span><span class="o">.</span><span class="n">material</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mf">2.1</span><span class="p">)}</span>
+</code></pre></div>
+<p>独自の材料（損失、異方性、分散、非線形性、熱モデルおよび電荷モデル）を定義するには、<a href="../guide/#material-properties">材料特性</a> と <a href="../api/#material"><code>material</code></a> を参照してください。</p>
+<h2 id="_2">どれを使うべきか<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>一般的なフォトニクス：</strong> <code>Si</code>、<code>SiO2</code> などの単純な名前。屈折率は一定で、高速かつシンプルです。<code>setup</code> で <code>length_unit</code> を指定した場合は中心波長 <code>wl</code> における屈折率、指定しない場合は 1550 nm 付近の屈折率になります。</li>
+<li><strong>広帯域、リング共振器、群屈折率、FSR：</strong> <code>Si_Li</code>、<code>SiO2_Malitson</code> などの名前付き分散フィット。</li>
+<li><strong>光学領域の金属：</strong> <code>Au_Rakic</code> などの Lorentz-Drude フィット。</li>
+<li><strong>RF 領域の金属：</strong> 損失が問題にならない場合は <code>lumi.PEC()</code>、そうでなければ <code>Cu_RF</code> など。</li>
+</ul>
+<p>分散フィットと RF 金属を使うには、<code>setup</code> で <code>length_unit</code> を指定する必要があります（例：µm の場合は 1e-6）。</p>
+<p>透明な分散性誘電体は、定屈折率の材料と同様にサブピクセル平滑化され、直線的な壁面では中心波長において厳密になります。帯域よりはるかに高い位置にある共振のうち、時間ステップを 15% 以上遅くするものは、中心波長で整合させた定屈折率に統合され、ログに <code>folded</code> と表示されます。その場合、それらの共振による群屈折率への寄与は失われます（例：シリコンでは 5%）。<code>Si_dispersive</code> は、1310 nm および 1550 nm において <code>nres</code> 6 による分散を保持します。逆設計とボックス <code>MODE</code> では常に統合されます。</p>
+<h2 id="_3">定屈折率<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>1550 nm 付近の値で、<code>length_unit</code> を指定しない場合、または分散フィットの範囲外で使用されます。それ以外の場合、<code>setup</code> は記載されたフィットから <code>wl</code> における屈折率を取得します。フィットが記載されていない場合は常にこの値が使われます。κ：熱伝導率（<code>THERMAL</code> 用）。dn/dT：<code>THERMAL</code> の後の <code>MODE</code> 用。空欄：ライブラリに未収録。</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>n</th>
+<th>κ [W/m/K]</th>
+<th>dn/dT [10⁻⁵/K]</th>
+<th>フィット</th>
+<th>材料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>air</code></td>
+<td>1</td>
+<td>0.026</td>
+<td></td>
+<td></td>
+<td><code>vacuum</code>、<code>background</code> も同じ</td>
+</tr>
+<tr>
+<td><code>Si</code></td>
+<td>3.476</td>
+<td>148</td>
+<td>18.6</td>
+<td><code>Si_Li</code></td>
+<td>シリコン</td>
+</tr>
+<tr>
+<td><code>cSi</code></td>
+<td>3.476</td>
+<td>148</td>
+<td>18.6</td>
+<td><code>Si_Li</code></td>
+<td>結晶シリコン、<code>Si</code> と同じ</td>
+</tr>
+<tr>
+<td><code>SiO2</code></td>
+<td>1.444</td>
+<td>1.4</td>
+<td>0.95</td>
+<td><code>SiO2_Malitson</code></td>
+<td>シリカ</td>
+</tr>
+<tr>
+<td><code>SiN</code></td>
+<td>2</td>
+<td>30</td>
+<td>2.45</td>
+<td><code>Si3N4_Luke</code></td>
+<td>窒化シリコン</td>
+</tr>
+<tr>
+<td><code>Ge</code></td>
+<td>4</td>
+<td>60</td>
+<td></td>
+<td><code>Ge_Burnett</code></td>
+<td>ゲルマニウム</td>
+</tr>
+<tr>
+<td><code>aSi</code></td>
+<td>3.48</td>
+<td>1.8</td>
+<td>23</td>
+<td></td>
+<td>アモルファスシリコン</td>
+</tr>
+<tr>
+<td><code>GaAs</code></td>
+<td>3.37</td>
+<td>46</td>
+<td>23.5</td>
+<td><code>GaAs_Skauli</code></td>
+<td>ガリウムヒ素</td>
+</tr>
+<tr>
+<td><code>InP</code></td>
+<td>3.165</td>
+<td>68</td>
+<td>20</td>
+<td><code>InP_Pettit</code></td>
+<td>インジウムリン</td>
+</tr>
+<tr>
+<td><code>GaP</code></td>
+<td>3.054</td>
+<td>110</td>
+<td></td>
+<td></td>
+<td>ガリウムリン</td>
+</tr>
+<tr>
+<td><code>GaN</code></td>
+<td>2.317</td>
+<td>130</td>
+<td></td>
+<td><code>GaN_Barker_o</code></td>
+<td>窒化ガリウム、常光屈折率</td>
+</tr>
+<tr>
+<td><code>AlN</code></td>
+<td>2.12</td>
+<td>285</td>
+<td>2.32</td>
+<td><code>AlN_Pastrnak_o</code></td>
+<td>窒化アルミニウム、常光屈折率</td>
+</tr>
+<tr>
+<td><code>SiC</code></td>
+<td>2.564</td>
+<td>370</td>
+<td>4.2</td>
+<td><code>SiC_Wang_o</code></td>
+<td>4H 炭化シリコン、常光屈折率</td>
+</tr>
+<tr>
+<td><code>Al2O3</code></td>
+<td>1.746</td>
+<td>35</td>
+<td></td>
+<td><code>Al2O3_Malitson_o</code></td>
+<td>サファイア、常光屈折率。ALD アルミナはこれより低く約 1.63</td>
+</tr>
+<tr>
+<td><code>TiO2</code></td>
+<td>2.28</td>
+<td>8.4</td>
+<td></td>
+<td><code>TiO2_Siefke</code></td>
+<td>チタニア、アモルファス膜</td>
+</tr>
+<tr>
+<td><code>Ta2O5</code></td>
+<td>2.06</td>
+<td></td>
+<td></td>
+<td><code>Ta2O5_Bright</code></td>
+<td>酸化タンタル膜</td>
+</tr>
+<tr>
+<td><code>HfO2</code></td>
+<td>1.88</td>
+<td>1.1</td>
+<td></td>
+<td><code>HfO2_AlKuhaili</code></td>
+<td>酸化ハフニウム膜</td>
+</tr>
+<tr>
+<td><code>diamond</code></td>
+<td>2.39</td>
+<td>2200</td>
+<td></td>
+<td><code>diamond_Peter</code></td>
+<td>ダイヤモンド</td>
+</tr>
+<tr>
+<td><code>As2S3</code></td>
+<td>2.437</td>
+<td>0.17</td>
+<td></td>
+<td><code>As2S3_Rodney</code></td>
+<td>カルコゲナイドガラス</td>
+</tr>
+<tr>
+<td><code>BK7</code></td>
+<td>1.501</td>
+<td>1.1</td>
+<td></td>
+<td></td>
+<td>ホウケイ酸ガラス</td>
+</tr>
+<tr>
+<td><code>SU8</code></td>
+<td>1.57</td>
+<td>0.3</td>
+<td></td>
+<td><code>SU8_Microchem</code></td>
+<td>エポキシレジスト</td>
+</tr>
+<tr>
+<td><code>PMMA</code></td>
+<td>1.481</td>
+<td>0.19</td>
+<td>-11</td>
+<td><code>PMMA_Beadie</code></td>
+<td>アクリル、電子線レジスト</td>
+</tr>
+<tr>
+<td><code>BCB</code></td>
+<td>1.54</td>
+<td>0.29</td>
+<td></td>
+<td></td>
+<td>ベンゾシクロブテン、接合用ポリマー</td>
+</tr>
+<tr>
+<td><code>PDMS</code></td>
+<td>1.38</td>
+<td>0.15</td>
+<td></td>
+<td></td>
+<td>シリコーン</td>
+</tr>
+<tr>
+<td><code>H2O</code></td>
+<td>1.315</td>
+<td>0.6</td>
+<td></td>
+<td><code>H2O_Kedenburg</code></td>
+<td>水</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">ニオブ酸リチウムとタンタル酸リチウム<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>異方性材料で、1550 nm 付近の定屈折率です。末尾の文字は、シミュレーション座標系における結晶の光学軸の方向を表します。</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>常光屈折率 n</th>
+<th>異常光屈折率 n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LN_x</code>, <code>LN_y</code>, <code>LN_z</code></td>
+<td>2.211</td>
+<td>2.138</td>
+</tr>
+<tr>
+<td><code>LT_x</code>, <code>LT_y</code>, <code>LT_z</code></td>
+<td>2.119</td>
+<td>2.123</td>
+</tr>
+</tbody>
+</table>
+<p><code>length_unit</code> を指定した場合、両方の屈折率は <code>LN_Zelmon</code> および <code>LT_Bond</code> から <code>wl</code> における値が取得されます。</p>
+<p>例えば、X カット薄膜で光が x 方向に伝搬し、光学軸が面内で導波路を横切る方向にある場合は <code>LN_y</code> を使用します。Z カットの場合は <code>LN_z</code> です。</p>
+<h2 id="_5">分散性誘電体<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>名前は <code>&lt;material&gt;_&lt;author&gt;</code> の形式です。n は 1550 nm での値で、フィット範囲外の場合は空欄です。<code>wl</code> がフィット範囲外の場合、<code>setup</code> は警告を出します。結晶には常光（<code>_o</code>）と異常光（<code>_e</code>）の別々のエントリがあり、それぞれが等方性材料です。主電界の方向に対応するものを選んでください。</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>フィット範囲 [µm]</th>
+<th>1550 nm での n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Si_Li</code></td>
+<td>1.2 ～ 2.5</td>
+<td>3.4752</td>
+</tr>
+<tr>
+<td><code>Si_Salzberg1</code></td>
+<td>1.36 ～ 2.5</td>
+<td>3.4777</td>
+</tr>
+<tr>
+<td><code>Si_Salzberg</code></td>
+<td>1.36 ～ 11</td>
+<td>3.4777</td>
+</tr>
+<tr>
+<td><code>SiO2_Malitson</code></td>
+<td>0.21 ～ 6.7</td>
+<td>1.4440</td>
+</tr>
+<tr>
+<td><code>Si3N4_Luke</code></td>
+<td>0.31 ～ 5.5</td>
+<td>1.9963</td>
+</tr>
+<tr>
+<td><code>Si3N4_Philipp</code></td>
+<td>0.207 ～ 1.24</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Ge_Barnes</code></td>
+<td>2.5 ～ 12</td>
+<td></td>
+</tr>
+<tr>
+<td><code>GaAs_Skauli</code></td>
+<td>0.97 ～ 17</td>
+<td>3.3702</td>
+</tr>
+<tr>
+<td><code>InP_Pettit</code></td>
+<td>0.95 ～ 10</td>
+<td>3.1649</td>
+</tr>
+<tr>
+<td><code>AlAs_Fern</code></td>
+<td>0.56 ～ 2.2</td>
+<td>2.8924</td>
+</tr>
+<tr>
+<td><code>TiO2_Sarkar</code></td>
+<td>0.4 ～ 0.7</td>
+<td></td>
+</tr>
+<tr>
+<td><code>SiO2_Horiba</code></td>
+<td>0.25 ～ 1.77</td>
+<td>1.4577 + 0.00022i</td>
+</tr>
+<tr>
+<td><code>SiN_Horiba</code></td>
+<td>0.21 ～ 2.07</td>
+<td>1.8985 + 0.0026i</td>
+</tr>
+<tr>
+<td><code>Si3N4_Horiba</code></td>
+<td>0.23 ～ 0.83</td>
+<td></td>
+</tr>
+<tr>
+<td><code>aSi_Horiba</code></td>
+<td>0.21 ～ 0.83</td>
+<td></td>
+</tr>
+<tr>
+<td><code>aSiH_Horiba</code></td>
+<td>0.21 ～ 0.83</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ITO_Horiba</code></td>
+<td>0.21 ～ 0.83</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Al2O3_Horiba</code></td>
+<td>0.21 ～ 2.07</td>
+<td>1.5895</td>
+</tr>
+<tr>
+<td><code>AlN_Horiba</code></td>
+<td>0.26 ～ 1.65</td>
+<td>2.0815</td>
+</tr>
+<tr>
+<td><code>LN_Zelmon_o</code></td>
+<td>0.4 ～ 5</td>
+<td>2.2111</td>
+</tr>
+<tr>
+<td><code>LN_Zelmon_e</code></td>
+<td>0.4 ～ 5</td>
+<td>2.1376</td>
+</tr>
+<tr>
+<td><code>LT_Bond_o</code></td>
+<td>0.45 ～ 4</td>
+<td>2.1190</td>
+</tr>
+<tr>
+<td><code>LT_Bond_e</code></td>
+<td>0.45 ～ 4</td>
+<td>2.1231</td>
+</tr>
+<tr>
+<td><code>AlN_Pastrnak_o</code></td>
+<td>0.22 ～ 5</td>
+<td>2.1199</td>
+</tr>
+<tr>
+<td><code>AlN_Pastrnak_e</code></td>
+<td>0.22 ～ 5</td>
+<td>2.1602</td>
+</tr>
+<tr>
+<td><code>Al2O3_Malitson_o</code></td>
+<td>0.2 ～ 5</td>
+<td>1.7462</td>
+</tr>
+<tr>
+<td><code>Al2O3_Malitson_e</code></td>
+<td>0.2 ～ 5</td>
+<td>1.7384</td>
+</tr>
+<tr>
+<td><code>GaN_Barker_o</code></td>
+<td>0.35 ～ 10</td>
+<td>2.3169</td>
+</tr>
+<tr>
+<td><code>GaN_Barker_e</code></td>
+<td>0.35 ～ 10</td>
+<td>2.3054</td>
+</tr>
+<tr>
+<td><code>SiC_Wang_o</code></td>
+<td>0.405 ～ 2.33</td>
+<td>2.5643</td>
+</tr>
+<tr>
+<td><code>SiC_Wang_e</code></td>
+<td>0.405 ～ 2.33</td>
+<td>2.6087</td>
+</tr>
+<tr>
+<td><code>TiO2_Devore_o</code></td>
+<td>0.43 ～ 1.53</td>
+<td></td>
+</tr>
+<tr>
+<td><code>TiO2_Devore_e</code></td>
+<td>0.43 ～ 1.53</td>
+<td></td>
+</tr>
+<tr>
+<td><code>MgF2_Dodge_o</code></td>
+<td>0.2 ～ 7</td>
+<td>1.3705</td>
+</tr>
+<tr>
+<td><code>MgF2_Dodge_e</code></td>
+<td>0.2 ～ 7</td>
+<td>1.3819</td>
+</tr>
+<tr>
+<td><code>Ge_Burnett</code></td>
+<td>2 ～ 14</td>
+<td></td>
+</tr>
+<tr>
+<td><code>CaF2_Malitson</code></td>
+<td>0.23 ～ 9.7</td>
+<td>1.4260</td>
+</tr>
+<tr>
+<td><code>diamond_Peter</code></td>
+<td>0.226 ～ 0.76</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ZnSe_Connolly</code></td>
+<td>0.54 ～ 18.2</td>
+<td>2.4556</td>
+</tr>
+<tr>
+<td><code>As2S3_Rodney</code></td>
+<td>0.57 ～ 11.8</td>
+<td>2.4373</td>
+</tr>
+<tr>
+<td><code>TiO2_Siefke</code></td>
+<td>0.45 ～ 2</td>
+<td>2.2820</td>
+</tr>
+<tr>
+<td><code>Ta2O5_Bright</code></td>
+<td>0.5 ～ 2</td>
+<td>2.0597</td>
+</tr>
+<tr>
+<td><code>HfO2_AlKuhaili</code></td>
+<td>0.25 ～ 2</td>
+<td>1.8770</td>
+</tr>
+<tr>
+<td><code>SU8_Microchem</code></td>
+<td>0.32 ～ 0.8</td>
+<td></td>
+</tr>
+<tr>
+<td><code>PMMA_Beadie</code></td>
+<td>0.42 ～ 1.62</td>
+<td>1.4814</td>
+</tr>
+<tr>
+<td><code>PS_Sultanova</code></td>
+<td>0.437 ～ 1.05</td>
+<td></td>
+</tr>
+<tr>
+<td><code>PC_Sultanova</code></td>
+<td>0.437 ～ 1.05</td>
+<td></td>
+</tr>
+<tr>
+<td><code>H2O_Kedenburg</code></td>
+<td>0.5 ～ 1.6</td>
+<td>1.3154</td>
+</tr>
+<tr>
+<td><code>Si_dispersive</code></td>
+<td>1.2 ～ 2.5</td>
+<td>3.4752</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>Si_dispersive</code> は <code>Si_Li</code> と同じもので、Li による 293 K のデータ表に対する 1 極フィットであり、n の誤差は 0.001 以内です。O バンドから C バンドまでをカバーします。</li>
+<li><code>Si_Salzberg1</code> は <code>Si_Salzberg</code> の 1 極版で、より高速に動作します。</li>
+<li>薄膜の屈折率は成膜条件に依存します。ファウンドリ提供の屈折率や実測値がある場合はそれを使用してください。</li>
+<li><code>TiO2_Siefke</code>、<code>Ta2O5_Bright</code>、<code>H2O_Kedenburg</code> では、出典にあるわずかな吸収を省略しています。</li>
+<li>これらは出典のデータ表や式を厳密に再現したものではなく、フィットです。薄膜酸化物は n の誤差が約 0.01 以内、<code>LT_Bond</code>、<code>SiC_Wang</code>、<code>SU8_Microchem</code>、<code>PMMA_Beadie</code> は 0.001 以内です。</li>
+</ul>
+<h2 id="_6">光学金属<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>Lorentz-Drude フィットで、1550 nm での n + ik を示します。表面付近に細かいグリッドが必要なため、<code>setup</code> で <code>material_dx</code> を設定してください。</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>フィット範囲 [µm]</th>
+<th>n</th>
+<th>k</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ag_Rakic</code></td>
+<td>0.248 ～ 12.4</td>
+<td>0.40</td>
+<td>10.17</td>
+</tr>
+<tr>
+<td><code>Au_Rakic</code></td>
+<td>0.248 ～ 6.2</td>
+<td>0.57</td>
+<td>9.66</td>
+</tr>
+<tr>
+<td><code>Cu_Rakic</code></td>
+<td>0.207 ～ 12.4</td>
+<td>0.47</td>
+<td>10.45</td>
+</tr>
+<tr>
+<td><code>Al_Rakic</code></td>
+<td>0.207 ～ 12.4</td>
+<td>1.54</td>
+<td>15.33</td>
+</tr>
+<tr>
+<td><code>Cr_Rakic</code></td>
+<td>0.207 ～ 12.4</td>
+<td>4.27</td>
+<td>4.93</td>
+</tr>
+<tr>
+<td><code>Ni_Rakic</code></td>
+<td>0.207 ～ 12.4</td>
+<td>3.44</td>
+<td>6.75</td>
+</tr>
+<tr>
+<td><code>Pd_Rakic</code></td>
+<td>0.207 ～ 12.4</td>
+<td>3.17</td>
+<td>8.23</td>
+</tr>
+<tr>
+<td><code>Pt_Rakic</code></td>
+<td>0.207 ～ 12.4</td>
+<td>5.35</td>
+<td>7.05</td>
+</tr>
+<tr>
+<td><code>Ti_Rakic</code></td>
+<td>0.207 ～ 12.4</td>
+<td>3.82</td>
+<td>4.42</td>
+</tr>
+<tr>
+<td><code>W_Rakic</code></td>
+<td>0.207 ～ 12.4</td>
+<td>2.37</td>
+<td>4.82</td>
+</tr>
+<tr>
+<td><code>Be_Rakic</code></td>
+<td>0.207 ～ 12.4</td>
+<td>2.79</td>
+<td>5.76</td>
+</tr>
+<tr>
+<td><code>TiN_Beliaev</code></td>
+<td>0.4 ～ 2.5</td>
+<td>2.27</td>
+<td>8.05</td>
+</tr>
+</tbody>
+</table>
+<p><code>TiN_Beliaev</code> はスパッタ成膜された薄膜で、ヒーターによく用いられます。</p>
+<h2 id="rf">RF 基板<a class="headerlink" href="#rf" title="Permanent link">&para;</a></h2>
+<p>無損失で、10 GHz 付近の値です。損失を含める場合は、<code>sigma</code> を用いて独自に定義してください（相対単位で 2π ε tanδ）。</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>ε</th>
+<th>κ [W/m/K]</th>
+<th>材料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FR4</code></td>
+<td>4.3</td>
+<td>0.3</td>
+<td>ガラスエポキシ</td>
+</tr>
+<tr>
+<td><code>RO4003C</code></td>
+<td>3.55</td>
+<td>0.71</td>
+<td>Rogers 積層板</td>
+</tr>
+<tr>
+<td><code>RO4350B</code></td>
+<td>3.66</td>
+<td>0.69</td>
+<td>Rogers 積層板</td>
+</tr>
+<tr>
+<td><code>RT5880</code></td>
+<td>2.2</td>
+<td>0.2</td>
+<td>Rogers Duroid 積層板</td>
+</tr>
+<tr>
+<td><code>PTFE</code></td>
+<td>2.1</td>
+<td>0.25</td>
+<td>テフロン</td>
+</tr>
+<tr>
+<td><code>alumina</code></td>
+<td>9.8</td>
+<td>30</td>
+<td>セラミック</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rf_1">RF 金属<a class="headerlink" href="#rf_1" title="Permanent link">&para;</a></h2>
+<p>表皮効果を考慮した損失性金属で、<a href="../guide/#material-properties"><code>lumi.metal</code></a> として扱われます。3D FDTD の順方向計算のみに対応しており、ポートモードでは完全導体として扱われます。</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>導電率 [S/m]</th>
+<th>κ [W/m/K]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ag_RF</code></td>
+<td>6.3e+07</td>
+<td>429</td>
+</tr>
+<tr>
+<td><code>Cu_RF</code></td>
+<td>5.8e+07</td>
+<td>401</td>
+</tr>
+<tr>
+<td><code>Au_RF</code></td>
+<td>4.1e+07</td>
+<td>317</td>
+</tr>
+<tr>
+<td><code>Al_RF</code></td>
+<td>3.77e+07</td>
+<td>237</td>
+</tr>
+<tr>
+<td><code>W_RF</code></td>
+<td>1.79e+07</td>
+<td>173</td>
+</tr>
+</tbody>
+</table>
+<p><code>PEC</code> は完全導体です。</p>
+<h2 id="_7">熱および電荷データ<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<ul>
+<li>κ および dn/dT は、同じ材料の分散性エントリにも適用されます。κ の値はバルク値であり、薄膜でははるかに低くなる場合があります。特に <code>AlN</code> と <code>Al2O3</code> で顕著です。</li>
+<li><a href="../pn_phase_shifter/"><code>CHARGE</code></a> の場合：<code>Si</code> は半導体として扱われます（ドーピング依存移動度、再結合、1550 nm における自由キャリアによる屈折率変化および損失）。静的誘電率：<code>SiO2</code> 3.9、<code>SiN</code> 7.5、<code>Al2O3</code> 9.3、<code>AlN</code> 8.5、<code>HfO2</code> 20。その他の材料には光学誘電率が使用されます。</li>
+</ul>
+<h2 id="_8">出典<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>Si</code>、<code>GaAs</code>、<code>InP</code>、<code>AlAs</code>、<code>Ge_Barnes</code>、<code>Si3N4</code>、<code>SiO2</code>、<code>TiO2_Sarkar</code>、<code>Horiba</code> および <code>Rakic</code> のフィッティング：<a href="https://github.com/NanoComp/meep/blob/master/python/materials.py">Meep materials library</a>。</li>
+<li>その他のフィッティング：<a href="https://refractiveindex.info">refractiveindex.info</a>（著者名別）。</li>
+<li>熱、静的および RF の値：一般的なハンドブックの数値です。最終設計の際は、お使いのデータシートと照合してください。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../guide/" class="md-footer__link md-footer__link--prev" aria-label="前: 使用ガイド">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                使用ガイド
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../api/" class="md-footer__link md-footer__link--next" aria-label="次: API リファレンス">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                API リファレンス
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","clipboard.error":"Could not copy to clipboard","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+        <script src="../javascripts/lang.js"></script>
+      
+    
+  </body>
+</html>
