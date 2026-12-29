@@ -1,0 +1,16 @@
+Luminescent (Lumi FDTD)
+
+GPU-accelerated, fully differentiable FDTD for simulation and inverse design of photonics and RF.
+
+- Topology optimization with minimum feature size constraints
+- Bundled mode, thermal and charge transport solvers
+- Python frontend, with gdsfactory, .gds, .stl and .step geometry
+
+Install:
+
+    pip install -U "luminescent[gf,app]"
+
+Jobs run for free within size and runtime limits.
+
+Docs and examples: https://docs.luminescentai.com
+Contact: paul@luminescentai.com

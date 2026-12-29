@@ -1,0 +1,15 @@
+v {xschem version=3.4.6 file_version=1.2}
+G {}
+K {type=primitive
+format="X@name @pinlist @symname"
+template="name=cpl0"
+}
+V {}
+S {}
+E {}
+L 4 -40 0 -24 0 {}
+L 4 24 0 40 0 {}
+P 4 5 -24 -8 24 -2 24 2 -24 8 -24 -8 {fill=true}
+B 5 -42.5 -2.5 -37.5 2.5 {name=o1 dir=inout}
+B 5 37.5 -2.5 42.5 2.5 {name=o2 dir=inout}
+T {@name} -13 14 0 0 0.25 0.25 {}

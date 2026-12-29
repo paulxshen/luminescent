@@ -1,0 +1,15 @@
+v {xschem version=3.4.6 file_version=1.2}
+G {}
+K {type=primitive
+format="X@name @pinlist @symname length=@length"
+template="name=wg0 length=2000.0"
+}
+V {}
+S {}
+E {}
+L 4 -40 0 40 0 {}
+A 4 0 -12 12 0 360 {}
+B 5 -42.5 -2.5 -37.5 2.5 {name=o1 dir=inout}
+B 5 37.5 -2.5 42.5 2.5 {name=o2 dir=inout}
+T {@name} 0 8 0 0 0.25 0.25 {hcenter=true}
+T {@length um} 0 26 0 0 0.2 0.2 {hcenter=true}

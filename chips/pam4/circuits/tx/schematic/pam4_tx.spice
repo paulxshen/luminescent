@@ -1,0 +1,79 @@
+** sch_path: /home/weihu/moon/real/chips/pam4/circuits/tx/schematic/pam4_tx.sch
+**.subckt pam4_tx laser tx7 L7_h1 L7_h2 L7_g L7_s tx6 L6_h1 L6_h2 L6_g L6_s tx5 L5_h1 L5_h2 L5_g
+*+ L5_s tx4 L4_h1 L4_h2 L4_g L4_s tx3 L3_h1 L3_h2 L3_g L3_s tx2 L2_h1 L2_h2 L2_g L2_s tx1 L1_h1 L1_h2 L1_g
+*+ L1_s tx0 L0_h1 L0_h2 L0_g L0_s
+*.ipin laser
+*.opin tx7
+*.iopin L7_h1
+*.iopin L7_h2
+*.iopin L7_g
+*.iopin L7_s
+*.opin tx6
+*.iopin L6_h1
+*.iopin L6_h2
+*.iopin L6_g
+*.iopin L6_s
+*.opin tx5
+*.iopin L5_h1
+*.iopin L5_h2
+*.iopin L5_g
+*.iopin L5_s
+*.opin tx4
+*.iopin L4_h1
+*.iopin L4_h2
+*.iopin L4_g
+*.iopin L4_s
+*.opin tx3
+*.iopin L3_h1
+*.iopin L3_h2
+*.iopin L3_g
+*.iopin L3_s
+*.opin tx2
+*.iopin L2_h1
+*.iopin L2_h2
+*.iopin L2_g
+*.iopin L2_s
+*.opin tx1
+*.iopin L1_h1
+*.iopin L1_h2
+*.iopin L1_g
+*.iopin L1_s
+*.opin tx0
+*.iopin L0_h1
+*.iopin L0_h2
+*.iopin L0_g
+*.iopin L0_s
+Xlaser_cpl net1 laser ssc
+Xs0 net1 net2 net3 mmi1x2
+Xs1_0 net2 net4 net5 mmi1x2
+Xs1_1 net3 net6 net7 mmi1x2
+Xs2_0 net4 net8 net9 mmi1x2
+Xs2_1 net5 net10 net11 mmi1x2
+Xs2_2 net6 net12 net13 mmi1x2
+Xs2_3 net7 net14 net15 mmi1x2
+Xwg7 net8 net16 waveguide length=2000.0
+Xrm7 net17 net16 L7_h1 L7_h2 L7_g L7_s ring_mod gap=0.29
+Xcpl7 net17 tx7 ssc
+Xwg6 net9 net18 waveguide length=2000.0
+Xrm6 net19 net18 L6_h1 L6_h2 L6_g L6_s ring_mod gap=0.29
+Xcpl6 net19 tx6 ssc
+Xwg5 net10 net20 waveguide length=2000.0
+Xrm5 net21 net20 L5_h1 L5_h2 L5_g L5_s ring_mod gap=0.29
+Xcpl5 net21 tx5 ssc
+Xwg4 net11 net22 waveguide length=2000.0
+Xrm4 net23 net22 L4_h1 L4_h2 L4_g L4_s ring_mod gap=0.29
+Xcpl4 net23 tx4 ssc
+Xwg3 net12 net24 waveguide length=2000.0
+Xrm3 net25 net24 L3_h1 L3_h2 L3_g L3_s ring_mod gap=0.29
+Xcpl3 net25 tx3 ssc
+Xwg2 net13 net26 waveguide length=2000.0
+Xrm2 net27 net26 L2_h1 L2_h2 L2_g L2_s ring_mod gap=0.29
+Xcpl2 net27 tx2 ssc
+Xwg1 net14 net28 waveguide length=2000.0
+Xrm1 net29 net28 L1_h1 L1_h2 L1_g L1_s ring_mod gap=0.29
+Xcpl1 net29 tx1 ssc
+Xwg0 net15 net30 waveguide length=2000.0
+Xrm0 net31 net30 L0_h1 L0_h2 L0_g L0_s ring_mod gap=0.29
+Xcpl0 net31 tx0 ssc
+**.ends
+.end

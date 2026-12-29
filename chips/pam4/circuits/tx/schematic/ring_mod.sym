@@ -1,0 +1,31 @@
+v {xschem version=3.4.6 file_version=1.2}
+G {}
+K {type=primitive
+format="X@name @pinlist @symname gap=@gap"
+template="name=rm0 gap=0.29"
+}
+V {}
+S {}
+E {}
+L 4 -80 0 80 0 {}
+A 4 0 -34 28 0 360 {}
+A 7 0 -34 36 123.75 56.25 {}
+L 7 -60 -100 -60 -34 {}
+L 7 -60 -34 -36 -34 {}
+L 7 -20 -100 -20 -63.93 {}
+L 4 20 -100 20 -80 {}
+L 4 20 -80 0 -80 {}
+L 4 0 -80 0 -34 {}
+L 4 0 -34 6 -34 {}
+P 4 4 6 -40 16 -34 6 -28 6 -40 {fill=true}
+L 4 16 -40 16 -28 {}
+L 4 16 -34 60 -34 {}
+L 4 60 -34 60 -100 {}
+B 5 77.5 -2.5 82.5 2.5 {name=o1 dir=inout}
+B 5 -82.5 -2.5 -77.5 2.5 {name=o2 dir=inout}
+B 5 -62.5 -102.5 -57.5 -97.5 {name=h1 dir=inout}
+B 5 -22.5 -102.5 -17.5 -97.5 {name=h2 dir=inout}
+B 5 17.5 -102.5 22.5 -97.5 {name=g dir=inout}
+B 5 57.5 -102.5 62.5 -97.5 {name=s dir=inout}
+T {@name} 0 8 0 0 0.25 0.25 {hcenter=true}
+T {gap @gap um} 0 26 0 0 0.2 0.2 {hcenter=true}
