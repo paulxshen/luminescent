@@ -4,6 +4,12 @@
         <loc>https://docs.luminescentai.com/</loc>
       </url>
       <url>
+        <loc>https://docs.luminescentai.com/DBR/</loc>
+      </url>
+      <url>
+        <loc>https://docs.luminescentai.com/DRA/</loc>
+      </url>
+      <url>
         <loc>https://docs.luminescentai.com/FSS/</loc>
       </url>
       <url>
@@ -34,6 +40,9 @@
         <loc>https://docs.luminescentai.com/branch_line_coupler/</loc>
       </url>
       <url>
+        <loc>https://docs.luminescentai.com/dipole/</loc>
+      </url>
+      <url>
         <loc>https://docs.luminescentai.com/directional_coupler/</loc>
       </url>
       <url>
@@ -43,7 +52,16 @@
         <loc>https://docs.luminescentai.com/heater/</loc>
       </url>
       <url>
+        <loc>https://docs.luminescentai.com/helix/</loc>
+      </url>
+      <url>
+        <loc>https://docs.luminescentai.com/horn/</loc>
+      </url>
+      <url>
         <loc>https://docs.luminescentai.com/install/</loc>
+      </url>
+      <url>
+        <loc>https://docs.luminescentai.com/lossy_microstrip/</loc>
       </url>
       <url>
         <loc>https://docs.luminescentai.com/materials/</loc>
@@ -52,10 +70,22 @@
         <loc>https://docs.luminescentai.com/metalens/</loc>
       </url>
       <url>
+        <loc>https://docs.luminescentai.com/mie_dielectric/</loc>
+      </url>
+      <url>
+        <loc>https://docs.luminescentai.com/mie_pec/</loc>
+      </url>
+      <url>
         <loc>https://docs.luminescentai.com/mmi/</loc>
       </url>
       <url>
         <loc>https://docs.luminescentai.com/mode_converter/</loc>
+      </url>
+      <url>
+        <loc>https://docs.luminescentai.com/monopole/</loc>
+      </url>
+      <url>
+        <loc>https://docs.luminescentai.com/patch/</loc>
       </url>
       <url>
         <loc>https://docs.luminescentai.com/pn_phase_shifter/</loc>
