@@ -19,6 +19,9 @@
         <loc>https://docs.luminescentai.com/GC_invd/</loc>
       </url>
       <url>
+        <loc>https://docs.luminescentai.com/PPLN/</loc>
+      </url>
+      <url>
         <loc>https://docs.luminescentai.com/SOI_coupler/</loc>
       </url>
       <url>
@@ -70,7 +73,13 @@
         <loc>https://docs.luminescentai.com/metalens/</loc>
       </url>
       <url>
+        <loc>https://docs.luminescentai.com/metalenz_tof/</loc>
+      </url>
+      <url>
         <loc>https://docs.luminescentai.com/mie_dielectric/</loc>
+      </url>
+      <url>
+        <loc>https://docs.luminescentai.com/mie_metal/</loc>
       </url>
       <url>
         <loc>https://docs.luminescentai.com/mie_pec/</loc>
@@ -85,7 +94,19 @@
         <loc>https://docs.luminescentai.com/monopole/</loc>
       </url>
       <url>
+        <loc>https://docs.luminescentai.com/oblique_thin_film/</loc>
+      </url>
+      <url>
+        <loc>https://docs.luminescentai.com/pam4/</loc>
+      </url>
+      <url>
         <loc>https://docs.luminescentai.com/patch/</loc>
+      </url>
+      <url>
+        <loc>https://docs.luminescentai.com/phc_bands/</loc>
+      </url>
+      <url>
+        <loc>https://docs.luminescentai.com/phone_antenna/</loc>
       </url>
       <url>
         <loc>https://docs.luminescentai.com/pn_phase_shifter/</loc>
@@ -95,6 +116,12 @@
       </url>
       <url>
         <loc>https://docs.luminescentai.com/ring/</loc>
+      </url>
+      <url>
+        <loc>https://docs.luminescentai.com/salisbury_screen/</loc>
+      </url>
+      <url>
+        <loc>https://docs.luminescentai.com/sar_sphere/</loc>
       </url>
       <url>
         <loc>https://docs.luminescentai.com/stub_filter/</loc>
